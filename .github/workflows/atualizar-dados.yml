@@ -51,9 +51,26 @@ jobs:
             echo "Nenhum dado novo."
           else
             git commit -m "Atualiza dados do DATASUS ($(date -u +%Y-%m-%d))"
-            git push
+            # main pode ter recebido commits durante a carga: rebase e tenta de novo
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push && break
+              echo "Push falhou (tentativa $i); tentando de novo…"
+              sleep $((i * 10))
+            done
+            git status -sb | head -1 | grep -qv ahead || { echo "Não foi possível publicar"; exit 1; }
           fi
           echo "pendentes=$(python -c "import json,os;print(json.load(open('data/manifest.json')).get('pendentes',0) if os.path.exists('data/manifest.json') else 0)")" >> "$GITHUB_OUTPUT"
+
+      # Guarda os agregados no run mesmo se a publicação falhar, para não perder horas de download.
+      - name: Guardar agregados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dados-${{ github.run_id }}
+          path: |
+            data
+            web/public/data
+          retention-days: 7
 
       # Na carga inicial (milhares de arquivos), dispara uma nova execução até zerar a fila.
       - name: Continuar carga pendente
