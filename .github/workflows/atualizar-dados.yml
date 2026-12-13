@@ -3,6 +3,11 @@ name: Atualizar dados do DATASUS
 on:
   schedule:
     - cron: "17 9 * * *"   # todo dia às 06:17 (Brasília)
+  push:                    # roda também quando o código do pipeline muda
+    branches: [main]
+    paths:
+      - "pipeline/**"
+      - ".github/workflows/atualizar-dados.yml"
   workflow_dispatch:
     inputs:
       budget:
