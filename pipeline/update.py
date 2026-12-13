@@ -33,8 +33,10 @@ def load_manifest() -> dict:
 
 
 def save_manifest(m: dict) -> None:
-    m["arquivos"] = dict(sorted(m["arquivos"].items()))
-    C.MANIFEST.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n")
+    # ordena só na escrita: m["arquivos"] não pode ser trocado por outro dict,
+    # porque o laço de processamento guarda uma referência a ele
+    out = {**m, "arquivos": dict(sorted(m["arquivos"].items()))}
+    C.MANIFEST.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
 
 
 def process(rf: D.RemoteFile) -> D.RemoteFile:
@@ -88,6 +90,15 @@ def main() -> None:
         remote = D.list_remote(ftp)
         ftp.quit()
         known = manifest["arquivos"]
+        # agregado já existe mas o arquivo não está no manifesto (versões antigas
+        # perdiam entradas): adota o tamanho atual em vez de baixar de novo
+        adopted = 0
+        for rf in remote:
+            if rf.key not in known and (C.AGG / rf.source / f"{rf.key}.csv.gz").exists():
+                known[rf.key] = {"tamanho": rf.size, "processado_em": "adotado"}
+                adopted += 1
+        if adopted:
+            print(f"{adopted} arquivos já agregados adotados no manifesto.")
         todo = [rf for rf in remote
                 if known.get(rf.key, {}).get("tamanho") != rf.size]
         # mais recentes primeiro: o site ganha os dados novos antes do histórico
