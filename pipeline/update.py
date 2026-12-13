@@ -12,10 +12,11 @@ from __future__ import annotations
 
 import argparse
 import json
-import threading
+import os
+import sys
 import time
 import traceback
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import date, datetime, timezone
 
 from . import config as C
@@ -23,7 +24,6 @@ from . import datasus as D
 from . import ibge
 from .build import build
 
-_lock = threading.Lock()
 
 
 def load_manifest() -> dict:
@@ -96,46 +96,61 @@ def main() -> None:
             todo = todo[: args.max_files]
         print(f"{len(remote)} arquivos no FTP, {len(todo)} novos/alterados.")
 
-        done = failed = 0
+        done = failed = abandoned = 0
         budget = args.budget_min * 60
-        with ThreadPoolExecutor(max_workers=args.workers) as ex:
-            pending = iter(todo)
-            futures = {}
+        file_max = 25 * 60  # vigia: arquivo preso além disso é abandonado
+        ex = ThreadPoolExecutor(max_workers=args.workers)
+        pending = iter(todo)
+        futures: dict = {}  # future -> (arquivo, início)
 
-            def submit_next():
-                if time.monotonic() - t0 > budget:
-                    return
-                rf = next(pending, None)
-                if rf is not None:
-                    futures[ex.submit(process, rf)] = rf
+        def submit_next():
+            if time.monotonic() - t0 > budget:
+                return
+            rf = next(pending, None)
+            if rf is not None:
+                futures[ex.submit(process, rf)] = (rf, time.monotonic())
 
-            for _ in range(args.workers):
-                submit_next()
-            while futures:
-                fut = next(as_completed(futures))
-                rf = futures.pop(fut)
-                try:
-                    fut.result()
-                    with _lock:
+        for _ in range(args.workers):
+            submit_next()
+        while futures:
+            finished, _ = wait(futures, timeout=60, return_when=FIRST_COMPLETED)
+            now = time.monotonic()
+            for fut in list(futures):
+                rf, started = futures[fut]
+                if fut in finished:
+                    futures.pop(fut)
+                    try:
+                        fut.result()
                         known[rf.key] = {"tamanho": rf.size,
                                          "processado_em": datetime.now(timezone.utc).date().isoformat()}
                         done += 1
                         if done % 20 == 0:
                             save_manifest(manifest)
-                    print(f"  ok   {rf.key} ({rf.size/1e6:.1f} MB)")
-                except Exception:  # noqa: BLE001
-                    failed += 1
-                    print(f"  ERRO {rf.key}\n{traceback.format_exc(limit=2)}")
-                submit_next()
+                        print(f"  ok   {rf.key} ({rf.size/1e6:.1f} MB)", flush=True)
+                    except Exception:  # noqa: BLE001
+                        failed += 1
+                        print(f"  ERRO {rf.key}\n{traceback.format_exc(limit=2)}", flush=True)
+                    submit_next()
+                elif now - started > file_max:
+                    # a thread não pode ser morta: larga o arquivo e segue com outro
+                    futures.pop(fut)
+                    abandoned += 1
+                    print(f"  PRESO {rf.key}: abandonado após {file_max // 60} min", flush=True)
+                    submit_next()
+        ex.shutdown(wait=False, cancel_futures=True)
         save_manifest(manifest)
         restante = len(todo) - done - failed
-        print(f"Processados: {done}. Falhas: {failed}. Pendentes para a próxima execução: {restante}.")
+        print(f"Processados: {done}. Falhas: {failed}. Abandonados: {abandoned}. "
+              f"Pendentes para a próxima execução: {restante}.")
         manifest["pendentes"] = restante
         save_manifest(manifest)
 
     print("Gerando dados do site…")
     meta = build()
     print(json.dumps(meta["fontes"], ensure_ascii=False, indent=1))
+    sys.stdout.flush()
+    # threads presas em downloads abandonados impediriam o processo de sair
+    os._exit(0)
 
 
 if __name__ == "__main__":

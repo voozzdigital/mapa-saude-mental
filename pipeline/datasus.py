@@ -117,11 +117,21 @@ def list_remote(ftp: ftplib.FTP) -> list[RemoteFile]:
     return files
 
 
+DOWNLOAD_MAX_S = 15 * 60  # um arquivo que não termina em 15 min fica para a próxima execução
+
+
 def download(ftp: ftplib.FTP, rf: RemoteFile, dest: Path) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(".part")
+    deadline = time.monotonic() + DOWNLOAD_MAX_S
+
     with open(tmp, "wb") as fh:
-        ftp.retrbinary(f"RETR {rf.directory}/{rf.name}", fh.write, blocksize=1 << 16)
+        def write(chunk: bytes) -> None:
+            if time.monotonic() > deadline:  # transferência a conta-gotas
+                raise TimeoutError(f"download de {rf.name} passou de {DOWNLOAD_MAX_S // 60} min")
+            fh.write(chunk)
+
+        ftp.retrbinary(f"RETR {rf.directory}/{rf.name}", write, blocksize=1 << 16)
     tmp.rename(dest)
     return dest
 
