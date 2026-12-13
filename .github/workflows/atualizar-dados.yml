@@ -1,0 +1,58 @@
+name: Atualizar dados do DATASUS
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # todo dia às 06:17 (Brasília)
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: "Tempo máximo de downloads (minutos)"
+        default: "300"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Instalar dependências
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Baixar e agregar novos arquivos
+        run: python -m pipeline.update --budget-min "${{ github.event.inputs.budget || '300' }}" --workers 4
+
+      - name: Publicar dados atualizados
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data web/public/data
+          if git diff --cached --quiet; then
+            echo "Nenhum dado novo."
+          else
+            git commit -m "Atualiza dados do DATASUS ($(date -u +%Y-%m-%d))"
+            git push
+          fi
+          echo "pendentes=$(python -c "import json,os;print(json.load(open('data/manifest.json')).get('pendentes',0) if os.path.exists('data/manifest.json') else 0)")" >> "$GITHUB_OUTPUT"
+
+      # Na carga inicial (milhares de arquivos), dispara uma nova execução até zerar a fila.
+      - name: Continuar carga pendente
+        if: steps.commit.outputs.pendentes != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run atualizar-dados.yml --ref "${GITHUB_REF_NAME}"

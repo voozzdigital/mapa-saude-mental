@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa da Saúde Mental no Brasil</title>
+  <meta name="description" content="Mapa interativo de internações por transtornos mentais e mortalidade por suicídio nos estados e municípios brasileiros, com dados abertos do DATASUS atualizados automaticamente." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232370cd'/><circle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/></svg>" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Mapa da Saúde Mental no Brasil</h1>
+      <p class="lede">Internações por transtornos mentais e mortalidade por suicídio por estado e município, com dados abertos do SUS.</p>
+    </div>
+    <p id="updated" class="muted small"></p>
+  </header>
+
+  <section id="empty" class="empty" hidden>
+    <h2>Os dados ainda estão sendo carregados</h2>
+    <p>A primeira carga dos dados do DATASUS roda automaticamente e pode levar algumas horas. Volte em breve.</p>
+  </section>
+
+  <main id="app">
+    <form class="filters" onsubmit="return false" aria-label="Filtros">
+      <label>Indicador<select id="f-source"></select></label>
+      <label><span id="l-group">Diagnóstico</span><select id="f-group"></select></label>
+      <label>De<select id="f-y0"></select></label>
+      <label>Até<select id="f-y1"></select></label>
+      <div class="seg" role="group" aria-label="Nível geográfico">
+        <span class="seg-label">Ver por</span>
+        <div class="seg-btns">
+          <button type="button" data-level="uf" aria-pressed="true">Estados</button>
+          <button type="button" data-level="mun" aria-pressed="false">Municípios</button>
+        </div>
+      </div>
+      <label class="check" id="smooth-wrap" hidden><input type="checkbox" id="f-smooth" checked /> Taxa suavizada</label>
+    </form>
+
+    <div class="grid">
+      <section class="map-card" aria-labelledby="map-title">
+        <h2 id="map-title" class="card-title"></h2>
+        <div class="map-wrap">
+          <div id="map" role="application" aria-label="Mapa do Brasil. Clique em uma área para ver detalhes."></div>
+          <div id="legend" class="legend"></div>
+          <div id="tooltip" class="tooltip" hidden></div>
+        </div>
+        <p id="source-note" class="muted small"></p>
+      </section>
+
+      <aside class="panel" aria-live="polite">
+        <div class="panel-head">
+          <div>
+            <p id="p-sub" class="muted small"></p>
+            <h2 id="p-name"></h2>
+          </div>
+          <button id="btn-br" type="button" class="link" hidden>← Brasil</button>
+        </div>
+        <p id="p-what" class="muted small"></p>
+        <div class="hero">
+          <span id="p-rate" class="hero-num"></span>
+          <span class="hero-unit">por 100 mil habitantes por ano</span>
+        </div>
+        <p id="p-count" class="small"></p>
+        <p id="p-note" class="note small" hidden></p>
+
+        <h3>Evolução anual</h3>
+        <div id="c-series" class="chart"></div>
+        <p class="muted xsmall">Trecho tracejado: ano com dados parciais ou preliminares. Faixa sombreada: período selecionado.</p>
+
+        <h3 id="t-comp"></h3>
+        <div id="c-comp"></div>
+
+        <h3>Perfil</h3>
+        <div id="c-demo"></div>
+
+        <h3 id="t-rank"></h3>
+        <p id="rank-note" class="muted xsmall"></p>
+        <ol id="rank" class="rank"></ol>
+      </aside>
+    </div>
+
+    <section class="about">
+      <h2>Como ler este mapa</h2>
+      <div class="cols">
+        <div>
+          <h3>O que é medido</h3>
+          <p>Os dados abertos <strong>não medem quantas pessoas têm um transtorno mental</strong>. A maioria dos casos de depressão e ansiedade, por exemplo, nunca chega a uma internação. O mapa mostra dois indicadores de uso de serviços e de desfechos graves:</p>
+          <ul>
+            <li><strong>Internações por transtornos mentais</strong> (SIH/SUS): internações pagas pelo SUS cujo diagnóstico principal está no Capítulo V da CID-10 (F00–F99), contadas pelo município de residência do paciente e pelo mês de processamento. As AIHs de continuação de longa permanência não são contadas como novas internações.</li>
+            <li><strong>Mortalidade por suicídio</strong> (SIM): óbitos com causa básica X60–X84 ou Y87.0, pelo município de residência e pelo ano do óbito.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Cuidados na interpretação</h3>
+          <ul>
+            <li>Mais internações podem indicar <strong>mais oferta de leitos</strong>, e não necessariamente mais adoecimento. Lugares sem leitos psiquiátricos internam pacientes em outros municípios, que continuam contados pela residência.</li>
+            <li>O SIH só inclui o <strong>SUS</strong>. Internações em planos de saúde e particulares não aparecem.</li>
+            <li>Em municípios pequenos, poucos casos mudam muito a taxa. Por isso a opção <strong>taxa suavizada</strong> (bayesiana empírica) aproxima cada município da média do seu estado, na proporção da sua instabilidade.</li>
+            <li>As taxas são brutas, sem padronização por idade. Lugares com população mais idosa tendem a ter mais demências (F00–F09).</li>
+            <li>Os anos mais recentes podem estar <strong>incompletos</strong> (SIH) ou ser <strong>preliminares</strong> (SIM).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Fontes e atualização</h3>
+          <p>Microdados públicos do DATASUS/Ministério da Saúde (SIH/SUS e SIM), população do IBGE (estimativas e Censo 2022) e malhas territoriais do IBGE. Os dados são baixados e agregados automaticamente todos os dias e o site é republicado quando há arquivos novos. Nenhum dado individual é armazenado.</p>
+          <p class="help"><strong>Precisa de ajuda?</strong> Se você está passando por um momento difícil, ligue para o <strong>CVV – 188</strong> (gratuito, 24 horas) ou procure o CAPS ou a Unidade Básica de Saúde mais próxima. Em emergências, ligue para o SAMU (192).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

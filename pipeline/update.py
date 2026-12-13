@@ -1,0 +1,142 @@
+"""Atualização incremental: baixa do DATASUS só o que é novo ou mudou.
+
+Uso:
+    python -m pipeline.update                 # processa novidades e gera o site
+    python -m pipeline.update --budget-min 300 --workers 4
+    python -m pipeline.update --only-build     # só regenera os JSON do site
+
+O estado fica em data/manifest.json (arquivo -> tamanho no FTP). Arquivos que
+mudaram de tamanho (o DATASUS republica dados) são reprocessados.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import threading
+import time
+import traceback
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date, datetime, timezone
+
+from . import config as C
+from . import datasus as D
+from . import ibge
+from .build import build
+
+_lock = threading.Lock()
+
+
+def load_manifest() -> dict:
+    if C.MANIFEST.exists():
+        return json.loads(C.MANIFEST.read_text())
+    return {"arquivos": {}}
+
+
+def save_manifest(m: dict) -> None:
+    m["arquivos"] = dict(sorted(m["arquivos"].items()))
+    C.MANIFEST.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n")
+
+
+def process(rf: D.RemoteFile) -> D.RemoteFile:
+    ftp = D.connect()
+    try:
+        path = D.download(ftp, rf, C.CACHE / rf.source / rf.name)
+    finally:
+        try:
+            ftp.quit()
+        except Exception:  # noqa: BLE001
+            pass
+    try:
+        agg = D.aggregate_sih(path, rf) if rf.source == "sih" else D.aggregate_sim(path, rf)
+        D.write_agg(agg, C.AGG / rf.source / f"{rf.key}.csv.gz")
+    finally:
+        path.unlink(missing_ok=True)
+    return rf
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--budget-min", type=float, default=300, help="tempo máximo de downloads")
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--only-build", action="store_true")
+    ap.add_argument("--refresh-ibge", action="store_true", help="força baixar população e malhas")
+    ap.add_argument("--max-files", type=int, default=0, help="limite de arquivos (teste)")
+    args = ap.parse_args()
+
+    for d in (C.DATA, C.AGG / "sih", C.AGG / "sim", C.CACHE):
+        d.mkdir(parents=True, exist_ok=True)
+
+    # IBGE: malhas/nomes uma vez; população quando surgir um ano novo
+    if args.refresh_ibge or not (C.DATA / "municipios.json").exists():
+        print("Baixando malhas e lista de municípios do IBGE…")
+        ibge.update_geo()
+    pop_ok = ibge.POP_CSV.exists() and str(date.today().year) in ibge.POP_CSV.read_text().splitlines()[0]
+    if args.refresh_ibge or not pop_ok:
+        print("Atualizando população (SIDRA/IBGE)…")
+        try:
+            ibge.update_population(date.today().year)
+        except Exception as e:  # noqa: BLE001
+            if not ibge.POP_CSV.exists():
+                raise
+            print(f"[aviso] população não atualizada, mantendo a anterior: {e}")
+
+    manifest = load_manifest()
+    if not args.only_build:
+        t0 = time.monotonic()
+        print("Listando arquivos no FTP do DATASUS…")
+        ftp = D.connect()
+        remote = D.list_remote(ftp)
+        ftp.quit()
+        known = manifest["arquivos"]
+        todo = [rf for rf in remote
+                if known.get(rf.key, {}).get("tamanho") != rf.size]
+        # mais recentes primeiro: o site ganha os dados novos antes do histórico
+        todo.sort(key=lambda r: (r.year, r.month or 0, r.source), reverse=True)
+        if args.max_files:
+            todo = todo[: args.max_files]
+        print(f"{len(remote)} arquivos no FTP, {len(todo)} novos/alterados.")
+
+        done = failed = 0
+        budget = args.budget_min * 60
+        with ThreadPoolExecutor(max_workers=args.workers) as ex:
+            pending = iter(todo)
+            futures = {}
+
+            def submit_next():
+                if time.monotonic() - t0 > budget:
+                    return
+                rf = next(pending, None)
+                if rf is not None:
+                    futures[ex.submit(process, rf)] = rf
+
+            for _ in range(args.workers):
+                submit_next()
+            while futures:
+                fut = next(as_completed(futures))
+                rf = futures.pop(fut)
+                try:
+                    fut.result()
+                    with _lock:
+                        known[rf.key] = {"tamanho": rf.size,
+                                         "processado_em": datetime.now(timezone.utc).date().isoformat()}
+                        done += 1
+                        if done % 20 == 0:
+                            save_manifest(manifest)
+                    print(f"  ok   {rf.key} ({rf.size/1e6:.1f} MB)")
+                except Exception:  # noqa: BLE001
+                    failed += 1
+                    print(f"  ERRO {rf.key}\n{traceback.format_exc(limit=2)}")
+                submit_next()
+        save_manifest(manifest)
+        restante = len(todo) - done - failed
+        print(f"Processados: {done}. Falhas: {failed}. Pendentes para a próxima execução: {restante}.")
+        manifest["pendentes"] = restante
+        save_manifest(manifest)
+
+    print("Gerando dados do site…")
+    meta = build()
+    print(json.dumps(meta["fontes"], ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()

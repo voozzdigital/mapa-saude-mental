@@ -1,0 +1,44 @@
+# Mapa da Saúde Mental no Brasil
+
+Mapa interativo com indicadores de saúde mental por **estado e município**, a partir de dados abertos do SUS (DATASUS) e do IBGE, atualizado automaticamente.
+
+## Indicadores
+
+| Indicador | Fonte | Detalhamento |
+|---|---|---|
+| Internações por transtornos mentais | SIH/SUS (arquivos RD) | 10 grupos da CID-10, F00–F99 |
+| Mortalidade por suicídio | SIM (arquivos DO) | meio utilizado (X60–X84, Y87.0) |
+
+Taxas por 100 mil habitantes por ano, por município de **residência**. No nível municipal existe a opção de **taxa suavizada** (bayesiana empírica de Marshall, com média e variância do próprio estado), para reduzir o ruído em municípios pequenos.
+
+> Esses indicadores medem uso de serviços e desfechos graves. **Não** são incidência ou prevalência de transtornos mentais. Veja a seção "Como ler este mapa" no site.
+
+## Como funciona
+
+```
+GitHub Actions (todo dia)  →  pipeline/ (Python)  →  data/ + web/public/data/  →  commit  →  Vercel publica
+```
+
+- `pipeline/update.py` lista o FTP do DATASUS, baixa só os arquivos novos ou alterados (comparando o tamanho com `data/manifest.json`), agrega cada um em `data/agg/<fonte>/*.csv.gz` e apaga o microdado.
+- `pipeline/build.py` junta os agregados com a população (`data/populacao.csv`, do SIDRA/IBGE) e gera os JSON que o site lê.
+- Na **carga inicial** (2015 até hoje, mais de 4 mil arquivos) cada execução processa até 5 h de downloads e dispara a seguinte, até a fila acabar. Os anos mais recentes vêm primeiro.
+- `web/` é um site estático (Vite + MapLibre GL), publicado no Vercel com **Root Directory = `web`**.
+
+## Rodar localmente
+
+```bash
+pip install -r pipeline/requirements.txt
+python -m pipeline.update --budget-min 30   # precisa de acesso ao ftp.datasus.gov.br
+cd web && npm install && npm run dev
+```
+
+Opções: `--only-build` (regenera os JSON sem baixar nada), `--refresh-ibge` (rebaixa malhas e população), `--max-files N` (para testes).
+
+## Configuração (`pipeline/config.py`)
+
+- `START_YEAR`: primeiro ano da série (padrão 2015).
+- `CID_F_GROUPS` e `SUICIDE_METHODS`: agrupamentos da CID-10.
+
+## Licença dos dados
+
+Dados públicos do Ministério da Saúde (DATASUS) e do IBGE. Nenhum dado individual é publicado: só contagens agregadas por município.
