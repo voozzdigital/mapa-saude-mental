@@ -1,5 +1,7 @@
 # Mapa da Saúde Mental no Brasil
 
+Um produto da [MintisLab](https://mintislab.com.br), ao lado do [Perguntas Abertas](https://perguntasabertas.com.br).
+
 Mapa interativo com indicadores de saúde mental por **estado e município**, a partir de dados abertos do SUS (DATASUS) e do IBGE, atualizado automaticamente.
 
 ## Indicadores
@@ -39,6 +41,6 @@ Opções: `--only-build` (regenera os JSON sem baixar nada), `--refresh-ibge` (r
 - `START_YEAR`: primeiro ano da série (padrão 2015).
 - `CID_F_GROUPS` e `SUICIDE_METHODS`: agrupamentos da CID-10.
 
-## Licença dos dados
+## Licença
 
-Dados públicos do Ministério da Saúde (DATASUS) e do IBGE. Nenhum dado individual é publicado: só contagens agregadas por município.
+Código sob [licença MIT](LICENSE). Dados públicos do Ministério da Saúde (DATASUS) e do IBGE. Nenhum dado individual é publicado: só contagens agregadas por município.
