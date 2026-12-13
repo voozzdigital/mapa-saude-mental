@@ -5,6 +5,10 @@ import type { Topology } from "topojson-specification";
 import "./style.css";
 import { classOf, empiricalBayes, fmt, fmtRate, quantileBreaks, rate } from "./stats";
 import { barList, lineChart, shareBars } from "./charts";
+import { inject } from '@vercel/analytics';
+
+// Initialize Vercel Web Analytics
+inject();
 
 // ------------------------------------------------------------------ tipos
 type Group = { id: string; label: string; cid?: string };
