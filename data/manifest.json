@@ -1,11 +1,19 @@
 {
  "arquivos": {
+  "RDAC2608": {
+   "tamanho": 366092,
+   "processado_em": "2026-12-13"
+  },
   "RDAC2609": {
    "tamanho": 329346,
    "processado_em": "2026-12-13"
   },
   "RDAC2610": {
    "tamanho": 307730,
+   "processado_em": "2026-12-13"
+  },
+  "RDAL2608": {
+   "tamanho": 1214395,
    "processado_em": "2026-12-13"
   },
   "RDAL2609": {
@@ -16,12 +24,20 @@
    "tamanho": 1095153,
    "processado_em": "2026-12-13"
   },
+  "RDAM2608": {
+   "tamanho": 1664713,
+   "processado_em": "2026-12-13"
+  },
   "RDAM2609": {
    "tamanho": 1587953,
    "processado_em": "2026-12-13"
   },
   "RDAM2610": {
    "tamanho": 1427347,
+   "processado_em": "2026-12-13"
+  },
+  "RDAP2608": {
+   "tamanho": 387235,
    "processado_em": "2026-12-13"
   },
   "RDAP2609": {
@@ -32,6 +48,10 @@
    "tamanho": 423549,
    "processado_em": "2026-12-13"
   },
+  "RDBA2608": {
+   "tamanho": 6739291,
+   "processado_em": "2026-12-13"
+  },
   "RDBA2609": {
    "tamanho": 6131010,
    "processado_em": "2026-12-13"
@@ -40,12 +60,20 @@
    "tamanho": 5783420,
    "processado_em": "2026-12-13"
   },
+  "RDCE2608": {
+   "tamanho": 4075312,
+   "processado_em": "2026-12-13"
+  },
   "RDCE2609": {
    "tamanho": 4035905,
    "processado_em": "2026-12-13"
   },
   "RDCE2610": {
    "tamanho": 3849569,
+   "processado_em": "2026-12-13"
+  },
+  "RDDF2608": {
+   "tamanho": 1693069,
    "processado_em": "2026-12-13"
   },
   "RDDF2609": {
@@ -104,6 +132,10 @@
    "tamanho": 1661218,
    "processado_em": "2026-12-13"
   },
+  "RDPA2609": {
+   "tamanho": 3286767,
+   "processado_em": "2026-12-13"
+  },
   "RDPA2610": {
    "tamanho": 3039667,
    "processado_em": "2026-12-13"
@@ -116,44 +148,92 @@
    "tamanho": 1691767,
    "processado_em": "2026-12-13"
   },
+  "RDPE2609": {
+   "tamanho": 4364300,
+   "processado_em": "2026-12-13"
+  },
   "RDPE2610": {
    "tamanho": 4306373,
+   "processado_em": "2026-12-13"
+  },
+  "RDPI2609": {
+   "tamanho": 1397759,
    "processado_em": "2026-12-13"
   },
   "RDPI2610": {
    "tamanho": 1406266,
    "processado_em": "2026-12-13"
   },
+  "RDPR2609": {
+   "tamanho": 7441182,
+   "processado_em": "2026-12-13"
+  },
   "RDPR2610": {
    "tamanho": 7442460,
+   "processado_em": "2026-12-13"
+  },
+  "RDRJ2609": {
+   "tamanho": 6443577,
    "processado_em": "2026-12-13"
   },
   "RDRJ2610": {
    "tamanho": 6448612,
    "processado_em": "2026-12-13"
   },
+  "RDRN2609": {
+   "tamanho": 1461493,
+   "processado_em": "2026-12-13"
+  },
   "RDRN2610": {
    "tamanho": 1413223,
+   "processado_em": "2026-12-13"
+  },
+  "RDRO2609": {
+   "tamanho": 703209,
    "processado_em": "2026-12-13"
   },
   "RDRO2610": {
    "tamanho": 598135,
    "processado_em": "2026-12-13"
   },
+  "RDRR2609": {
+   "tamanho": 41498,
+   "processado_em": "2026-12-13"
+  },
+  "RDRS2609": {
+   "tamanho": 6077942,
+   "processado_em": "2026-12-13"
+  },
   "RDRS2610": {
    "tamanho": 5845093,
+   "processado_em": "2026-12-13"
+  },
+  "RDSC2609": {
+   "tamanho": 4880572,
    "processado_em": "2026-12-13"
   },
   "RDSC2610": {
    "tamanho": 4870853,
    "processado_em": "2026-12-13"
   },
+  "RDSE2609": {
+   "tamanho": 849338,
+   "processado_em": "2026-12-13"
+  },
   "RDSE2610": {
    "tamanho": 851512,
    "processado_em": "2026-12-13"
   },
+  "RDSP2609": {
+   "tamanho": 20144265,
+   "processado_em": "2026-12-13"
+  },
   "RDSP2610": {
    "tamanho": 20799719,
+   "processado_em": "2026-12-13"
+  },
+  "RDTO2609": {
+   "tamanho": 694726,
    "processado_em": "2026-12-13"
   },
   "RDTO2610": {
@@ -161,5 +241,5 @@
    "processado_em": "2026-12-13"
   }
  },
- "pendentes": 426
+ "pendentes": 0
 }
