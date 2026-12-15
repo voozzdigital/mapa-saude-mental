@@ -1,5 +1,7 @@
 # Mapa da Saúde Mental no Brasil
 
+**Acesse: [mapadasaudemental.app.br](https://www.mapadasaudemental.app.br)**
+
 Um produto da [MintisLab](https://mintislab.com.br), ao lado do [Perguntas Abertas](https://perguntas-abertas.vercel.app).
 
 Mapa interativo com indicadores de saúde mental por **estado e município**, a partir de dados abertos do SUS (DATASUS) e do IBGE, atualizado automaticamente.

@@ -85,10 +85,26 @@ def main() -> None:
     manifest = load_manifest()
     if not args.only_build:
         t0 = time.monotonic()
-        print("Listando arquivos no FTP do DATASUS…")
-        ftp = D.connect()
-        remote = D.list_remote(ftp)
-        ftp.quit()
+        print("Listando arquivos no FTP do DATASUS…", flush=True)
+        remote = None
+        for attempt in range(4):  # o FTP do DATASUS cai com frequência
+            try:
+                ftp = D.connect()
+                remote = D.list_remote(ftp)
+                try:
+                    ftp.quit()
+                except Exception:  # noqa: BLE001
+                    pass
+                break
+            except Exception as e:  # noqa: BLE001
+                wait_s = 120 * (attempt + 1)
+                print(f"[aviso] falha ao listar o FTP ({e!r}); nova tentativa em {wait_s}s", flush=True)
+                time.sleep(wait_s)
+        if remote is None:
+            # DATASUS fora do ar: o site continua com os dados atuais; tenta amanhã
+            print("::warning::FTP do DATASUS indisponível; atualização adiada para a próxima execução.")
+            sys.stdout.flush()
+            os._exit(0)
         known = manifest["arquivos"]
         # agregado já existe mas o arquivo não está no manifesto (versões antigas
         # perdiam entradas): adota o tamanho atual em vez de baixar de novo
