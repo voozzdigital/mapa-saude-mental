@@ -1,5 +1,7 @@
 # Mapa da Saúde Mental no Brasil
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25422431.svg)](https://doi.org/10.5281/zenodo.25422431)
+
 **Acesse: [mapadasaudemental.app.br](https://www.mapadasaudemental.app.br)**
 
 Um produto da [MintisLab](https://mintislab.com.br), ao lado do [Perguntas Abertas](https://perguntas-abertas.vercel.app).
@@ -42,6 +44,12 @@ Opções: `--only-build` (regenera os JSON sem baixar nada), `--refresh-ibge` (r
 
 - `START_YEAR`: primeiro ano da série (padrão 2015).
 - `CID_F_GROUPS` e `SUICIDE_METHODS`: agrupamentos da CID-10.
+
+## Como citar
+
+O código está arquivado no Zenodo com DOI [10.5281/zenodo.25422431](https://doi.org/10.5281/zenodo.25422431). A página do registro no Zenodo traz a referência completa em vários formatos (ABNT, APA, BibTeX etc.).
+
+> Mapa da Saúde Mental no Brasil. MintisLab. Disponível em: https://www.mapadasaudemental.app.br. DOI: https://doi.org/10.5281/zenodo.25422431.
 
 ## Licença
 
