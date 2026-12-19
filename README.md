@@ -19,6 +19,8 @@ Taxas por 100 mil habitantes por ano, por município de **residência**. No nív
 
 > Esses indicadores medem uso de serviços e desfechos graves. **Não** são incidência ou prevalência de transtornos mentais. Veja a seção "Como ler este mapa" no site.
 
+Próximas fontes e cruzamentos planejados: [ROADMAP.md](ROADMAP.md).
+
 ## Como funciona
 
 ```
