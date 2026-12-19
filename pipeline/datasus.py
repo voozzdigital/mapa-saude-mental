@@ -179,41 +179,69 @@ def _sim_age(idade: pd.Series) -> pd.Series:
     return _age_band(years)
 
 
-def aggregate_sih(path: Path, rf: RemoteFile) -> pd.DataFrame:
-    df = read_dbc(path, ["MUNIC_RES", "DIAG_PRINC", "SEXO", "IDADE", "COD_IDADE",
-                         "IDENT", "DIAS_PERM", "VAL_TOT"])
+SIH_DIAG_COLS = ["DIAG_PRINC", "DIAG_SECUN"] + [f"DIAGSEC{i}" for i in range(1, 10)]
+
+
+def aggregate_sih(path: Path, rf: RemoteFile) -> dict[str, pd.DataFrame]:
+    """Um arquivo RD gera quatro agregados (ver C.AGG_OUTPUTS["sih"])."""
+    df = read_dbc(path, ["MUNIC_RES", "MUNIC_MOV", "SEXO", "IDADE", "COD_IDADE", "IDENT",
+                         "DIAS_PERM", "VAL_TOT", "ESPEC"] + SIH_DIAG_COLS)
     # IDENT 5 = AIH de longa permanência (continuação): não é nova internação
-    df = df[df["IDENT"].fillna("1").str.strip() != "5"]
-    df["grupo"] = df["DIAG_PRINC"].map(C.cid_f_group)
-    df = df[df["grupo"].notna()].copy()
+    df = df[df["IDENT"].fillna("1").str.strip() != "5"].copy()
     df["mun"] = df["MUNIC_RES"].map(C.norm_mun)
-    df = df[df["mun"].notna()]
+    df = df[df["mun"].notna()].copy()
     sexo = df["SEXO"].fillna("").str.strip()
     df["sexo"] = sexo.map({"1": "M", "2": "F", "3": "F"}).fillna("I")
     df["faixa"] = _sih_age(df["IDADE"], df["COD_IDADE"])
-    df["dias"] = pd.to_numeric(df["DIAS_PERM"], errors="coerce").fillna(0)
-    df["valor"] = pd.to_numeric(df["VAL_TOT"], errors="coerce").fillna(0)
     df["ano"] = rf.year
     df["mes"] = rf.month
-    out = (df.groupby(["mun", "ano", "mes", "grupo", "sexo", "faixa"], observed=True)
+    out: dict[str, pd.DataFrame] = {}
+
+    # 1) internações por transtornos mentais (diagnóstico principal F00-F99)
+    f = df.assign(grupo=df["DIAG_PRINC"].map(C.cid_f_group))
+    f = f[f["grupo"].notna()].copy()
+    f["dias"] = pd.to_numeric(f["DIAS_PERM"], errors="coerce").fillna(0)
+    f["valor"] = pd.to_numeric(f["VAL_TOT"], errors="coerce").fillna(0)
+    sih = (f.groupby(["mun", "ano", "mes", "grupo", "sexo", "faixa"], observed=True)
              .agg(n=("grupo", "size"), dias=("dias", "sum"), valor=("valor", "sum"))
              .reset_index())
-    out["valor"] = out["valor"].round(2)
+    sih["valor"] = sih["valor"].round(2)
+    out["sih"] = sih
+
+    # 2) tipo de leito e 3) fluxo residência -> local da internação (mesmo recorte F00-F99)
+    f["leito"] = f["ESPEC"].map(C.leito_group)
+    out["sih_leito"] = (f.groupby(["mun", "ano", "leito"]).size().rename("n").reset_index())
+    f["mov"] = f["MUNIC_MOV"].map(C.norm_mun)
+    fl = f[f["mov"].notna()]
+    out["sih_fluxo"] = (fl.groupby(["mun", "mov", "ano"]).size().rename("n").reset_index())
+
+    # 4) internações por lesão autoprovocada: X60-X84/Y87.0 em qualquer diagnóstico
+    #    (a causa externa costuma vir no diagnóstico secundário)
+    meio = pd.Series(pd.NA, index=df.index, dtype="string")
+    for col in SIH_DIAG_COLS:
+        meio = meio.fillna(df[col].map(C.suicide_method).astype("string"))
+    les = df.assign(grupo=meio)
+    les = les[les["grupo"].notna()]
+    out["sih_lesao"] = (les.groupby(["mun", "ano", "mes", "grupo", "sexo", "faixa"], observed=True)
+                          .size().rename("n").reset_index())
     return out
 
 
-def aggregate_sim(path: Path, rf: RemoteFile) -> pd.DataFrame:
+def aggregate_sim(path: Path, rf: RemoteFile) -> dict[str, pd.DataFrame]:
+    """Um arquivo DO gera dois agregados: suicídio (por meio) e óbitos F00-F99 (por grupo)."""
     df = read_dbc(path, ["CAUSABAS", "CODMUNRES", "SEXO", "IDADE", "DTOBITO"])
-    df["grupo"] = df["CAUSABAS"].map(C.suicide_method)
-    df = df[df["grupo"].notna()].copy()
     df["mun"] = df["CODMUNRES"].map(C.norm_mun)
-    df = df[df["mun"].notna()]
+    df = df[df["mun"].notna()].copy()
     df["sexo"] = df["SEXO"].fillna("").str.strip().map({"1": "M", "2": "F"}).fillna("I")
     df["faixa"] = _sim_age(df["IDADE"])
     ano = pd.to_numeric(df["DTOBITO"].fillna("").str[-4:], errors="coerce")
     df["ano"] = ano.fillna(rf.year).astype(int)
-    out = (df.groupby(["mun", "ano", "grupo", "sexo", "faixa"], observed=True)
-             .size().rename("n").reset_index())
+    out = {}
+    for name, fn in (("sim", C.suicide_method), ("sim_tm", C.cid_f_group)):
+        d = df.assign(grupo=df["CAUSABAS"].map(fn))
+        d = d[d["grupo"].notna()]
+        out[name] = (d.groupby(["mun", "ano", "grupo", "sexo", "faixa"], observed=True)
+                       .size().rename("n").reset_index())
     return out
 
 

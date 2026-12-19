@@ -17,7 +17,7 @@
   <header class="top">
     <div>
       <h1>Mapa da Saúde Mental no Brasil</h1>
-      <p class="lede">Internações por transtornos mentais por estado e município, com dados abertos do SUS.</p>
+      <p class="lede">Internações e óbitos relacionados à saúde mental por estado e município, com dados abertos do SUS.</p>
     </div>
     <p class="small brand">Um produto da <a href="https://mintislab.com.br" target="_blank" rel="noopener">MintisLab</a><span id="updated" class="muted"></span></p>
   </header>
@@ -87,6 +87,16 @@
         <h3>Perfil</h3>
         <div id="c-demo"></div>
 
+        <div id="rede-wrap" hidden>
+          <h3>Onde foram internados</h3>
+          <p id="fluxo-head" class="small"></p>
+          <div id="c-fluxo"></div>
+          <p id="fluxo-note" class="muted xsmall"></p>
+          <h3>Tipo de leito</h3>
+          <div id="c-leito"></div>
+          <p class="muted xsmall">Todas as internações por transtornos mentais (CID F00–F99) de moradores, no período, qualquer que seja o diagnóstico escolhido acima.</p>
+        </div>
+
         <h3 id="t-rank"></h3>
         <p id="rank-note" class="muted xsmall"></p>
         <ol id="rank" class="rank"></ol>
@@ -98,11 +108,14 @@
       <div class="cols">
         <div>
           <h3>O que é medido</h3>
-          <p>Os dados abertos <strong>não medem quantas pessoas têm um transtorno mental</strong>. A maioria dos casos de depressão e ansiedade, por exemplo, nunca chega a uma internação. O mapa mostra dois indicadores de uso de serviços e de desfechos graves:</p>
+          <p>Os dados abertos <strong>não medem quantas pessoas têm um transtorno mental</strong>. A maioria dos casos de depressão e ansiedade, por exemplo, nunca chega a uma internação. O mapa mostra indicadores de uso de serviços e de desfechos graves:</p>
           <ul>
-            <li><strong>Internações por transtornos mentais</strong> (SIH/SUS): internações pagas pelo SUS cujo diagnóstico principal está no Capítulo V da CID-10 (F00–F99), contadas pelo município de residência do paciente e pelo mês de processamento. As AIHs de continuação de longa permanência não são contadas como novas internações.</li>
+            <li><strong>Internações por transtornos mentais</strong> (SIH/SUS): internações pagas pelo SUS com diagnóstico principal no Capítulo V da CID-10 (F00–F99), pelo município de residência do paciente e pelo mês de processamento. As AIHs de continuação de longa permanência não contam como novas internações. <strong>Álcool e outras drogas</strong> é o recorte F10–F19.</li>
+            <li><strong>Internações por lesão autoprovocada</strong> (SIH/SUS): internações com lesão autoprovocada intencionalmente (X60–X84, Y87.0) registrada em qualquer diagnóstico, em geral como causa externa de uma lesão ou intoxicação.</li>
             <li><strong>Mortalidade por suicídio</strong> (SIM): óbitos com causa básica X60–X84 ou Y87.0, pelo município de residência e pelo ano do óbito.</li>
+            <li><strong>Mortalidade por transtornos mentais</strong> (SIM): óbitos com causa básica F00–F99, como as síndromes de dependência do álcool e as demências. <strong>Álcool e outras drogas</strong> é o recorte F10–F19.</li>
           </ul>
+          <p>Para internações por transtornos mentais, o painel mostra também <strong>onde</strong> os moradores foram internados e em que <strong>tipo de leito</strong>.</p>
         </div>
         <div>
           <h3>Cuidados na interpretação</h3>
@@ -112,6 +125,8 @@
             <li>Em municípios pequenos, poucos casos mudam muito a taxa. Por isso a opção <strong>taxa suavizada</strong> (bayesiana empírica) aproxima cada município da média do seu estado, na proporção da sua instabilidade.</li>
             <li>As taxas são brutas, sem padronização por idade. Lugares com população mais idosa tendem a ter mais demências (F00–F09).</li>
             <li>Os anos mais recentes podem estar <strong>incompletos</strong> (SIH) ou ser <strong>preliminares</strong> (SIM).</li>
+            <li>A lesão autoprovocada só aparece nas internações quando a causa externa é registrada. As taxas são <strong>menores que o número real</strong> de tentativas e variam com a qualidade do registro em cada hospital.</li>
+            <li>Em óbitos por demência (F00–F09), a causa básica depende muito de como o atestado é preenchido. Compare lugares com cautela.</li>
           </ul>
         </div>
         <div>

@@ -41,9 +41,11 @@ export function lineChart(el: HTMLElement, pts: Pt[], evento: string) {
     html += `<text x="${m.l - 6}" y="${y + 4}" class="tick" text-anchor="end">${Number.isInteger(v) ? fmt.format(v) : fmtRate(v)}</text>`;
   }
   const xstep = xs.length > 8 ? 2 : 1;
+  // o último ano sempre aparece; o rótulo anterior é omitido se ficar colado nele
+  const last = xs.length - 1;
   xs.forEach((x, i) => {
-    if (i % xstep === 0 || i === xs.length - 1)
-      html += `<text x="${sx(x)}" y="${H - 6}" class="tick" text-anchor="middle">${x}</text>`;
+    const show = i === last || (i % xstep === 0 && last - i >= xstep);
+    if (show) html += `<text x="${sx(x)}" y="${H - 6}" class="tick" text-anchor="middle">${x}</text>`;
   });
   // linha: trecho completo sólido, trecho parcial tracejado
   const solid = valid.filter((p) => !p.partial);

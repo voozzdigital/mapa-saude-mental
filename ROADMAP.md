@@ -15,14 +15,16 @@ Plano de implantação das próximas fontes de dados abertos do Mapa da Saúde M
 
 | Fase | Quando | Fontes | O que entra no site |
 |---|---|---|---|
-| 1 | jan/2027 | SIH e SIM (arquivos já baixados) | Álcool e drogas, lesão autoprovocada internada, fluxo de pacientes, leito psiquiátrico × hospital geral |
+| 1 | dez/2026 ✔ | SIH e SIM (arquivos já baixados) | Álcool e drogas, lesão autoprovocada internada, fluxo de pacientes, leito psiquiátrico × hospital geral |
 | 2 | fev/2027 | CNES | Rede de atenção psicossocial: CAPS, leitos, residências terapêuticas, profissionais |
 | 3 | mar/2027 | SINAN | Violência autoprovocada (tentativas) e intoxicação exógena com intenção suicida |
 | 4 | abr/2027 | SIA/SUS (RAAS-PSI) | Atendimentos nos CAPS |
 | 5 | mai/2027 | — | Ferramenta de cruzamento: mapa bivariado, dispersão, comparação de municípios |
 | 6 | jun/2027 em diante | PNS, PeNSE, INSS, SNGPC | Painéis de contexto por estado |
 
-### Fase 1 — Extrair mais dos arquivos que já baixamos (jan/2027, ~2 semanas)
+### Fase 1 — Extrair mais dos arquivos que já baixamos (implementada em dez/2026)
+
+> **Situação:** código no ar; os novos indicadores aparecem no site assim que o reprocessamento automático de todo o histórico terminar. O percentual de internações fora do município ficou no painel lateral; como camada própria do mapa, entra na Fase 5.
 
 O SIH e o SIM já são baixados todos os dias, mas hoje só aproveitamos parte das colunas. Esta fase não acrescenta downloads novos: exige **um reprocessamento completo** (cerca de 5 horas no GitHub Actions, automático).
 

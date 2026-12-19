@@ -19,7 +19,12 @@ type SourceData = {
   breakdown: Breakdown;
 };
 type Mun = { id: string; nome: string; uf: string };
-type SourceId = "sih" | "sim";
+type DatasetId = "sih" | "sim" | "sih_lesao" | "sim_tm";
+type Rede = {
+  years: number[];
+  leito: { groups: Group[]; counts: Record<string, Record<string, number[]>> };
+  fluxo: Record<string, number[]>; // [residência, internação, n, ...] com índices de municípios
+};
 type Level = "uf" | "mun";
 
 const UF_BY_CODE: Record<string, [string, string]> = {
@@ -35,27 +40,69 @@ const UF_BY_CODE: Record<string, [string, string]> = {
 const UF_NAME: Record<string, string> = Object.fromEntries(Object.values(UF_BY_CODE));
 const UF_SIGLAS = Object.values(UF_BY_CODE).map((u) => u[0]);
 
-const SOURCE_INFO: Record<SourceId, { titulo: string; evento: string; todos: string; fonte: string }> = {
-  sih: {
-    titulo: "Internações por transtornos mentais",
-    evento: "internações",
-    todos: "Todos os transtornos mentais (CID F00–F99)",
-    fonte: "SIH/SUS — internações no SUS por município de residência e diagnóstico principal",
-  },
-  sim: {
-    titulo: "Mortalidade por suicídio",
-    evento: "óbitos",
-    todos: "Todos os meios (CID X60–X84, Y87.0)",
-    fonte: "SIM — óbitos por lesão autoprovocada intencionalmente, por município de residência",
-  },
+// Catálogo de indicadores: cada um é um recorte (grupos) de um conjunto de dados.
+type Indicator = {
+  id: string; ds: DatasetId; tipo: "Internações" | "Óbitos";
+  titulo: string; evento: string; todos: string; fonte: string;
+  grupoLabel: string; compTitulo: string;
+  grupos?: string[];   // subconjunto dos grupos do conjunto de dados (padrão: todos)
+  rede?: boolean;      // mostra "onde foram internados" e "tipo de leito"
 };
+const FONTE_SIH = "SIH/SUS — internações pagas pelo SUS, por município de residência";
+const FONTE_SIM = "SIM — óbitos por município de residência";
+const INDICATORS: Indicator[] = [
+  {
+    id: "int_tm", ds: "sih", tipo: "Internações", rede: true,
+    titulo: "Internações por transtornos mentais", evento: "internações",
+    todos: "Todos os transtornos mentais (CID F00–F99)",
+    fonte: `${FONTE_SIH} e diagnóstico principal`,
+    grupoLabel: "Diagnóstico", compTitulo: "Taxa por grupo de diagnóstico",
+  },
+  {
+    id: "int_ad", ds: "sih", tipo: "Internações", rede: true, grupos: ["f10", "f11_f19"],
+    titulo: "Internações por álcool e outras drogas", evento: "internações",
+    todos: "Álcool e outras drogas (CID F10–F19)",
+    fonte: `${FONTE_SIH} e diagnóstico principal`,
+    grupoLabel: "Substância", compTitulo: "Taxa por substância",
+  },
+  {
+    id: "int_lesao", ds: "sih_lesao", tipo: "Internações",
+    titulo: "Internações por lesão autoprovocada", evento: "internações",
+    todos: "Todos os meios (CID X60–X84, Y87.0)",
+    fonte: `${FONTE_SIH}, com lesão autoprovocada intencionalmente em qualquer diagnóstico`,
+    grupoLabel: "Meio", compTitulo: "Taxa por meio utilizado",
+  },
+  {
+    id: "obito_suic", ds: "sim", tipo: "Óbitos",
+    titulo: "Mortalidade por suicídio", evento: "óbitos",
+    todos: "Todos os meios (CID X60–X84, Y87.0)",
+    fonte: `${FONTE_SIM}, por lesão autoprovocada intencionalmente`,
+    grupoLabel: "Meio", compTitulo: "Taxa por meio utilizado",
+  },
+  {
+    id: "obito_tm", ds: "sim_tm", tipo: "Óbitos",
+    titulo: "Mortalidade por transtornos mentais", evento: "óbitos",
+    todos: "Todos os transtornos mentais (CID F00–F99)",
+    fonte: `${FONTE_SIM}, com causa básica no capítulo V da CID-10`,
+    grupoLabel: "Diagnóstico", compTitulo: "Taxa por grupo de diagnóstico",
+  },
+  {
+    id: "obito_ad", ds: "sim_tm", tipo: "Óbitos", grupos: ["f10", "f11_f19"],
+    titulo: "Mortalidade por álcool e outras drogas", evento: "óbitos",
+    todos: "Álcool e outras drogas (CID F10–F19)",
+    fonte: `${FONTE_SIM}, com causa básica F10–F19`,
+    grupoLabel: "Substância", compTitulo: "Taxa por substância",
+  },
+];
+const IND_BY_ID = new Map(INDICATORS.map((i) => [i.id, i]));
+
 const SEXOS = ["Feminino", "Masculino", "Ignorado"];
 const FAIXAS = ["0–14", "15–29", "30–49", "50–69", "70+", "Ignorada"];
 const MIN_POP_RANKING = 20000;
 
 // ------------------------------------------------------------------ estado
 const state = {
-  source: "sih" as SourceId,
+  ind: "int_tm",
   group: "all",
   y0: 0,
   y1: 0,
@@ -67,7 +114,25 @@ const state = {
 let muns: Mun[] = [];
 let munIdx = new Map<string, number>();
 let pop: { years: number[]; pop: Record<string, number[]> };
-const data: Partial<Record<SourceId, SourceData>> = {};
+const data: Partial<Record<DatasetId, SourceData>> = {};
+let available = new Set<DatasetId>();
+let rede: Rede | null | undefined; // undefined = ainda não carregado
+const ind = () => IND_BY_ID.get(state.ind)!;
+const ds = () => data[ind().ds]!;
+const indGroups = (): Group[] => {
+  const all = ds().groups;
+  const only = ind().grupos;
+  return only ? all.filter((g) => only.includes(g.id)) : all;
+};
+
+async function ensureData(id: DatasetId): Promise<boolean> {
+  if (!data[id]) {
+    const d = await getJSON<SourceData>(`${id}.json`);
+    if (!d) return false;
+    data[id] = d;
+  }
+  return true;
+}
 let map: maplibregl.Map;
 type BBox = [number, number, number, number];
 const bboxes = { mun: new Map<string, BBox>(), uf: new Map<string, BBox>() };
@@ -96,18 +161,19 @@ async function getJSON<T>(name: string): Promise<T | null> {
 }
 
 async function init() {
-  const [m, p, sih, sim, meta, munTopo, ufTopo] = await Promise.all([
+  const [m, p, meta, munTopo, ufTopo] = await Promise.all([
     getJSON<Mun[]>("municipios.json"),
     getJSON<typeof pop>("populacao.json"),
-    getJSON<SourceData>("sih.json"),
-    getJSON<SourceData>("sim.json"),
     getJSON<{ gerado_em: string; fontes: Record<string, { ultima_competencia?: string }> }>("meta.json"),
     getJSON<Topology>("municipios.topo.json"),
     getJSON<Topology>("ufs.topo.json"),
   ]);
-  if (sih) data.sih = sih;
-  if (sim) data.sim = sim;
-  if (!m || !p || !munTopo || !ufTopo || (!sih && !sim)) {
+  available = new Set(Object.keys(meta?.fontes ?? { sih: 1, sim: 1 }) as DatasetId[]);
+  // indicador inicial: o padrão, ou o primeiro disponível
+  const first = INDICATORS.find((i) => available.has(i.ds));
+  if (first && !available.has(ind().ds)) state.ind = first.id;
+  const ok = first ? await ensureData(ind().ds) : false;
+  if (!m || !p || !munTopo || !ufTopo || !ok) {
     $("#empty").hidden = false;
     $("#app").hidden = true;
     return;
@@ -115,7 +181,6 @@ async function init() {
   muns = m;
   pop = p;
   munIdx = new Map(muns.map((x, i) => [x.id, i]));
-  if (!data.sih) state.source = "sim";
   if (meta) {
     const d = new Date(meta.gerado_em);
     const comp = meta.fontes.sih?.ultima_competencia;
@@ -130,11 +195,26 @@ async function init() {
 // ------------------------------------------------------------------ controles
 function setupControls() {
   const src = $<HTMLSelectElement>("#f-source");
-  src.innerHTML = (Object.keys(SOURCE_INFO) as SourceId[])
-    .filter((s) => data[s])
-    .map((s) => `<option value="${s}">${SOURCE_INFO[s].titulo}</option>`).join("");
-  src.value = state.source;
-  src.onchange = () => { state.source = src.value as SourceId; state.group = "all"; resetPeriod(); refresh(); };
+  const usable = INDICATORS.filter((i) => available.has(i.ds));
+  src.innerHTML = (["Internações", "Óbitos"] as const).map((t) => {
+    const opts = usable.filter((i) => i.tipo === t);
+    return opts.length
+      ? `<optgroup label="${t}">${opts.map((i) => `<option value="${i.id}">${i.titulo}</option>`).join("")}</optgroup>`
+      : "";
+  }).join("");
+  src.value = state.ind;
+  src.onchange = async () => {
+    const next = IND_BY_ID.get(src.value)!;
+    src.disabled = true;
+    const ok = await ensureData(next.ds);
+    src.disabled = false;
+    if (!ok) { src.value = state.ind; return; }
+    const sameRange = data[next.ds]!.years.includes(state.y0) && data[next.ds]!.years.includes(state.y1);
+    state.ind = next.id;
+    state.group = "all";
+    if (sameRange) fillGroups(); else resetPeriod();
+    refresh();
+  };
 
   $<HTMLSelectElement>("#f-group").onchange = (e) => { state.group = (e.target as HTMLSelectElement).value; refresh(); };
   $<HTMLSelectElement>("#f-y0").onchange = (e) => {
@@ -201,7 +281,7 @@ function bboxOf(g: GeoJSON.Geometry): BBox {
 }
 
 function yearLabel(y: number): string {
-  const d = data[state.source]!;
+  const d = ds();
   const cov = d.cobertura?.[String(y)];
   if (cov != null && cov < 0.99) return `${y} (parcial)`;
   if (d.preliminar?.includes(y)) return `${y} (preliminar)`;
@@ -209,21 +289,26 @@ function yearLabel(y: number): string {
 }
 
 function resetPeriod() {
-  const d = data[state.source]!;
+  const d = ds();
   const complete = d.years.filter((y) => (d.cobertura?.[String(y)] ?? 1) >= 0.99 && !d.preliminar?.includes(y));
   const last = complete.length ? complete[complete.length - 1] : d.years[d.years.length - 1];
   state.y1 = last;
   state.y0 = Math.max(d.years[0], last - 2); // padrão: últimos 3 anos completos
+  fillGroups();
+}
+
+function fillGroups() {
   const g = $<HTMLSelectElement>("#f-group");
-  g.innerHTML = `<option value="all">${SOURCE_INFO[state.source].todos}</option>` +
-    d.groups.map((x) => `<option value="${x.id}">${x.label}${x.cid ? ` (${x.cid})` : ""}</option>`).join("");
+  const groups = indGroups();
+  g.innerHTML = `<option value="all">${ind().todos}</option>` +
+    groups.map((x) => `<option value="${x.id}">${x.label}${x.cid ? ` (${x.cid})` : ""}</option>`).join("");
   g.value = state.group;
-  $("#l-group").textContent = state.source === "sih" ? "Diagnóstico" : "Meio";
+  $("#l-group").textContent = ind().grupoLabel;
   fillYears();
 }
 
 function fillYears() {
-  const d = data[state.source]!;
+  const d = ds();
   const opts = (sel: number) => d.years.map((y) =>
     `<option value="${y}" ${y === sel ? "selected" : ""}>${yearLabel(y)}</option>`).join("");
   $<HTMLSelectElement>("#f-y0").innerHTML = opts(state.y0);
@@ -232,11 +317,11 @@ function fillYears() {
 
 // ------------------------------------------------------------------ cálculo
 function yearsInRange(): number[] {
-  return data[state.source]!.years.filter((y) => y >= state.y0 && y <= state.y1);
+  return ds().years.filter((y) => y >= state.y0 && y <= state.y1);
 }
 
 function countsFor(groups: string[], years: number[]): number[] {
-  const d = data[state.source]!;
+  const d = ds();
   const out = new Array(muns.length).fill(0);
   for (const g of groups) for (const y of years) {
     const arr = d.counts[g]?.[String(y)];
@@ -255,8 +340,7 @@ function popFor(years: number[]): number[] {
 }
 
 function activeGroups(): string[] {
-  const d = data[state.source]!;
-  return state.group === "all" ? d.groups.map((g) => g.id) : [state.group];
+  return state.group === "all" ? indGroups().map((g) => g.id) : [state.group];
 }
 
 function compute() {
@@ -393,7 +477,7 @@ function buildMap(munTopo: Topology, ufTopo: Topology) {
 }
 
 function tooltipHtml(level: Level, id: string): string {
-  const ev = SOURCE_INFO[state.source].evento;
+  const ev = ind().evento;
   if (level === "uf") {
     return `<strong>${UF_NAME[id]}</strong>
       <div class="tt-row"><span>Taxa</span><b>${fmtRate(cur.ufRate[id])}</b></div>
@@ -466,8 +550,8 @@ function sumSel(arr: number[]): number {
 }
 
 function renderPanel() {
-  const d = data[state.source]!;
-  const info = SOURCE_INFO[state.source];
+  const d = ds();
+  const info = ind();
   const sel = state.sel;
   let name = "Brasil", sub = "Todos os estados";
   if (sel.kind === "uf") { name = UF_NAME[sel.id]; sub = "Estado"; }
@@ -507,11 +591,11 @@ function renderPanel() {
   lineChart($("#c-series"), series, info.evento);
 
   // composição por grupo
-  const comp = d.groups.map((g) => {
+  const comp = indGroups().map((g) => {
     const c = sumSel(countsFor([g.id], years));
     return { label: g.label, value: rate(c, popY) ?? 0, n: c, active: state.group === "all" || state.group === g.id };
   }).sort((a, b) => b.value - a.value);
-  $("#t-comp").textContent = state.source === "sih" ? "Taxa por grupo de diagnóstico" : "Taxa por meio utilizado";
+  $("#t-comp").textContent = info.compTitulo;
   barList($("#c-comp"), comp, info.evento);
 
   // sexo e idade (apenas Brasil e UF)
@@ -531,7 +615,84 @@ function renderPanel() {
     shareBars($("#c-sex"), SEXOS.map((l, i) => ({ label: l, n: sx[i] })).filter((x) => x.label !== "Ignorado" || x.n > 0));
     shareBars($("#c-age"), FAIXAS.map((l, i) => ({ label: l, n: fx[i] })).filter((x) => x.label !== "Ignorada" || x.n > 0));
   }
+  renderRede();
   renderRanking();
+}
+
+// ------------------------------------------------------------------ rede: fluxo e tipo de leito
+async function renderRede() {
+  const wrap = $("#rede-wrap");
+  if (!ind().rede || !available.has("sih_rede" as DatasetId)) { wrap.hidden = true; return; }
+  if (rede === undefined) {
+    rede = null; // evita carregar duas vezes
+    rede = await getJSON<Rede>("sih_rede.json");
+    if (!rede) { wrap.hidden = true; return; }
+  }
+  if (!rede) return;
+  wrap.hidden = false;
+  const years = yearsInRange().filter((y) => rede!.years.includes(y));
+  const f = selFilter();
+  const inSel = muns.map(f);
+
+  // total de internações de moradores (= soma dos tipos de leito)
+  let total = 0;
+  const leito = rede.leito.groups.map((g) => {
+    let n = 0;
+    for (const y of years) {
+      const arr = rede!.leito.counts[g.id]?.[String(y)];
+      if (arr) for (let i = 0; i < arr.length; i++) if (inSel[i]) n += arr[i];
+    }
+    total += n;
+    return { label: g.label, n };
+  });
+  shareBars($("#c-leito"), leito.filter((r) => r.n > 0 || r.label.startsWith("Leito")));
+
+  // fluxo: pares residência -> município da internação (só quando diferentes)
+  const sel = state.sel;
+  let foraMun = 0, foraUf = 0, recebidas = 0;
+  const destinos = new Map<number, number>();
+  const selIdx = sel.kind === "mun" ? munIdx.get(sel.id)! : -1;
+  for (const y of years) {
+    const t = rede.fluxo[String(y)];
+    if (!t) continue;
+    for (let k = 0; k < t.length; k += 3) {
+      const r = t[k], m = t[k + 1], n = t[k + 2];
+      if (inSel[r]) {
+        foraMun += n;
+        if (muns[r].uf !== muns[m].uf) foraUf += n;
+        if (selIdx >= 0) destinos.set(m, (destinos.get(m) ?? 0) + n);
+      }
+      if (m === selIdx) recebidas += n;
+    }
+  }
+  const pct = (x: number) => `${total ? Math.round((x / total) * 100) : 0}%`;
+  const head = $("#fluxo-head"), note = $("#fluxo-note");
+  if (!total) {
+    head.textContent = "Nenhuma internação de moradores no período.";
+    $("#c-fluxo").innerHTML = ""; note.textContent = "";
+    return;
+  }
+  if (sel.kind === "mun") {
+    head.innerHTML = `<b>${pct(foraMun)}</b> das internações de moradores foram em outro município.`;
+    const top = [...destinos.entries()].sort((a, b) => b[1] - a[1]);
+    const rows = [{ label: "No próprio município", n: total - foraMun }];
+    top.slice(0, 4).forEach(([m, n]) => rows.push({ label: `${muns[m].nome} (${muns[m].uf})`, n }));
+    const resto = top.slice(4).reduce((a, [, n]) => a + n, 0);
+    if (resto) rows.push({ label: `Outros ${top.length - 4} municípios`, n: resto });
+    shareBars($("#c-fluxo"), rows);
+    note.textContent = recebidas
+      ? `O município também recebeu ${fmt.format(recebidas)} internações de moradores de outros municípios.`
+      : "";
+  } else {
+    head.innerHTML = `<b>${pct(foraMun)}</b> das internações foram fora do município de residência` +
+      ` e <b>${pct(foraUf)}</b> fora do estado.`;
+    shareBars($("#c-fluxo"), [
+      { label: "No município de residência", n: total - foraMun },
+      { label: "Em outro município do mesmo estado", n: foraMun - foraUf },
+      { label: "Em outro estado", n: foraUf },
+    ]);
+    note.textContent = "";
+  }
 }
 
 function renderRanking() {
@@ -568,8 +729,8 @@ function refresh() {
   document.querySelectorAll<HTMLButtonElement>("[data-level]").forEach((b) =>
     b.setAttribute("aria-pressed", String(b.dataset.level === state.level)));
   $<HTMLLabelElement>("#smooth-wrap").hidden = state.level !== "mun";
-  $("#map-title").textContent = SOURCE_INFO[state.source].titulo;
-  $("#source-note").textContent = `Fonte: ${SOURCE_INFO[state.source].fonte}. População: IBGE.`;
+  $("#map-title").textContent = ind().titulo;
+  $("#source-note").textContent = `Fonte: ${ind().fonte}. População: IBGE.`;
   compute();
   paintMap();
   renderPanel();

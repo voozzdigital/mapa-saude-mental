@@ -10,6 +10,18 @@ MANIFEST = DATA / "manifest.json"
 
 START_YEAR = 2015  # primeiro ano incluído na série
 
+# Versão do formato dos agregados. Ao mudar o que é extraído de cada arquivo,
+# aumente o número: o pipeline reprocessa (uma vez) todos os arquivos com versão menor.
+# 1: SIH internações F00-F99; SIM suicídio
+# 2: + SIH lesão autoprovocada, tipo de leito e fluxo residência→internação; SIM óbitos F00-F99
+AGG_VERSION = 2
+
+# Agregados gerados a partir de cada fonte (diretórios em data/agg/)
+AGG_OUTPUTS = {
+    "sih": ["sih", "sih_lesao", "sih_leito", "sih_fluxo"],
+    "sim": ["sim", "sim_tm"],
+}
+
 FTP_HOST = "ftp.datasus.gov.br"
 
 UFS = ["AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT",
@@ -42,6 +54,25 @@ SUICIDE_METHODS = [
     ("arma_fogo", "Arma de fogo", "X72", "X74"),
     ("outros", "Outros meios", "X71", "X84"),  # restante (X71, X75-X84, Y870)
 ]
+
+
+# Especialidade do leito no SIH (campo ESPEC), agrupada para saúde mental.
+# Códigos da tabela de especialidades de leito do SIH/SUS.
+LEITO_GROUPS = [
+    ("psiq", "Leito de psiquiatria", {"05"}),
+    ("sm_hg", "Leito de saúde mental em hospital geral", {"87"}),
+    ("hd", "Hospital-dia em saúde mental", {"14"}),
+    ("outro", "Outros leitos (clínico, pediátrico, UTI etc.)", None),  # restante
+]
+
+
+def leito_group(espec: str) -> str:
+    c = (espec or "").strip()
+    c = c.zfill(2) if c.isdigit() else c
+    for gid, _, codes in LEITO_GROUPS:
+        if codes and c in codes:
+            return gid
+    return "outro"
 
 
 def cid_f_group(cid: str):

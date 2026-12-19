@@ -12,8 +12,12 @@ Mapa interativo com indicadores de saúde mental por **estado e município**, a 
 
 | Indicador | Fonte | Detalhamento |
 |---|---|---|
-| Internações por transtornos mentais | SIH/SUS (arquivos RD) | 10 grupos da CID-10, F00–F99 |
+| Internações por transtornos mentais | SIH/SUS (arquivos RD) | 10 grupos da CID-10, F00–F99; onde os moradores foram internados e tipo de leito |
+| Internações por álcool e outras drogas | SIH/SUS | F10 e F11–F19 |
+| Internações por lesão autoprovocada | SIH/SUS | X60–X84 e Y87.0 em qualquer diagnóstico, por meio utilizado |
 | Mortalidade por suicídio | SIM (arquivos DO) | meio utilizado (X60–X84, Y87.0) |
+| Mortalidade por transtornos mentais | SIM | causa básica F00–F99, 10 grupos |
+| Mortalidade por álcool e outras drogas | SIM | causa básica F10 e F11–F19 |
 
 Taxas por 100 mil habitantes por ano, por município de **residência**. No nível municipal existe a opção de **taxa suavizada** (bayesiana empírica de Marshall, com média e variância do próprio estado), para reduzir o ruído em municípios pequenos.
 
