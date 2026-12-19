@@ -2,11 +2,13 @@
  "arquivos": {
   "DOAC2015": {
    "tamanho": 331071,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOAC2016": {
    "tamanho": 367160,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOAC2017": {
    "tamanho": 370627,
@@ -55,11 +57,13 @@
   },
   "DOAL2015": {
    "tamanho": 1679743,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOAL2016": {
    "tamanho": 2018291,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOAL2017": {
    "tamanho": 1978171,
@@ -108,11 +112,13 @@
   },
   "DOAM2015": {
    "tamanho": 1549682,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOAM2016": {
    "tamanho": 1660340,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOAM2017": {
    "tamanho": 1697014,
@@ -161,11 +167,13 @@
   },
   "DOAP2015": {
    "tamanho": 267985,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOAP2016": {
    "tamanho": 300926,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOAP2017": {
    "tamanho": 301701,
@@ -214,11 +222,13 @@
   },
   "DOBA2015": {
    "tamanho": 7961700,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOBA2016": {
    "tamanho": 9204876,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOBA2017": {
    "tamanho": 8789703,
@@ -267,11 +277,13 @@
   },
   "DOCE2015": {
    "tamanho": 5074007,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOCE2016": {
    "tamanho": 5677208,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOCE2017": {
    "tamanho": 5935166,
@@ -320,11 +332,13 @@
   },
   "DODF2015": {
    "tamanho": 1295617,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DODF2016": {
    "tamanho": 1344550,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DODF2017": {
    "tamanho": 1427846,
@@ -373,11 +387,13 @@
   },
   "DOES2015": {
    "tamanho": 2212257,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOES2016": {
    "tamanho": 2414188,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOES2017": {
    "tamanho": 2524956,
@@ -426,11 +442,13 @@
   },
   "DOGO2015": {
    "tamanho": 4050740,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOGO2016": {
    "tamanho": 4401599,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOGO2017": {
    "tamanho": 4669707,
@@ -479,11 +497,13 @@
   },
   "DOMA2015": {
    "tamanho": 3195021,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOMA2016": {
    "tamanho": 3637469,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOMA2017": {
    "tamanho": 3482430,
@@ -532,11 +552,13 @@
   },
   "DOMG2015": {
    "tamanho": 12570107,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOMG2016": {
    "tamanho": 14239932,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOMG2017": {
    "tamanho": 13815307,
@@ -585,11 +607,13 @@
   },
   "DOMS2015": {
    "tamanho": 1545418,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOMS2016": {
    "tamanho": 1793821,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOMS2017": {
    "tamanho": 1689852,
@@ -638,11 +662,13 @@
   },
   "DOMT2015": {
    "tamanho": 1807374,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOMT2016": {
    "tamanho": 1998620,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOMT2017": {
    "tamanho": 1924433,
@@ -691,11 +717,13 @@
   },
   "DOPA2015": {
    "tamanho": 3639615,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOPA2016": {
    "tamanho": 4122145,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOPA2017": {
    "tamanho": 4018277,
@@ -744,11 +772,13 @@
   },
   "DOPB2015": {
    "tamanho": 2324182,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOPB2016": {
    "tamanho": 2779076,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOPB2017": {
    "tamanho": 2472599,
@@ -797,11 +827,13 @@
   },
   "DOPE2015": {
    "tamanho": 6182150,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOPE2016": {
    "tamanho": 7249534,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOPE2017": {
    "tamanho": 6824834,
@@ -850,11 +882,13 @@
   },
   "DOPI2015": {
    "tamanho": 1831636,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOPI2016": {
    "tamanho": 2027558,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOPI2017": {
    "tamanho": 1956567,
@@ -903,11 +937,13 @@
   },
   "DOPR2015": {
    "tamanho": 6947950,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOPR2016": {
    "tamanho": 8140995,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOPR2017": {
    "tamanho": 7569460,
@@ -956,11 +992,13 @@
   },
   "DORJ2015": {
    "tamanho": 12560385,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DORJ2016": {
    "tamanho": 14511245,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DORJ2017": {
    "tamanho": 14103904,
@@ -1009,11 +1047,13 @@
   },
   "DORN2015": {
    "tamanho": 1941960,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DORN2016": {
    "tamanho": 2279241,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DORN2017": {
    "tamanho": 2141023,
@@ -1062,11 +1102,13 @@
   },
   "DORO2015": {
    "tamanho": 773202,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DORO2016": {
    "tamanho": 902223,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DORO2017": {
    "tamanho": 820857,
@@ -1115,11 +1157,13 @@
   },
   "DORR2015": {
    "tamanho": 200967,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DORR2016": {
    "tamanho": 222475,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DORR2017": {
    "tamanho": 249498,
@@ -1168,11 +1212,13 @@
   },
   "DORS2015": {
    "tamanho": 7638475,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DORS2016": {
    "tamanho": 8975346,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DORS2017": {
    "tamanho": 8369158,
@@ -1221,11 +1267,13 @@
   },
   "DOSC2015": {
    "tamanho": 3598313,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOSC2016": {
    "tamanho": 4372427,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOSC2017": {
    "tamanho": 4111553,
@@ -1274,11 +1322,13 @@
   },
   "DOSE2015": {
    "tamanho": 1304861,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOSE2016": {
    "tamanho": 1428562,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOSE2017": {
    "tamanho": 1417630,
@@ -1327,11 +1377,13 @@
   },
   "DOSP2015": {
    "tamanho": 27098758,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOSP2016": {
    "tamanho": 30767544,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOSP2017": {
    "tamanho": 29518804,
@@ -1380,11 +1432,13 @@
   },
   "DOTO2015": {
    "tamanho": 750388,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOTO2016": {
    "tamanho": 808002,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "DOTO2017": {
    "tamanho": 892175,
@@ -1676,99 +1730,123 @@
   },
   "RDAC1501": {
    "tamanho": 316098,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1502": {
    "tamanho": 295182,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1503": {
    "tamanho": 342767,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1504": {
    "tamanho": 285665,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1505": {
    "tamanho": 302445,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1506": {
    "tamanho": 302921,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1507": {
    "tamanho": 288578,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1508": {
    "tamanho": 308032,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1509": {
    "tamanho": 320223,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1510": {
    "tamanho": 306466,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1511": {
    "tamanho": 294883,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1512": {
    "tamanho": 301244,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1601": {
    "tamanho": 260204,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1602": {
    "tamanho": 307411,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1603": {
    "tamanho": 303286,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1604": {
    "tamanho": 294562,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1605": {
    "tamanho": 300573,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1606": {
    "tamanho": 320414,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1607": {
    "tamanho": 317701,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1608": {
    "tamanho": 309715,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1609": {
    "tamanho": 299942,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1610": {
    "tamanho": 306360,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1611": {
    "tamanho": 274460,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1612": {
    "tamanho": 275277,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAC1701": {
    "tamanho": 262875,
@@ -2362,99 +2440,123 @@
   },
   "RDAL1501": {
    "tamanho": 946505,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1502": {
    "tamanho": 956348,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1503": {
    "tamanho": 982640,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1504": {
    "tamanho": 968206,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1505": {
    "tamanho": 1067015,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1506": {
    "tamanho": 1013209,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1507": {
    "tamanho": 1164887,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1508": {
    "tamanho": 1068400,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1509": {
    "tamanho": 1061759,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1510": {
    "tamanho": 978480,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1511": {
    "tamanho": 1004083,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1512": {
    "tamanho": 991597,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1601": {
    "tamanho": 972093,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1602": {
    "tamanho": 980643,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1603": {
    "tamanho": 1015350,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1604": {
    "tamanho": 1003504,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1605": {
    "tamanho": 1060041,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1606": {
    "tamanho": 1072310,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1607": {
    "tamanho": 1093761,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1608": {
    "tamanho": 1086633,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1609": {
    "tamanho": 1054621,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1610": {
    "tamanho": 1017438,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1611": {
    "tamanho": 957861,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1612": {
    "tamanho": 933544,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAL1701": {
    "tamanho": 990089,
@@ -3048,99 +3150,123 @@
   },
   "RDAM1501": {
    "tamanho": 871881,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1502": {
    "tamanho": 881303,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1503": {
    "tamanho": 893843,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1504": {
    "tamanho": 910940,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1505": {
    "tamanho": 989524,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1506": {
    "tamanho": 1011542,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1507": {
    "tamanho": 1045677,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1508": {
    "tamanho": 981189,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1509": {
    "tamanho": 968222,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1510": {
    "tamanho": 943705,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1511": {
    "tamanho": 949712,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1512": {
    "tamanho": 854874,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1601": {
    "tamanho": 892456,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1602": {
    "tamanho": 946956,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1603": {
    "tamanho": 985491,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1604": {
    "tamanho": 928200,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1605": {
    "tamanho": 975944,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1606": {
    "tamanho": 1015144,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1607": {
    "tamanho": 924870,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1608": {
    "tamanho": 965009,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1609": {
    "tamanho": 999027,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1610": {
    "tamanho": 869938,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1611": {
    "tamanho": 834956,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1612": {
    "tamanho": 825839,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAM1701": {
    "tamanho": 926194,
@@ -3734,99 +3860,123 @@
   },
   "RDAP1501": {
    "tamanho": 180281,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1502": {
    "tamanho": 145943,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1503": {
    "tamanho": 186354,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1504": {
    "tamanho": 195915,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1505": {
    "tamanho": 194602,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1506": {
    "tamanho": 203398,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1507": {
    "tamanho": 194873,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1508": {
    "tamanho": 183416,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1509": {
    "tamanho": 205437,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1510": {
    "tamanho": 201774,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1511": {
    "tamanho": 184006,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1512": {
    "tamanho": 181671,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1601": {
    "tamanho": 167039,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1602": {
    "tamanho": 164332,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1603": {
    "tamanho": 164119,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1604": {
    "tamanho": 173226,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1605": {
    "tamanho": 177303,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1606": {
    "tamanho": 191323,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1607": {
    "tamanho": 191765,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1608": {
    "tamanho": 181606,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1609": {
    "tamanho": 183443,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1610": {
    "tamanho": 177368,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1611": {
    "tamanho": 179942,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1612": {
    "tamanho": 179799,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDAP1701": {
    "tamanho": 177556,
@@ -4420,99 +4570,123 @@
   },
   "RDBA1501": {
    "tamanho": 4824205,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1502": {
    "tamanho": 4471789,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1503": {
    "tamanho": 4996976,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1504": {
    "tamanho": 4788437,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1505": {
    "tamanho": 4974054,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1506": {
    "tamanho": 4800977,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1507": {
    "tamanho": 5066860,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1508": {
    "tamanho": 5210194,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1509": {
    "tamanho": 5140932,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1510": {
    "tamanho": 5166457,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1511": {
    "tamanho": 5031053,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1512": {
    "tamanho": 4635448,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1601": {
    "tamanho": 4635410,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1602": {
    "tamanho": 4648266,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1603": {
    "tamanho": 4960573,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1604": {
    "tamanho": 5036715,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1605": {
    "tamanho": 4965474,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1606": {
    "tamanho": 4724003,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1607": {
    "tamanho": 4837631,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1608": {
    "tamanho": 5074674,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1609": {
    "tamanho": 4977716,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1610": {
    "tamanho": 4896829,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1611": {
    "tamanho": 4404588,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1612": {
    "tamanho": 4254972,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDBA1701": {
    "tamanho": 4551192,
@@ -5106,99 +5280,123 @@
   },
   "RDCE1501": {
    "tamanho": 2715030,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1502": {
    "tamanho": 2590972,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1503": {
    "tamanho": 2832557,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1504": {
    "tamanho": 2841293,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1505": {
    "tamanho": 2938396,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1506": {
    "tamanho": 2867069,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1507": {
    "tamanho": 2925025,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1508": {
    "tamanho": 2925274,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1509": {
    "tamanho": 2938958,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1510": {
    "tamanho": 2842179,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1511": {
    "tamanho": 2813747,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1512": {
    "tamanho": 2662164,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1601": {
    "tamanho": 2661764,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1602": {
    "tamanho": 2635229,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1603": {
    "tamanho": 2720650,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1604": {
    "tamanho": 2867847,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1605": {
    "tamanho": 2901006,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1606": {
    "tamanho": 2859008,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1607": {
    "tamanho": 2803380,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1608": {
    "tamanho": 2881708,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1609": {
    "tamanho": 2842497,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1610": {
    "tamanho": 2825019,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1611": {
    "tamanho": 2751866,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1612": {
    "tamanho": 2652860,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDCE1701": {
    "tamanho": 2634384,
@@ -5792,99 +5990,123 @@
   },
   "RDDF1501": {
    "tamanho": 993631,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1502": {
    "tamanho": 992786,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1503": {
    "tamanho": 1102500,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1504": {
    "tamanho": 1141348,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1505": {
    "tamanho": 1167455,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1506": {
    "tamanho": 1132811,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1507": {
    "tamanho": 1166234,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1508": {
    "tamanho": 1073135,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1509": {
    "tamanho": 994501,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1510": {
    "tamanho": 936810,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1511": {
    "tamanho": 1006342,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1512": {
    "tamanho": 921543,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1601": {
    "tamanho": 983353,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1602": {
    "tamanho": 968044,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1603": {
    "tamanho": 1155585,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1604": {
    "tamanho": 1210817,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1605": {
    "tamanho": 1275588,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1606": {
    "tamanho": 1240845,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1607": {
    "tamanho": 1128435,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1608": {
    "tamanho": 1329862,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1609": {
    "tamanho": 1182706,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1610": {
    "tamanho": 1167006,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1611": {
    "tamanho": 1208726,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1612": {
    "tamanho": 1153746,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDDF1701": {
    "tamanho": 1275477,
@@ -6478,99 +6700,123 @@
   },
   "RDES1501": {
    "tamanho": 1430639,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1502": {
    "tamanho": 1418203,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1503": {
    "tamanho": 1513944,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1504": {
    "tamanho": 1467616,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1505": {
    "tamanho": 1502861,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1506": {
    "tamanho": 1558730,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1507": {
    "tamanho": 1600121,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1508": {
    "tamanho": 1552163,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1509": {
    "tamanho": 1426920,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1510": {
    "tamanho": 1484210,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1511": {
    "tamanho": 1540567,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1512": {
    "tamanho": 1379398,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1601": {
    "tamanho": 1451513,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1602": {
    "tamanho": 1376169,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1603": {
    "tamanho": 1457090,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1604": {
    "tamanho": 1468141,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1605": {
    "tamanho": 1507561,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1606": {
    "tamanho": 1563347,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1607": {
    "tamanho": 1542740,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1608": {
    "tamanho": 1558810,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1609": {
    "tamanho": 1478085,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1610": {
    "tamanho": 1497452,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1611": {
    "tamanho": 1488833,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1612": {
    "tamanho": 1546176,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDES1701": {
    "tamanho": 1499390,
@@ -7164,99 +7410,123 @@
   },
   "RDGO1501": {
    "tamanho": 2118215,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1502": {
    "tamanho": 2023292,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1503": {
    "tamanho": 2302347,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1504": {
    "tamanho": 2207859,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1505": {
    "tamanho": 2246571,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1506": {
    "tamanho": 2204148,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1507": {
    "tamanho": 2138291,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1508": {
    "tamanho": 2111688,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1509": {
    "tamanho": 2107515,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1510": {
    "tamanho": 2095646,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1511": {
    "tamanho": 2114221,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1512": {
    "tamanho": 1974200,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1601": {
    "tamanho": 2008223,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1602": {
    "tamanho": 1990439,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1603": {
    "tamanho": 2158749,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1604": {
    "tamanho": 2122901,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1605": {
    "tamanho": 2010095,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1606": {
    "tamanho": 2112139,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1607": {
    "tamanho": 1968491,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1608": {
    "tamanho": 2086377,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1609": {
    "tamanho": 2003672,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1610": {
    "tamanho": 1935747,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1611": {
    "tamanho": 1887373,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1612": {
    "tamanho": 1907489,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDGO1701": {
    "tamanho": 1956273,
@@ -7850,99 +8120,123 @@
   },
   "RDMA1501": {
    "tamanho": 2138561,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1502": {
    "tamanho": 2211019,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1503": {
    "tamanho": 2461379,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1504": {
    "tamanho": 2371121,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1505": {
    "tamanho": 2448689,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1506": {
    "tamanho": 2409251,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1507": {
    "tamanho": 2423776,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1508": {
    "tamanho": 2407841,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1509": {
    "tamanho": 2382280,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1510": {
    "tamanho": 2383505,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1511": {
    "tamanho": 2310877,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1512": {
    "tamanho": 2283873,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1601": {
    "tamanho": 2328574,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1602": {
    "tamanho": 2297011,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1603": {
    "tamanho": 2338606,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1604": {
    "tamanho": 2375383,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1605": {
    "tamanho": 2397542,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1606": {
    "tamanho": 2374288,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1607": {
    "tamanho": 2301761,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1608": {
    "tamanho": 2350637,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1609": {
    "tamanho": 2287388,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1610": {
    "tamanho": 2198897,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1611": {
    "tamanho": 2102793,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1612": {
    "tamanho": 1791699,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMA1701": {
    "tamanho": 2086546,
@@ -8536,99 +8830,123 @@
   },
   "RDMG1501": {
    "tamanho": 7798915,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1502": {
    "tamanho": 7551575,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1503": {
    "tamanho": 8057415,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1504": {
    "tamanho": 8043371,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1505": {
    "tamanho": 8308147,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1506": {
    "tamanho": 8157788,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1507": {
    "tamanho": 8106342,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1508": {
    "tamanho": 7771783,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1509": {
    "tamanho": 8022017,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1510": {
    "tamanho": 7813864,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1511": {
    "tamanho": 7707644,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1512": {
    "tamanho": 7540705,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1601": {
    "tamanho": 7605837,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1602": {
    "tamanho": 7487622,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1603": {
    "tamanho": 7850435,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1604": {
    "tamanho": 7754328,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1605": {
    "tamanho": 7903742,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1606": {
    "tamanho": 8075921,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1607": {
    "tamanho": 7858294,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1608": {
    "tamanho": 7919261,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1609": {
    "tamanho": 7730045,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1610": {
    "tamanho": 7530218,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1611": {
    "tamanho": 7325308,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1612": {
    "tamanho": 7638431,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMG1701": {
    "tamanho": 7561245,
@@ -9222,99 +9540,123 @@
   },
   "RDMS1501": {
    "tamanho": 994993,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1502": {
    "tamanho": 1041129,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1503": {
    "tamanho": 1049438,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1504": {
    "tamanho": 1081508,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1505": {
    "tamanho": 1093131,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1506": {
    "tamanho": 1066247,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1507": {
    "tamanho": 1073321,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1508": {
    "tamanho": 1051738,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1509": {
    "tamanho": 1058257,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1510": {
    "tamanho": 1032553,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1511": {
    "tamanho": 990652,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1512": {
    "tamanho": 916685,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1601": {
    "tamanho": 1041446,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1602": {
    "tamanho": 996808,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1603": {
    "tamanho": 1029585,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1604": {
    "tamanho": 1024062,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1605": {
    "tamanho": 1024414,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1606": {
    "tamanho": 1064547,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1607": {
    "tamanho": 1065346,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1608": {
    "tamanho": 1061538,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1609": {
    "tamanho": 1056325,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1610": {
    "tamanho": 1007746,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1611": {
    "tamanho": 1026543,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1612": {
    "tamanho": 1004725,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMS1701": {
    "tamanho": 1002427,
@@ -9908,99 +10250,123 @@
   },
   "RDMT1501": {
    "tamanho": 1066192,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1502": {
    "tamanho": 1102121,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1503": {
    "tamanho": 1149609,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1504": {
    "tamanho": 1159234,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1505": {
    "tamanho": 1206650,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1506": {
    "tamanho": 1184683,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1507": {
    "tamanho": 1183335,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1508": {
    "tamanho": 1143792,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1509": {
    "tamanho": 1187828,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1510": {
    "tamanho": 1177161,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1511": {
    "tamanho": 1139821,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1512": {
    "tamanho": 1134932,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1601": {
    "tamanho": 1161922,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1602": {
    "tamanho": 1098502,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1603": {
    "tamanho": 1198050,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1604": {
    "tamanho": 1235030,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1605": {
    "tamanho": 1172808,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1606": {
    "tamanho": 1224981,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1607": {
    "tamanho": 1201696,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1608": {
    "tamanho": 1237485,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1609": {
    "tamanho": 1237375,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1610": {
    "tamanho": 1197873,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1611": {
    "tamanho": 1132638,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1612": {
    "tamanho": 1070458,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDMT1701": {
    "tamanho": 1107214,
@@ -10594,99 +10960,123 @@
   },
   "RDPA1501": {
    "tamanho": 2527551,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1502": {
    "tamanho": 2509489,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1503": {
    "tamanho": 2563921,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1504": {
    "tamanho": 2618686,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1505": {
    "tamanho": 2630541,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1506": {
    "tamanho": 2602870,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1507": {
    "tamanho": 2597388,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1508": {
    "tamanho": 2651436,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1509": {
    "tamanho": 2558307,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1510": {
    "tamanho": 2537056,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1511": {
    "tamanho": 2401971,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1512": {
    "tamanho": 2385342,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1601": {
    "tamanho": 2420770,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1602": {
    "tamanho": 2627625,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1603": {
    "tamanho": 2507518,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1604": {
    "tamanho": 2558238,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1605": {
    "tamanho": 2514026,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1606": {
    "tamanho": 2487426,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1607": {
    "tamanho": 2525897,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1608": {
    "tamanho": 2621449,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1609": {
    "tamanho": 2546208,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1610": {
    "tamanho": 2556291,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1611": {
    "tamanho": 2376417,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1612": {
    "tamanho": 2355719,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPA1701": {
    "tamanho": 2474860,
@@ -11280,99 +11670,123 @@
   },
   "RDPB1501": {
    "tamanho": 1092928,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1502": {
    "tamanho": 1038012,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1503": {
    "tamanho": 1153318,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1504": {
    "tamanho": 1122730,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1505": {
    "tamanho": 1122750,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1506": {
    "tamanho": 1152018,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1507": {
    "tamanho": 1187093,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1508": {
    "tamanho": 1162778,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1509": {
    "tamanho": 1140547,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1510": {
    "tamanho": 1110416,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1511": {
    "tamanho": 1020974,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1512": {
    "tamanho": 1011358,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1601": {
    "tamanho": 984103,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1602": {
    "tamanho": 1092344,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1603": {
    "tamanho": 1110083,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1604": {
    "tamanho": 1114785,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1605": {
    "tamanho": 1145794,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1606": {
    "tamanho": 1128309,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1607": {
    "tamanho": 1090388,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1608": {
    "tamanho": 1135266,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1609": {
    "tamanho": 1070868,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1610": {
    "tamanho": 1091014,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1611": {
    "tamanho": 1030310,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1612": {
    "tamanho": 1024384,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPB1701": {
    "tamanho": 1078607,
@@ -11966,99 +12380,123 @@
   },
   "RDPE1501": {
    "tamanho": 3122372,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1502": {
    "tamanho": 3006934,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1503": {
    "tamanho": 3312192,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1504": {
    "tamanho": 3317263,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1505": {
    "tamanho": 3384397,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1506": {
    "tamanho": 3372778,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1507": {
    "tamanho": 3269421,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1508": {
    "tamanho": 3298973,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1509": {
    "tamanho": 3187160,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1510": {
    "tamanho": 3175668,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1511": {
    "tamanho": 3201431,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1512": {
    "tamanho": 3067815,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1601": {
    "tamanho": 3182632,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1602": {
    "tamanho": 3116213,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1603": {
    "tamanho": 3277163,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1604": {
    "tamanho": 3234137,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1605": {
    "tamanho": 3353130,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1606": {
    "tamanho": 3289693,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1607": {
    "tamanho": 3378816,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1608": {
    "tamanho": 3452578,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1609": {
    "tamanho": 3389906,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1610": {
    "tamanho": 3288231,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1611": {
    "tamanho": 3103060,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1612": {
    "tamanho": 3132672,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPE1701": {
    "tamanho": 3129728,
@@ -12652,99 +13090,123 @@
   },
   "RDPI1501": {
    "tamanho": 1149292,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1502": {
    "tamanho": 1144884,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1503": {
    "tamanho": 1205904,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1504": {
    "tamanho": 1239041,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1505": {
    "tamanho": 1297684,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1506": {
    "tamanho": 1221882,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1507": {
    "tamanho": 1199716,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1508": {
    "tamanho": 1247005,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1509": {
    "tamanho": 1222165,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1510": {
    "tamanho": 1297645,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1511": {
    "tamanho": 1326715,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1512": {
    "tamanho": 1226844,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1601": {
    "tamanho": 1272221,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1602": {
    "tamanho": 1235739,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1603": {
    "tamanho": 1323797,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1604": {
    "tamanho": 1294850,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1605": {
    "tamanho": 1310568,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1606": {
    "tamanho": 1345336,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1607": {
    "tamanho": 1319180,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1608": {
    "tamanho": 1295558,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1609": {
    "tamanho": 1290698,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1610": {
    "tamanho": 1263329,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1611": {
    "tamanho": 1238164,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1612": {
    "tamanho": 1216001,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPI1701": {
    "tamanho": 1251504,
@@ -13338,99 +13800,123 @@
   },
   "RDPR1501": {
    "tamanho": 4666853,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1502": {
    "tamanho": 4648138,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1503": {
    "tamanho": 4877020,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1504": {
    "tamanho": 4914510,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1505": {
    "tamanho": 5065287,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1506": {
    "tamanho": 5009194,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1507": {
    "tamanho": 5072499,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1508": {
    "tamanho": 4943839,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1509": {
    "tamanho": 4925613,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1510": {
    "tamanho": 4877283,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1511": {
    "tamanho": 4935010,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1512": {
    "tamanho": 4809719,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1601": {
    "tamanho": 4812925,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1602": {
    "tamanho": 4766445,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1603": {
    "tamanho": 5070494,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1604": {
    "tamanho": 5153105,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1605": {
    "tamanho": 5327776,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1606": {
    "tamanho": 5231615,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1607": {
    "tamanho": 5213511,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1608": {
    "tamanho": 5142924,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1609": {
    "tamanho": 5135107,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1610": {
    "tamanho": 5196337,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1611": {
    "tamanho": 5090327,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1612": {
    "tamanho": 4903465,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDPR1701": {
    "tamanho": 4868640,
@@ -14024,99 +14510,123 @@
   },
   "RDRJ1501": {
    "tamanho": 4154031,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1502": {
    "tamanho": 3984397,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1503": {
    "tamanho": 4507722,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1504": {
    "tamanho": 4537788,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1505": {
    "tamanho": 4489305,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1506": {
    "tamanho": 4472757,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1507": {
    "tamanho": 4701652,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1508": {
    "tamanho": 4517633,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1509": {
    "tamanho": 4357324,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1510": {
    "tamanho": 4441898,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1511": {
    "tamanho": 4283692,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1512": {
    "tamanho": 4139278,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1601": {
    "tamanho": 4187567,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1602": {
    "tamanho": 3993797,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1603": {
    "tamanho": 4494441,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1604": {
    "tamanho": 4330615,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1605": {
    "tamanho": 4114880,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1606": {
    "tamanho": 4194363,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1607": {
    "tamanho": 4207394,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1608": {
    "tamanho": 4333869,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1609": {
    "tamanho": 4071252,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1610": {
    "tamanho": 3921524,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1611": {
    "tamanho": 3972337,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1612": {
    "tamanho": 3965529,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRJ1701": {
    "tamanho": 3939409,
@@ -14710,99 +15220,123 @@
   },
   "RDRN1501": {
    "tamanho": 896805,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1502": {
    "tamanho": 834254,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1503": {
    "tamanho": 974768,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1504": {
    "tamanho": 947911,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1505": {
    "tamanho": 997216,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1506": {
    "tamanho": 987509,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1507": {
    "tamanho": 1054106,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1508": {
    "tamanho": 1017073,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1509": {
    "tamanho": 1024043,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1510": {
    "tamanho": 1039725,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1511": {
    "tamanho": 979288,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1512": {
    "tamanho": 870610,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1601": {
    "tamanho": 924489,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1602": {
    "tamanho": 883890,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1603": {
    "tamanho": 1000862,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1604": {
    "tamanho": 1022270,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1605": {
    "tamanho": 1023633,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1606": {
    "tamanho": 1018187,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1607": {
    "tamanho": 973992,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1608": {
    "tamanho": 929444,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1609": {
    "tamanho": 825047,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1610": {
    "tamanho": 1000604,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1611": {
    "tamanho": 930967,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1612": {
    "tamanho": 962947,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRN1701": {
    "tamanho": 943260,
@@ -15396,99 +15930,123 @@
   },
   "RDRO1501": {
    "tamanho": 652127,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1502": {
    "tamanho": 604048,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1503": {
    "tamanho": 610235,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1504": {
    "tamanho": 595334,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1505": {
    "tamanho": 674847,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1506": {
    "tamanho": 656346,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1507": {
    "tamanho": 686670,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1508": {
    "tamanho": 626118,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1509": {
    "tamanho": 617327,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1510": {
    "tamanho": 634620,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1511": {
    "tamanho": 613287,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1512": {
    "tamanho": 565865,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1601": {
    "tamanho": 612200,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1602": {
    "tamanho": 639026,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1603": {
    "tamanho": 636801,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1604": {
    "tamanho": 670085,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1605": {
    "tamanho": 634230,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1606": {
    "tamanho": 672816,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1607": {
    "tamanho": 652197,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1608": {
    "tamanho": 637804,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1609": {
    "tamanho": 618085,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1610": {
    "tamanho": 582030,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1611": {
    "tamanho": 598116,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1612": {
    "tamanho": 593513,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRO1701": {
    "tamanho": 622834,
@@ -16082,99 +16640,123 @@
   },
   "RDRR1501": {
    "tamanho": 196730,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1502": {
    "tamanho": 212907,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1503": {
    "tamanho": 186027,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1504": {
    "tamanho": 238477,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1505": {
    "tamanho": 200412,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1506": {
    "tamanho": 179515,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1507": {
    "tamanho": 230058,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1508": {
    "tamanho": 248108,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1509": {
    "tamanho": 219242,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1510": {
    "tamanho": 228697,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1511": {
    "tamanho": 196766,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1512": {
    "tamanho": 175984,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1601": {
    "tamanho": 196012,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1602": {
    "tamanho": 180835,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1603": {
    "tamanho": 214891,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1604": {
    "tamanho": 240021,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1605": {
    "tamanho": 253934,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1606": {
    "tamanho": 238517,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1607": {
    "tamanho": 279438,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1608": {
    "tamanho": 268177,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1609": {
    "tamanho": 272534,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1610": {
    "tamanho": 277780,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1611": {
    "tamanho": 275559,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1612": {
    "tamanho": 234840,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRR1701": {
    "tamanho": 234889,
@@ -16763,99 +17345,123 @@
   },
   "RDRS1501": {
    "tamanho": 4753393,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1502": {
    "tamanho": 4580691,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1503": {
    "tamanho": 5104989,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1504": {
    "tamanho": 5031434,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1505": {
    "tamanho": 5066789,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1506": {
    "tamanho": 5179579,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1507": {
    "tamanho": 5269239,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1508": {
    "tamanho": 5137079,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1509": {
    "tamanho": 4861054,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1510": {
    "tamanho": 4888203,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1511": {
    "tamanho": 5069885,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1512": {
    "tamanho": 4742137,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1601": {
    "tamanho": 4516083,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1602": {
    "tamanho": 4652443,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1603": {
    "tamanho": 4805434,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1604": {
    "tamanho": 4817522,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1605": {
    "tamanho": 4846750,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1606": {
    "tamanho": 4878259,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1607": {
    "tamanho": 5006729,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1608": {
    "tamanho": 5062032,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1609": {
    "tamanho": 4724759,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1610": {
    "tamanho": 5068668,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1611": {
    "tamanho": 4800215,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1612": {
    "tamanho": 4782113,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDRS1701": {
    "tamanho": 4619478,
@@ -17449,99 +18055,123 @@
   },
   "RDSC1501": {
    "tamanho": 2747269,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1502": {
    "tamanho": 2717790,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1503": {
    "tamanho": 2879308,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1504": {
    "tamanho": 2905816,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1505": {
    "tamanho": 2886925,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1506": {
    "tamanho": 2975485,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1507": {
    "tamanho": 3012915,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1508": {
    "tamanho": 3123703,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1509": {
    "tamanho": 3062950,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1510": {
    "tamanho": 3120491,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1511": {
    "tamanho": 2860279,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1512": {
    "tamanho": 2791695,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1601": {
    "tamanho": 2825319,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1602": {
    "tamanho": 2819924,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1603": {
    "tamanho": 2871720,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1604": {
    "tamanho": 3044784,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1605": {
    "tamanho": 3094830,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1606": {
    "tamanho": 3127849,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1607": {
    "tamanho": 3001241,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1608": {
    "tamanho": 3086879,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1609": {
    "tamanho": 3095777,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1610": {
    "tamanho": 3054511,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1611": {
    "tamanho": 2995830,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1612": {
    "tamanho": 2799997,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSC1701": {
    "tamanho": 2861651,
@@ -18135,99 +18765,123 @@
   },
   "RDSE1501": {
    "tamanho": 493976,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1502": {
    "tamanho": 481065,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1503": {
    "tamanho": 557153,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1504": {
    "tamanho": 562126,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1505": {
    "tamanho": 594576,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1506": {
    "tamanho": 553907,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1507": {
    "tamanho": 578440,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1508": {
    "tamanho": 582390,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1509": {
    "tamanho": 573578,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1510": {
    "tamanho": 569389,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1511": {
    "tamanho": 539331,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1512": {
    "tamanho": 479865,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1601": {
    "tamanho": 496048,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1602": {
    "tamanho": 489183,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1603": {
    "tamanho": 555133,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1604": {
    "tamanho": 559326,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1605": {
    "tamanho": 592389,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1606": {
    "tamanho": 546474,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1607": {
    "tamanho": 602242,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1608": {
    "tamanho": 910238,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1609": {
    "tamanho": 434177,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1610": {
    "tamanho": 436946,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1611": {
    "tamanho": 479961,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1612": {
    "tamanho": 492303,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSE1701": {
    "tamanho": 507666,
@@ -18821,99 +19475,123 @@
   },
   "RDSP1501": {
    "tamanho": 15277346,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1502": {
    "tamanho": 14899189,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1503": {
    "tamanho": 16334101,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1504": {
    "tamanho": 16302946,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1505": {
    "tamanho": 16390388,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1506": {
    "tamanho": 16277144,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1507": {
    "tamanho": 16273929,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1508": {
    "tamanho": 15990071,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1509": {
    "tamanho": 15646147,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1510": {
    "tamanho": 15701007,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1511": {
    "tamanho": 15059045,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1512": {
    "tamanho": 15141672,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1601": {
    "tamanho": 14818924,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1602": {
    "tamanho": 14876531,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1603": {
    "tamanho": 16103107,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1604": {
    "tamanho": 15989618,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1605": {
    "tamanho": 16089689,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1606": {
    "tamanho": 16501498,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1607": {
    "tamanho": 16137589,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1608": {
    "tamanho": 16202587,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1609": {
    "tamanho": 15762102,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1610": {
    "tamanho": 15475356,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1611": {
    "tamanho": 15205327,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1612": {
    "tamanho": 15255430,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDSP1701": {
    "tamanho": 14842184,
@@ -19507,99 +20185,123 @@
   },
   "RDTO1501": {
    "tamanho": 565375,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1502": {
    "tamanho": 543192,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1503": {
    "tamanho": 566515,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1504": {
    "tamanho": 602493,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1505": {
    "tamanho": 537954,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1506": {
    "tamanho": 572215,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1507": {
    "tamanho": 571832,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1508": {
    "tamanho": 529111,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1509": {
    "tamanho": 482704,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1510": {
    "tamanho": 488441,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1511": {
    "tamanho": 498170,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1512": {
    "tamanho": 413514,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1601": {
    "tamanho": 438778,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1602": {
    "tamanho": 529940,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1603": {
    "tamanho": 542980,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1604": {
    "tamanho": 513296,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1605": {
    "tamanho": 516060,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1606": {
    "tamanho": 513995,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1607": {
    "tamanho": 539298,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1608": {
    "tamanho": 495243,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1609": {
    "tamanho": 467963,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1610": {
    "tamanho": 462918,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1611": {
    "tamanho": 509617,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1612": {
    "tamanho": 487166,
-   "processado_em": "adotado"
+   "versao": 2,
+   "processado_em": "2026-12-19"
   },
   "RDTO1701": {
    "tamanho": 455595,
@@ -20192,5 +20894,5 @@
    "processado_em": "2026-12-19"
   }
  },
- "pendentes": 702
+ "pendentes": 0
 }
