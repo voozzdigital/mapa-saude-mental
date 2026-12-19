@@ -29,6 +29,13 @@
 
   <main id="app">
     <form class="filters" onsubmit="return false" aria-label="Filtros">
+      <div class="busca">
+        <label for="f-busca">Buscar município ou estado</label>
+        <input id="f-busca" type="search" autocomplete="off" spellcheck="false"
+          placeholder="Ex.: Campinas, Juazeiro BA…" role="combobox"
+          aria-autocomplete="list" aria-expanded="false" aria-controls="busca-lista" />
+        <ul id="busca-lista" class="busca-lista" role="listbox" aria-label="Resultados da busca" hidden></ul>
+      </div>
       <label>Indicador<select id="f-source"></select></label>
       <label><span id="l-group">Diagnóstico</span><select id="f-group"></select></label>
       <label>De<select id="f-y0"></select></label>

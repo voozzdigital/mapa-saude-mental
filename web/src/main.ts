@@ -5,6 +5,7 @@ import type { Topology } from "topojson-specification";
 import "./style.css";
 import { classOf, empiricalBayes, fmt, fmtRate, quantileBreaks, rate } from "./stats";
 import { barList, lineChart, shareBars } from "./charts";
+import { setupSearch, type SearchItem } from "./search";
 
 // ------------------------------------------------------------------ tipos
 type Group = { id: string; label: string; cid?: string };
@@ -68,6 +69,9 @@ let munIdx = new Map<string, number>();
 let pop: { years: number[]; pop: Record<string, number[]> };
 const data: Partial<Record<SourceId, SourceData>> = {};
 let map: maplibregl.Map;
+type BBox = [number, number, number, number];
+const bboxes = { mun: new Map<string, BBox>(), uf: new Map<string, BBox>() };
+let search: ReturnType<typeof setupSearch> | null = null;
 
 // resultados da seleção atual (recalculados em compute())
 let cur = {
@@ -151,7 +155,49 @@ function setupControls() {
     };
   });
   $<HTMLInputElement>("#f-smooth").onchange = (e) => { state.smooth = (e.target as HTMLInputElement).checked; refresh(); };
-  $<HTMLButtonElement>("#btn-br").onclick = () => selectArea("br", "BR");
+  $<HTMLButtonElement>("#btn-br").onclick = () => {
+    selectArea("br", "BR");
+    map.fitBounds([[-74, -34], [-34.5, 5.5]], { padding: 12 });
+  };
+
+  const lastPop = pop.pop[String(pop.years[pop.years.length - 1])] ?? [];
+  const items: SearchItem[] = [
+    ...UF_SIGLAS.map((uf) => ({ kind: "uf" as const, id: uf, nome: UF_NAME[uf], uf, ufNome: UF_NAME[uf] })),
+    ...muns.map((m, i) => ({ kind: "mun" as const, id: m.id, nome: m.nome, uf: m.uf, ufNome: UF_NAME[m.uf], pop: lastPop[i] })),
+  ];
+  search = setupSearch({
+    input: $<HTMLInputElement>("#f-busca"),
+    list: $<HTMLUListElement>("#busca-lista"),
+    items,
+    onPick: (it) => goTo(it.kind, it.id),
+  });
+}
+
+/** Seleciona a área, troca para o nível certo e aproxima o mapa dela. */
+function goTo(kind: Level, id: string) {
+  if (kind === "mun" && state.level !== "mun") { state.level = "mun"; refresh(); }
+  selectArea(kind, id);
+  const b = bboxes[kind].get(id);
+  if (b) {
+    map.fitBounds([[b[0], b[1]], [b[2], b[3]]], {
+      padding: 40, maxZoom: kind === "mun" ? 7.5 : 6, duration: 900,
+    });
+  }
+  // em telas estreitas o painel fica abaixo do mapa
+  if (window.matchMedia("(max-width: 960px)").matches) $("#map").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function bboxOf(g: GeoJSON.Geometry): BBox {
+  const b: BBox = [180, 90, -180, -90];
+  const walk = (c: unknown): void => {
+    if (typeof (c as number[])[0] === "number") {
+      const [x, y] = c as number[];
+      if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y;
+      if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y;
+    } else (c as unknown[]).forEach(walk);
+  };
+  if ("coordinates" in g) walk(g.coordinates);
+  return b;
 }
 
 function yearLabel(y: number): string {
@@ -252,6 +298,9 @@ function buildMap(munTopo: Topology, ufTopo: Topology) {
   const ufGeo = feature(ufTopo, ufTopo.objects[Object.keys(ufTopo.objects)[0]]) as unknown as GeoJSON.FeatureCollection;
   munGeo.features.forEach((f) => { f.properties = { id: String(f.properties!.codarea).slice(0, 6) }; });
   ufGeo.features.forEach((f) => { f.properties = { id: UF_BY_CODE[String(f.properties!.codarea)]?.[0] ?? "" }; });
+  for (const [kind, geo] of [["mun", munGeo], ["uf", ufGeo]] as const) {
+    geo.features.forEach((f) => bboxes[kind].set(String(f.properties!.id), bboxOf(f.geometry)));
+  }
 
   map = new maplibregl.Map({
     container: "map",
@@ -396,6 +445,10 @@ function selectArea(kind: "br" | Level, id: string) {
   }
   state.sel = { kind, id };
   if (kind !== "br") map.setFeatureState({ source: kind, id }, { sel: true });
+  if (search) {
+    if (kind === "mun") { const m = muns[munIdx.get(id)!]; search.show(`${m.nome} – ${m.uf}`); }
+    else search.show(kind === "uf" ? UF_NAME[id] : "");
+  }
   renderPanel();
 }
 
