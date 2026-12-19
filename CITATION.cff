@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Se usar este software ou o site, cite-o com os metadados abaixo."
+title: "Mapa da Saúde Mental no Brasil"
+abstract: >-
+  Mapa interativo com indicadores de saúde mental por estado e município
+  (internações por transtornos mentais no SIH/SUS e mortalidade por suicídio
+  no SIM), a partir de dados abertos do DATASUS e do IBGE, atualizado
+  automaticamente. Um produto da MintisLab.
+type: software
+authors:
+  - given-names: Oliver
+    family-names: Reinis
+    orcid: "https://orcid.org/0000-0002-7212-3195"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25422431
+    description: Arquivo do código no Zenodo
+doi: 10.5281/zenodo.25422431
+url: "https://www.mapadasaudemental.app.br"
+repository-code: "https://github.com/voozzdigital/mapa-saude-mental"
+license: MIT
+version: "0.02"
+date-released: "2026-12-19"
+keywords:
+  - saúde mental
+  - DATASUS
+  - SIH/SUS
+  - SIM
+  - suicídio
+  - dados abertos
+  - mapa
+  - Brasil
