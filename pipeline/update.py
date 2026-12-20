@@ -49,7 +49,8 @@ def process(rf: D.RemoteFile) -> D.RemoteFile:
         except Exception:  # noqa: BLE001
             pass
     try:
-        aggs = D.aggregate_sih(path, rf) if rf.source == "sih" else D.aggregate_sim(path, rf)
+        agg_fn = {"sih": D.aggregate_sih, "sim": D.aggregate_sim, "cnes": D.aggregate_cnes}[rf.source]
+        aggs = agg_fn(path, rf)
         for name, agg in aggs.items():
             D.write_agg(agg, C.AGG / name / f"{rf.key}.csv.gz")
     finally:
@@ -66,7 +67,8 @@ def main() -> None:
     ap.add_argument("--max-files", type=int, default=0, help="limite de arquivos (teste)")
     args = ap.parse_args()
 
-    for d in (C.DATA, C.CACHE, *(C.AGG / n for ns in C.AGG_OUTPUTS.values() for n in ns)):
+    agg_dirs = [n for ns in C.AGG_OUTPUTS.values() for n in ns] + [f"cnes_{t.lower()}" for t in C.CNES_TIPOS]
+    for d in (C.DATA, C.CACHE, *(C.AGG / n for n in agg_dirs)):
         d.mkdir(parents=True, exist_ok=True)
 
     # IBGE: malhas/nomes uma vez; população quando surgir um ano novo
@@ -111,10 +113,12 @@ def main() -> None:
         # perdiam entradas): adota o tamanho atual em vez de baixar de novo
         adopted = 0
         for rf in remote:
-            if rf.key not in known and (C.AGG / rf.source / f"{rf.key}.csv.gz").exists():
+            outs = C.agg_outputs(rf.source, rf.key)
+            if rf.key not in known and (C.AGG / outs[0] / f"{rf.key}.csv.gz").exists():
                 # só conta como formato atual se todos os agregados da fonte existirem
-                complete = all((C.AGG / n / f"{rf.key}.csv.gz").exists() for n in C.AGG_OUTPUTS[rf.source])
-                known[rf.key] = {"tamanho": rf.size, "versao": C.AGG_VERSION if complete else 1,
+                complete = all((C.AGG / n / f"{rf.key}.csv.gz").exists() for n in outs)
+                known[rf.key] = {"tamanho": rf.size,
+                                 "versao": C.AGG_VERSION[rf.source] if complete else 0,
                                  "processado_em": "adotado"}
                 adopted += 1
         if adopted:
@@ -122,7 +126,7 @@ def main() -> None:
         # novo/alterado no FTP, ou agregado num formato antigo (C.AGG_VERSION)
         todo = [rf for rf in remote
                 if known.get(rf.key, {}).get("tamanho") != rf.size
-                or known.get(rf.key, {}).get("versao", 1) < C.AGG_VERSION]
+                or known.get(rf.key, {}).get("versao", 1) < C.AGG_VERSION[rf.source]]
         # mais recentes primeiro: o site ganha os dados novos antes do histórico
         todo.sort(key=lambda r: (r.year, r.month or 0, r.source), reverse=True)
         if args.max_files:
@@ -154,7 +158,7 @@ def main() -> None:
                     futures.pop(fut)
                     try:
                         fut.result()
-                        known[rf.key] = {"tamanho": rf.size, "versao": C.AGG_VERSION,
+                        known[rf.key] = {"tamanho": rf.size, "versao": C.AGG_VERSION[rf.source],
                                          "processado_em": datetime.now(timezone.utc).date().isoformat()}
                         done += 1
                         if done % 20 == 0:

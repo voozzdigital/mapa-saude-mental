@@ -7,6 +7,7 @@
   --border: #e3e3e0;
   --border-strong: #7a7a7a;
   --nodata: #e4e4e4;
+  --zero: #f1dfbf;
   --accent: #2370cd;
   --band: rgba(35, 112, 205, 0.08);
   /* degradê sequencial (azul), do menor para o maior valor */
@@ -27,6 +28,7 @@
     --border: #2e2e2e;
     --border-strong: #8a8a8a;
     --nodata: #2c2c2c;
+    --zero: #4d3d22;
     --accent: #6aabf1;
     --band: rgba(106, 171, 241, 0.12);
     /* no escuro, valores baixos se aproximam do fundo */
@@ -182,3 +184,15 @@ a { color: var(--accent); }
   max-width: 1440px; margin: 0 auto; padding: 8px 24px 32px; font-size: 0.875rem; text-align: center;
 }
 .site-footer p { margin: 4px 0; }
+
+.sw-zero { background: var(--zero); }
+.raps { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.raps th { text-align: right; font-weight: 500; color: var(--text-secondary); font-size: 11px; padding: 0 0 4px; }
+.raps th:first-child { text-align: left; }
+.raps td { padding: 3px 0; border-top: 1px solid var(--border); text-align: right; white-space: nowrap; }
+.raps td:first-child { text-align: left; white-space: normal; padding-right: 8px; }
+.raps tr.sub td { border-top: none; color: var(--text-secondary); font-size: 12px; padding: 1px 0; }
+.raps tr.sub td:first-child { padding-left: 12px; }
+.raps tr.zero td { color: var(--text-secondary); }
+.raps .cls { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 8px; background: var(--surface-2, var(--nodata)); margin-left: 4px; }
+[hidden] { display: none !important; }

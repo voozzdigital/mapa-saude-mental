@@ -22,9 +22,9 @@ Plano de implantação das próximas fontes de dados abertos do Mapa da Saúde M
 | 5 | mai/2027 | — | Ferramenta de cruzamento: mapa bivariado, dispersão, comparação de municípios |
 | 6 | jun/2027 em diante | PNS, PeNSE, INSS, SNGPC | Painéis de contexto por estado |
 
-### Fase 1 — Extrair mais dos arquivos que já baixamos (implementada em dez/2026)
+### Fase 1 — Extrair mais dos arquivos que já baixamos (concluída em dez/2026)
 
-> **Situação:** código no ar; os novos indicadores aparecem no site assim que o reprocessamento automático de todo o histórico terminar. O percentual de internações fora do município ficou no painel lateral; como camada própria do mapa, entra na Fase 5.
+> **Situação:** no ar. O percentual de internações fora do município ficou no painel lateral; como camada própria do mapa, entra na Fase 5.
 
 O SIH e o SIM já são baixados todos os dias, mas hoje só aproveitamos parte das colunas. Esta fase não acrescenta downloads novos: exige **um reprocessamento completo** (cerca de 5 horas no GitHub Actions, automático).
 
@@ -43,7 +43,9 @@ O SIH e o SIM já são baixados todos os dias, mas hoje só aproveitamos parte d
 - **Funil de gravidade (parcial):** internação por lesão autoprovocada → óbito por suicídio.
 - **Acesso:** municípios cujos moradores são internados majoritariamente em outra cidade.
 
-### Fase 2 — CNES: a rede de cuidado (fev/2027, ~2 semanas)
+### Fase 2 — CNES: a rede de cuidado (adiantada: implementada em dez/2026)
+
+> **Situação:** código no ar; os indicadores aparecem no site quando a carga automática dos arquivos do CNES (cerca de 1.300, de 2015 em diante) terminar. Ano a ano, cada retrato só é publicado com as 27 UFs completas. Em vez do arquivo SR, o tipo de CAPS, as residências terapêuticas e as unidades de acolhimento vêm das **habilitações** (arquivo HB), que é como o Ministério calcula a cobertura. Os cruzamentos abaixo ficam para a Fase 5, junto com as demais sobreposições.
 
 **Arquivos:** estabelecimentos (ST), leitos (LT), serviços especializados (SR, serviço 115 — atenção psicossocial) e profissionais (PF). Para conter o volume, usamos **uma competência por ano** (dezembro) e a mais recente; o arquivo PF é grande e pede leitura só das colunas necessárias.
 

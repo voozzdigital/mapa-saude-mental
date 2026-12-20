@@ -131,6 +131,95 @@ def _rede(mun_index: pd.Index, years: list[int]) -> dict:
             "fluxo": fluxo}
 
 
+def _cnes_files(tipo: str) -> dict[tuple[str, int], tuple[int, "Path"]]:
+    """(uf, ano) -> (mês, arquivo) do agregado mais recente de cada ano. Arquivos de
+    competências superadas no mesmo ano (ex.: novembro, quando sai dezembro) são apagados."""
+    best: dict = {}
+    for f in sorted((C.AGG / f"cnes_{tipo.lower()}").glob("*.csv.gz")):
+        k = f.name.replace(".csv.gz", "")  # STSP2412
+        uf, year, mm = k[2:4], 2000 + int(k[4:6]), int(k[6:8])
+        old = best.get((uf, year))
+        if old is None or mm > old[0]:
+            if old is not None:
+                old[1].unlink(missing_ok=True)
+            best[(uf, year)] = (mm, f)
+        else:
+            f.unlink(missing_ok=True)
+    return best
+
+
+def _sparse(s: pd.Series, pos: dict) -> list[int]:
+    """[índice do município, valor, ...] só para valores diferentes de zero."""
+    s = s[(s != 0) & s.index.isin(list(pos))]
+    out: list[int] = []
+    for m, v in s.items():
+        out += [pos[m], int(round(v))]
+    return out
+
+
+def _cnes(mun_index: pd.Index) -> dict | None:
+    """Estoque da rede (retrato do CNES em dezembro de cada ano, ou na competência
+    mais recente do ano corrente). Um ano só entra quando os quatro arquivos
+    (ST, HB, LT, PF) das 27 UFs estão agregados."""
+    files = {t: _cnes_files(t) for t in C.CNES_TIPOS}
+    years = sorted({y for (_, y) in files["ST"]})
+    years = [y for y in years
+             if all(all((uf, y) in files[t] for uf in C.UFS) for t in C.CNES_TIPOS)]
+    if not years:
+        return None
+    pos = {m: i for i, m in enumerate(mun_index)}
+
+    def read(tipo: str, y: int) -> pd.DataFrame:
+        return pd.concat((pd.read_csv(files[tipo][(uf, y)][1], dtype={"mun": str, "cnes": str})
+                          for uf in C.UFS), ignore_index=True)
+
+    caps_groups = [{"id": g[0], "label": g[1], "peso": g[3]} for g in C.CAPS_TIPOS]
+    caps_groups.append({"id": C.CAPS_SEM_TIPO[0], "label": C.CAPS_SEM_TIPO[1], "peso": C.CAPS_SEM_TIPO[2]})
+    peso = {g["id"]: g["peso"] for g in caps_groups}
+    sets: dict = {
+        "caps": {"groups": caps_groups, "counts": {g["id"]: {} for g in caps_groups}},
+        "residencial": {"groups": [{"id": g[0], "label": g[1]} for g in C.HAB_RESIDENCIAL],
+                        "counts": {g[0]: {} for g in C.HAB_RESIDENCIAL}},
+        "leitos": {"groups": [{"id": g[0], "label": g[1]} for g in C.CNES_LEITOS],
+                   "counts": {g[0]: {} for g in C.CNES_LEITOS}},
+        "prof": {"groups": [{"id": g[0], "label": g[1]} for g in C.CNES_PROF],
+                 "counts": {g[0]: {} for g in C.CNES_PROF}, "uf": {g[0]: {} for g in C.CNES_PROF}},
+    }
+    competencia = {}
+    for y in years:
+        mm = max(files["ST"][(uf, y)][0] for uf in C.UFS)
+        competencia[str(y)] = f"{mm:02d}/{y}"
+        st, hb = read("ST", y), read("HB", y)
+        # CAPS: estabelecimento tipo 70 ou com habilitação de CAPS; tipo = habilitação de maior peso
+        caps_hb = hb[hb["hab"].isin(peso)].copy()
+        caps_hb["peso"] = caps_hb["hab"].map(peso)
+        tipo = caps_hb.sort_values("peso").groupby("cnes").last()[["mun", "hab"]]
+        units = pd.concat([tipo.reset_index(), st[["cnes", "mun"]].assign(hab=pd.NA)])
+        units = units.drop_duplicates("cnes", keep="first")
+        units["hab"] = units["hab"].fillna(C.CAPS_SEM_TIPO[0])
+        g = units.groupby(["hab", "mun"]).size()
+        for gid in sets["caps"]["counts"]:
+            sets["caps"]["counts"][gid][str(y)] = _sparse(g.get(gid, pd.Series(dtype=int)), pos)
+        res = hb[hb["hab"].isin(sets["residencial"]["counts"])].drop_duplicates(["cnes", "hab"])
+        g = res.groupby(["hab", "mun"]).size()
+        for gid in sets["residencial"]["counts"]:
+            sets["residencial"]["counts"][gid][str(y)] = _sparse(g.get(gid, pd.Series(dtype=int)), pos)
+        lt = read("LT", y)
+        g = lt.groupby(["leito", "mun"])["sus"].sum()
+        for gid in sets["leitos"]["counts"]:
+            sets["leitos"]["counts"][gid][str(y)] = _sparse(g.get(gid, pd.Series(dtype=int)), pos)
+        pf = read("PF", y)
+        is_uf = pf["mun"].str.startswith("uf")
+        g = pf[~is_uf].groupby(["prof", "mun"])["n"].sum()
+        gu = pf[is_uf].groupby(["prof", "mun"])["n"].sum()
+        for gid in sets["prof"]["counts"]:
+            sets["prof"]["counts"][gid][str(y)] = _sparse(g.get(gid, pd.Series(dtype=int)), pos)
+            # total distinto por UF (quem atua em mais de um município conta uma vez)
+            sub = gu.get(gid, pd.Series(dtype=int))
+            sets["prof"]["uf"][gid][str(y)] = {k[2:]: int(v) for k, v in sub.items()}
+    return {"years": years, "competencia": competencia, "sets": sets}
+
+
 def build() -> dict:
     muns = json.loads((C.DATA / "municipios.json").read_text())
     mun_index = pd.Index([m["id"] for m in muns])
@@ -194,6 +283,12 @@ def build() -> dict:
             _dump("sim_tm.json", _dataset(tm, mun_index, mun_uf, years, _groups(C.CID_F_GROUPS),
                                           preliminar=prelim_years))
             meta["fontes"]["sim_tm"] = {"anos": years, "anos_preliminares": prelim_years}
+
+    # ---------------- CNES: estoque da rede de atenção psicossocial
+    cnes = _cnes(mun_index)
+    if cnes:
+        _dump("cnes.json", cnes)
+        meta["fontes"]["cnes"] = {"anos": cnes["years"], "competencias": cnes["competencia"]}
 
     # ---------------- população alinhada
     all_years = sorted({y for f in meta["fontes"].values() for y in f["anos"]})

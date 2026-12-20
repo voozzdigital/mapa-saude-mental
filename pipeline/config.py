@@ -10,17 +10,58 @@ MANIFEST = DATA / "manifest.json"
 
 START_YEAR = 2015  # primeiro ano incluído na série
 
-# Versão do formato dos agregados. Ao mudar o que é extraído de cada arquivo,
-# aumente o número: o pipeline reprocessa (uma vez) todos os arquivos com versão menor.
-# 1: SIH internações F00-F99; SIM suicídio
-# 2: + SIH lesão autoprovocada, tipo de leito e fluxo residência→internação; SIM óbitos F00-F99
-AGG_VERSION = 2
+# Versão do formato dos agregados, por fonte. Ao mudar o que é extraído dos
+# arquivos de uma fonte, aumente o número dela: o pipeline reprocessa (uma vez)
+# os arquivos daquela fonte com versão menor.
+# sih/sim 1: internações F00-F99; suicídio
+# sih/sim 2: + lesão autoprovocada, tipo de leito, fluxo; óbitos F00-F99
+# cnes 1: CAPS (estabelecimentos + habilitações), leitos de saúde mental, profissionais
+AGG_VERSION = {"sih": 2, "sim": 2, "cnes": 1}
 
 # Agregados gerados a partir de cada fonte (diretórios em data/agg/)
 AGG_OUTPUTS = {
     "sih": ["sih", "sih_lesao", "sih_leito", "sih_fluxo"],
     "sim": ["sim", "sim_tm"],
 }
+CNES_TIPOS = ["ST", "HB", "LT", "PF"]  # estabelecimentos, habilitações, leitos, profissionais
+
+
+def agg_outputs(source: str, key: str) -> list[str]:
+    """Diretórios de agregado que um arquivo de origem gera."""
+    if source == "cnes":
+        return [f"cnes_{key[:2].lower()}"]
+    return AGG_OUTPUTS[source]
+
+
+# ---------------------------------------------------------------- CNES
+# Tipo de estabelecimento (TP_UNID) 70 = Centro de Atenção Psicossocial
+CNES_TP_CAPS = "70"
+# Habilitações (SGRUPHAB, tabela tbSubGruposHabilitacao do CNES)
+CAPS_TIPOS = [
+    # (id, rótulo, códigos de habilitação, peso no indicador de cobertura do MS)
+    ("caps_i", "CAPS I", {"0616"}, 0.5),
+    ("caps_ii", "CAPS II", {"0617"}, 1.0),
+    ("caps_iii", "CAPS III", {"0618"}, 1.5),
+    ("caps_inf", "CAPS infantil (CAPSi)", {"0620"}, 1.0),
+    ("caps_ad", "CAPS álcool e drogas (AD)", {"0619"}, 1.0),
+    ("caps_ad3", "CAPS AD III e AD IV", {"0635", "0637"}, 1.5),
+]
+CAPS_SEM_TIPO = ("caps_outro", "CAPS sem habilitação de tipo", 0.0)
+HAB_RESIDENCIAL = [
+    ("srt", "Residências terapêuticas", {"8226", "8227"}),
+    ("ua", "Unidades de acolhimento", {"8221"}),
+]
+# Leitos (CODLEITO): 47 psiquiatria; 87 saúde mental (clínico, hospital geral); 73 saúde mental (hospital-dia)
+CNES_LEITOS = [
+    ("psiq", "Leitos de psiquiatria", "47"),
+    ("sm_hg", "Leitos de saúde mental em hospital geral", "87"),
+    ("hd", "Hospital-dia em saúde mental", "73"),
+]
+# Ocupações (CBO 2002)
+CNES_PROF = [
+    ("psiquiatra", "Psiquiatras", lambda cbo: cbo in ("225133", "223153")),
+    ("psicologo", "Psicólogos", lambda cbo: cbo.startswith("2515")),
+]
 
 FTP_HOST = "ftp.datasus.gov.br"
 

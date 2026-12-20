@@ -23,13 +23,14 @@ from . import config as C
 SIH_DIR = "/dissemin/publicos/SIHSUS/200801_/Dados"
 SIM_FINAL_DIR = "/dissemin/publicos/SIM/CID10/DORES"
 SIM_PRELIM_DIR = "/dissemin/publicos/SIM/PRELIM/DORES"
+CNES_DIR = "/dissemin/publicos/CNES/200508_/Dados"
 
 AGE_BANDS = ["0-14", "15-29", "30-49", "50-69", "70+"]
 
 
 @dataclass
 class RemoteFile:
-    source: str      # "sih" | "sim"
+    source: str      # "sih" | "sim" | "cnes"
     directory: str
     name: str        # nome no FTP
     key: str         # chave no manifest / nome do agregado
@@ -114,6 +115,31 @@ def list_remote(ftp: ftplib.FTP) -> list[RemoteFile]:
             key = ("PRELIM_" if prelim else "") + f"DO{uf}{year}"
             files.append(RemoteFile("sim", directory, name, key, size, year, uf,
                                     prelim=prelim))
+    files.extend(list_cnes(ftp))
+    return files
+
+
+def list_cnes(ftp: ftplib.FTP) -> list[RemoteFile]:
+    """CNES é mensal e cumulativo (retrato do cadastro na competência): basta
+    dezembro de cada ano e a competência mais recente do ano corrente."""
+    files: list[RemoteFile] = []
+    for tipo in C.CNES_TIPOS:
+        directory = f"{CNES_DIR}/{tipo}"
+        rx = re.compile(rf"^{tipo}([A-Z]{{2}})(\d{{2}})(\d{{2}})\.DBC$", re.I)
+        found: dict[str, list[tuple[int, int, str, int]]] = {}
+        for name, size in _sizes(ftp, directory).items():
+            m = rx.match(name)
+            if not m:
+                continue
+            uf, year, mm = m.group(1).upper(), 2000 + int(m.group(2)), int(m.group(3))
+            if uf in C.UFS and year >= C.START_YEAR and 1 <= mm <= 12:
+                found.setdefault(uf, []).append((year, mm, name, size))
+        for uf, lst in found.items():
+            latest = max(lst)[:2]
+            for year, mm, name, size in lst:
+                if mm == 12 or (year, mm) == latest:
+                    files.append(RemoteFile("cnes", directory, name,
+                                            f"{tipo}{uf}{year % 100:02d}{mm:02d}", size, year, uf, mm))
     return files
 
 
@@ -144,8 +170,10 @@ def read_dbc(path: Path, columns: list[str]) -> pd.DataFrame:
     try:
         table = DBF(str(dbf), encoding="latin-1", char_decode_errors="replace",
                     ignore_missing_memofile=True)
-        present = [c for c in columns if c in table.field_names]
-        rows = ({c: r.get(c) for c in present} for r in table)
+        # nomes de campo em maiúsculas ou minúsculas conforme o arquivo
+        fields = {f.upper(): f for f in table.field_names}
+        present = [c for c in columns if c.upper() in fields]
+        rows = ({c: r.get(fields[c.upper()]) for c in present} for r in table)
         df = pd.DataFrame(rows, columns=present)
     finally:
         dbf.unlink(missing_ok=True)
@@ -243,6 +271,78 @@ def aggregate_sim(path: Path, rf: RemoteFile) -> dict[str, pd.DataFrame]:
         out[name] = (d.groupby(["mun", "ano", "grupo", "sexo", "faixa"], observed=True)
                        .size().rename("n").reset_index())
     return out
+
+
+# ---------------------------------------------------------------- CNES
+
+def _hab_group(code) -> str | None:
+    code = str(code or "").strip().zfill(4)
+    for gid, _label, codes, _peso in C.CAPS_TIPOS:
+        if code in codes:
+            return gid
+    for gid, _label, codes in C.HAB_RESIDENCIAL:
+        if code in codes:
+            return gid
+    return None
+
+
+def _prof_group(cbo) -> str | None:
+    cbo = str(cbo or "").strip()
+    for gid, _label, test in C.CNES_PROF:
+        if test(cbo):
+            return gid
+    return None
+
+
+def aggregate_cnes(path: Path, rf: RemoteFile) -> dict[str, pd.DataFrame]:
+    """Um arquivo do CNES gera um agregado conforme o tipo (ST, HB, LT ou PF)."""
+    tipo = rf.key[:2]
+    comp = rf.year * 100 + (rf.month or 12)
+    out_name = f"cnes_{tipo.lower()}"
+    if tipo == "ST":
+        # estabelecimentos do tipo CAPS (códigos CNES: o tipo vem das habilitações)
+        df = read_dbc(path, ["CNES", "CODUFMUN", "TP_UNID"])
+        df = df[df["TP_UNID"].fillna("").str.strip().str.zfill(2) == C.CNES_TP_CAPS].copy()
+        df["mun"] = df["CODUFMUN"].map(C.norm_mun)
+        df["cnes"] = df["CNES"].str.strip()
+        out = df[df["mun"].notna()][["mun", "cnes"]].drop_duplicates()
+        out["n"] = 1
+    elif tipo == "HB":
+        df = read_dbc(path, ["CNES", "CODUFMUN", "SGRUPHAB", "CMPT_INI", "CMPT_FIM"])
+        df["hab"] = df["SGRUPHAB"].map(_hab_group)
+        ini = pd.to_numeric(df["CMPT_INI"], errors="coerce").fillna(0)
+        fim = pd.to_numeric(df["CMPT_FIM"], errors="coerce").fillna(999999)
+        fim = fim.where(fim > 0, 999999)
+        df = df[df["hab"].notna() & (ini <= comp) & (fim >= comp)].copy()
+        df["mun"] = df["CODUFMUN"].map(C.norm_mun)
+        df["cnes"] = df["CNES"].str.strip()
+        out = df[df["mun"].notna()][["mun", "cnes", "hab"]].drop_duplicates()
+        out["n"] = 1
+    elif tipo == "LT":
+        df = read_dbc(path, ["CODUFMUN", "CODLEITO", "QT_EXIST", "QT_SUS"])
+        codes = {code: gid for gid, _l, code in C.CNES_LEITOS}
+        df["leito"] = df["CODLEITO"].fillna("").str.strip().str.zfill(2).map(codes)
+        df = df[df["leito"].notna()].copy()
+        df["mun"] = df["CODUFMUN"].map(C.norm_mun)
+        df = df[df["mun"].notna()]
+        df["existentes"] = pd.to_numeric(df["QT_EXIST"], errors="coerce").fillna(0).astype(int)
+        df["sus"] = pd.to_numeric(df["QT_SUS"], errors="coerce").fillna(0).astype(int)
+        out = df.groupby(["mun", "leito"])[["existentes", "sus"]].sum().reset_index()
+    elif tipo == "PF":
+        # profissionais que atendem ao SUS, contados uma vez por município
+        # (mun = "UF") e uma vez por estado (mun = "uf" + código da UF)
+        df = read_dbc(path, ["CODUFMUN", "CBO", "CPFUNICO", "PROF_SUS"])
+        df["prof"] = df["CBO"].map(_prof_group)
+        df = df[df["prof"].notna() & (df["PROF_SUS"].fillna("").str.strip() == "1")].copy()
+        df["mun"] = df["CODUFMUN"].map(C.norm_mun)
+        df = df[df["mun"].notna() & df["CPFUNICO"].notna()]
+        per_mun = df.groupby(["mun", "prof"])["CPFUNICO"].nunique().rename("n").reset_index()
+        per_uf = (df.assign(mun="uf" + df["mun"].str[:2])
+                    .groupby(["mun", "prof"])["CPFUNICO"].nunique().rename("n").reset_index())
+        out = pd.concat([per_mun, per_uf], ignore_index=True)
+    else:
+        raise ValueError(f"tipo CNES desconhecido: {rf.key}")
+    return {out_name: out.reset_index(drop=True)}
 
 
 def write_agg(df: pd.DataFrame, dest: Path) -> None:

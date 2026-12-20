@@ -95,10 +95,11 @@ export function lineChart(el: HTMLElement, pts: Pt[], evento: string) {
 }
 
 /** Barras horizontais com rótulo e valor (taxa), uma cor. */
-export function barList(el: HTMLElement, rows: { label: string; value: number; n: number; active: boolean }[], evento: string) {
+export function barList(el: HTMLElement, rows: { label: string; value: number; n: number; active: boolean }[], evento: string,
+  unidade = "por 100 mil hab./ano") {
   const max = Math.max(...rows.map((r) => r.value), 1e-9);
   el.innerHTML = rows.map((r) => `
-    <div class="bar-row ${r.active ? "" : "dim"}" title="${r.label}: ${fmtRate(r.value)} por 100 mil hab./ano · ${fmt.format(r.n)} ${evento}">
+    <div class="bar-row ${r.active ? "" : "dim"}" title="${r.label}: ${fmtRate(r.value)} ${unidade} · ${fmt.format(r.n)} ${evento}">
       <div class="bar-label">${r.label}</div>
       <div class="bar-track"><div class="bar" style="width:${(r.value / max) * 100}%"></div></div>
       <div class="bar-val">${fmtRate(r.value)}</div>

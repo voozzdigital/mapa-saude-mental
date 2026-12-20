@@ -18,6 +18,9 @@ Mapa interativo com indicadores de saúde mental por **estado e município**, a 
 | Mortalidade por suicídio | SIM (arquivos DO) | meio utilizado (X60–X84, Y87.0) |
 | Mortalidade por transtornos mentais | SIM | causa básica F00–F99, 10 grupos |
 | Mortalidade por álcool e outras drogas | SIM | causa básica F10 e F11–F19 |
+| Cobertura de CAPS | CNES (ST e HB) | indicador CAPS/100 mil do Ministério da Saúde, ponderado por tipo |
+| Leitos de saúde mental no SUS | CNES (LT) | psiquiatria, saúde mental em hospital geral, hospital-dia |
+| Psiquiatras e psicólogos que atendem pelo SUS | CNES (PF) | por 100 mil habitantes |
 
 Taxas por 100 mil habitantes por ano, por município de **residência**. No nível municipal existe a opção de **taxa suavizada** (bayesiana empírica de Marshall, com média e variância do próprio estado), para reduzir o ruído em municípios pequenos.
 

@@ -17,7 +17,7 @@
   <header class="top">
     <div>
       <h1>Mapa da Saúde Mental no Brasil</h1>
-      <p class="lede">Internações e óbitos relacionados à saúde mental por estado e município, com dados abertos do SUS.</p>
+      <p class="lede">Internações, óbitos e a rede de atenção em saúde mental por estado e município, com dados abertos do SUS.</p>
     </div>
     <p class="small brand">Um produto da <a href="https://mintislab.com.br" target="_blank" rel="noopener">MintisLab</a><span id="updated" class="muted"></span></p>
   </header>
@@ -38,8 +38,8 @@
       </div>
       <label>Indicador<select id="f-source"></select></label>
       <label><span id="l-group">Diagnóstico</span><select id="f-group"></select></label>
-      <label>De<select id="f-y0"></select></label>
-      <label>Até<select id="f-y1"></select></label>
+      <label id="y0-wrap">De<select id="f-y0"></select></label>
+      <label><span id="l-y1">Até</span><select id="f-y1"></select></label>
       <div class="seg" role="group" aria-label="Nível geográfico">
         <span class="seg-label">Ver por</span>
         <div class="seg-btns">
@@ -72,7 +72,7 @@
         <p id="p-what" class="muted small"></p>
         <div class="hero">
           <span id="p-rate" class="hero-num"></span>
-          <span class="hero-unit">por 100 mil habitantes por ano</span>
+          <span id="p-unit" class="hero-unit">por 100 mil habitantes por ano</span>
         </div>
         <p id="p-count" class="small"></p>
         <p id="p-note" class="note small" hidden></p>
@@ -84,8 +84,10 @@
         <h3 id="t-comp"></h3>
         <div id="c-comp"></div>
 
-        <h3>Perfil</h3>
-        <div id="c-demo"></div>
+        <div id="demo-wrap">
+          <h3>Perfil</h3>
+          <div id="c-demo"></div>
+        </div>
 
         <div id="rede-wrap" hidden>
           <h3>Onde foram internados</h3>
@@ -95,6 +97,13 @@
           <h3>Tipo de leito</h3>
           <div id="c-leito"></div>
           <p class="muted xsmall">Todas as internações por transtornos mentais (CID F00–F99) de moradores, no período, qualquer que seja o diagnóstico escolhido acima.</p>
+        </div>
+
+        <div id="raps-wrap" hidden>
+          <h3>Rede de atenção psicossocial</h3>
+          <p id="raps-head" class="muted xsmall"></p>
+          <table id="raps" class="raps"></table>
+          <p id="raps-note" class="muted xsmall"></p>
         </div>
 
         <h3 id="t-rank"></h3>
@@ -116,6 +125,12 @@
             <li><strong>Mortalidade por transtornos mentais</strong> (SIM): óbitos com causa básica F00–F99, como as síndromes de dependência do álcool e as demências. <strong>Álcool e outras drogas</strong> é o recorte F10–F19.</li>
           </ul>
           <p>Para internações por transtornos mentais, o painel mostra também <strong>onde</strong> os moradores foram internados e em que <strong>tipo de leito</strong>.</p>
+          <p><strong>Rede de atenção</strong> (CNES): retrato do cadastro em dezembro de cada ano (no ano corrente, a competência mais recente), no município do serviço.</p>
+          <ul>
+            <li><strong>Cobertura de CAPS</strong>: indicador CAPS/100 mil habitantes do Ministério da Saúde, com peso por tipo (CAPS I = 0,5; II, infantil e AD = 1; III e AD III/IV = 1,5). Só entram CAPS habilitados; o tipo vem das habilitações do CNES.</li>
+            <li><strong>Leitos de saúde mental no SUS</strong>: leitos SUS de psiquiatria, de saúde mental em hospital geral e de hospital-dia.</li>
+            <li><strong>Psiquiatras e psicólogos</strong>: profissionais com vínculo que atende ao SUS. Quem trabalha em dois municípios conta em cada um; nos totais de estado e do Brasil, conta uma vez por estado.</li>
+          </ul>
         </div>
         <div>
           <h3>Cuidados na interpretação</h3>
@@ -127,11 +142,12 @@
             <li>Os anos mais recentes podem estar <strong>incompletos</strong> (SIH) ou ser <strong>preliminares</strong> (SIM).</li>
             <li>A lesão autoprovocada só aparece nas internações quando a causa externa é registrada. As taxas são <strong>menores que o número real</strong> de tentativas e variam com a qualidade do registro em cada hospital.</li>
             <li>Em óbitos por demência (F00–F09), a causa básica depende muito de como o atestado é preenchido. Compare lugares com cautela.</li>
+            <li>Na rede de atenção, <strong>nenhum serviço no município</strong> não significa desassistência: municípios pequenos costumam ser atendidos por serviços de referência da região. O CNES depende da atualização feita por cada estabelecimento.</li>
           </ul>
         </div>
         <div>
           <h3>Fontes e atualização</h3>
-          <p>Microdados públicos do DATASUS/Ministério da Saúde (SIH/SUS e SIM), população do IBGE (estimativas e Censo 2022) e malhas territoriais do IBGE. Os dados são baixados e agregados automaticamente todos os dias e o site é republicado quando há arquivos novos. Nenhum dado individual é armazenado.</p>
+          <p>Microdados públicos do DATASUS/Ministério da Saúde (SIH/SUS, SIM e CNES), população do IBGE (estimativas e Censo 2022) e malhas territoriais do IBGE. Os dados são baixados e agregados automaticamente todos os dias e o site é republicado quando há arquivos novos. Nenhum dado individual é armazenado.</p>
           <p class="help"><strong>Precisa de ajuda?</strong> Se você está passando por um momento difícil, ligue para o <strong>CVV – 188</strong> (gratuito, 24 horas) ou procure o CAPS ou a Unidade Básica de Saúde mais próxima. Em emergências, ligue para o SAMU (192).</p>
         </div>
       </div>

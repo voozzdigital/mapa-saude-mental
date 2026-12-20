@@ -68,6 +68,6 @@ export function classOf(v: number | null, breaks: number[]): number {
 export const fmt = new Intl.NumberFormat("pt-BR");
 export function fmtRate(v: number | null): string {
   if (v == null || !isFinite(v)) return "—";
-  const d = v >= 100 ? 0 : 1;
+  const d = v >= 100 ? 0 : v > 0 && v < 1 ? 2 : 1; // taxas pequenas (ex.: CAPS/100 mil) pedem 2 casas
   return v.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
 }

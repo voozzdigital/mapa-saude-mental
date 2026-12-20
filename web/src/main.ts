@@ -8,7 +8,8 @@ import { barList, lineChart, shareBars } from "./charts";
 import { setupSearch, type SearchItem } from "./search";
 
 // ------------------------------------------------------------------ tipos
-type Group = { id: string; label: string; cid?: string };
+type Group = { id: string; label: string; cid?: string; peso?: number };
+type UfCounts = Record<string, Record<string, Record<string, number>>>; // grupo -> ano -> código UF -> n
 type Breakdown = Record<string, Record<string, Record<string, { sexo: number[]; faixa: number[] }>>>;
 type SourceData = {
   years: number[];
@@ -16,10 +17,17 @@ type SourceData = {
   counts: Record<string, Record<string, number[]>>;
   cobertura?: Record<string, number>;
   preliminar?: number[];
-  breakdown: Breakdown;
+  breakdown?: Breakdown;
+  competencia?: Record<string, string>; // CNES: competência do retrato de cada ano
+  ufCounts?: UfCounts;                  // totais por UF sem dupla contagem (profissionais)
+};
+type CnesSet = { groups: Group[]; counts: Record<string, Record<string, number[]>>; uf?: UfCounts };
+type Cnes = {
+  years: number[]; competencia: Record<string, string>;
+  sets: { caps: CnesSet; residencial: CnesSet; leitos: CnesSet; prof: CnesSet };
 };
 type Mun = { id: string; nome: string; uf: string };
-type DatasetId = "sih" | "sim" | "sih_lesao" | "sim_tm";
+type DatasetId = "sih" | "sim" | "sih_lesao" | "sim_tm" | "cnes_caps" | "cnes_leitos" | "cnes_prof";
 type Rede = {
   years: number[];
   leito: { groups: Group[]; counts: Record<string, Record<string, number[]>> };
@@ -42,14 +50,18 @@ const UF_SIGLAS = Object.values(UF_BY_CODE).map((u) => u[0]);
 
 // Catálogo de indicadores: cada um é um recorte (grupos) de um conjunto de dados.
 type Indicator = {
-  id: string; ds: DatasetId; tipo: "Internações" | "Óbitos";
+  id: string; ds: DatasetId; tipo: "Internações" | "Óbitos" | "Rede de atenção (estoque)";
   titulo: string; evento: string; todos: string; fonte: string;
   grupoLabel: string; compTitulo: string;
   grupos?: string[];   // subconjunto dos grupos do conjunto de dados (padrão: todos)
   rede?: boolean;      // mostra "onde foram internados" e "tipo de leito"
+  estoque?: boolean;   // retrato num momento (CNES): um ano por vez, taxa sem "/ano", sem suavização
 };
+const TIPOS = ["Internações", "Óbitos", "Rede de atenção (estoque)"] as const;
 const FONTE_SIH = "SIH/SUS — internações pagas pelo SUS, por município de residência";
 const FONTE_SIM = "SIM — óbitos por município de residência";
+const FONTE_CNES = "CNES — Cadastro Nacional de Estabelecimentos de Saúde, retrato de dezembro de cada ano (ou da competência mais recente)";
+const CAPS_TIPOS = ["caps_i", "caps_ii", "caps_iii", "caps_inf", "caps_ad", "caps_ad3"];
 const INDICATORS: Indicator[] = [
   {
     id: "int_tm", ds: "sih", tipo: "Internações", rede: true,
@@ -93,6 +105,34 @@ const INDICATORS: Indicator[] = [
     fonte: `${FONTE_SIM}, com causa básica F10–F19`,
     grupoLabel: "Substância", compTitulo: "Taxa por substância",
   },
+  {
+    id: "rede_caps", ds: "cnes_caps", tipo: "Rede de atenção (estoque)", estoque: true, grupos: CAPS_TIPOS,
+    titulo: "Cobertura de CAPS", evento: "CAPS (ponderado)",
+    todos: "Todos os CAPS habilitados (ponderado por tipo)",
+    fonte: `${FONTE_CNES}. Centros de Atenção Psicossocial habilitados, com peso por tipo (CAPS I = 0,5; II, infantil e AD = 1; III e AD III/IV = 1,5)`,
+    grupoLabel: "Tipo de CAPS", compTitulo: "Indicador por tipo de CAPS",
+  },
+  {
+    id: "rede_leitos", ds: "cnes_leitos", tipo: "Rede de atenção (estoque)", estoque: true,
+    titulo: "Leitos de saúde mental no SUS", evento: "leitos SUS",
+    todos: "Todos os leitos de saúde mental",
+    fonte: `${FONTE_CNES}. Leitos SUS de psiquiatria, de saúde mental em hospital geral e de hospital-dia, no município do hospital`,
+    grupoLabel: "Tipo de leito", compTitulo: "Leitos por tipo",
+  },
+  {
+    id: "rede_psiq", ds: "cnes_prof", tipo: "Rede de atenção (estoque)", estoque: true, grupos: ["psiquiatra"],
+    titulo: "Psiquiatras que atendem pelo SUS", evento: "psiquiatras",
+    todos: "Psiquiatras (CBO 225133)",
+    fonte: `${FONTE_CNES}. Profissionais com vínculo que atende ao SUS, contados uma vez em cada município onde trabalham`,
+    grupoLabel: "Ocupação", compTitulo: "Profissionais por ocupação",
+  },
+  {
+    id: "rede_psic", ds: "cnes_prof", tipo: "Rede de atenção (estoque)", estoque: true, grupos: ["psicologo"],
+    titulo: "Psicólogos que atendem pelo SUS", evento: "psicólogos",
+    todos: "Psicólogos (CBO família 2515)",
+    fonte: `${FONTE_CNES}. Profissionais com vínculo que atende ao SUS, contados uma vez em cada município onde trabalham`,
+    grupoLabel: "Ocupação", compTitulo: "Profissionais por ocupação",
+  },
 ];
 const IND_BY_ID = new Map(INDICATORS.map((i) => [i.id, i]));
 
@@ -125,7 +165,36 @@ const indGroups = (): Group[] => {
   return only ? all.filter((g) => only.includes(g.id)) : all;
 };
 
+let cnes: Cnes | null = null;
+const MESES = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
+
+/** cnes.json traz listas esparsas [município, n, ...]; o site usa vetores densos. */
+async function loadCnes(): Promise<boolean> {
+  const c = await getJSON<Cnes>("cnes.json");
+  if (!c) return false;
+  cnes = c;
+  const mk = (set: CnesSet, weighted: boolean): SourceData => {
+    const counts: SourceData["counts"] = {};
+    for (const g of set.groups) {
+      counts[g.id] = {};
+      const w = weighted ? (g.peso ?? 0) : 1;
+      for (const y of c.years) {
+        const a = new Array(muns.length).fill(0);
+        const sp = set.counts[g.id]?.[String(y)] ?? [];
+        for (let k = 0; k < sp.length; k += 2) a[sp[k]] += sp[k + 1] * w;
+        counts[g.id][String(y)] = a;
+      }
+    }
+    return { years: c.years, groups: set.groups, counts, competencia: c.competencia, ufCounts: set.uf };
+  };
+  data.cnes_caps = mk(c.sets.caps, true);
+  data.cnes_leitos = mk(c.sets.leitos, false);
+  data.cnes_prof = mk(c.sets.prof, false);
+  return true;
+}
+
 async function ensureData(id: DatasetId): Promise<boolean> {
+  if (!data[id] && id.startsWith("cnes_")) return loadCnes();
   if (!data[id]) {
     const d = await getJSON<SourceData>(`${id}.json`);
     if (!d) return false;
@@ -169,6 +238,8 @@ async function init() {
     getJSON<Topology>("ufs.topo.json"),
   ]);
   available = new Set(Object.keys(meta?.fontes ?? { sih: 1, sim: 1 }) as DatasetId[]);
+  if (available.has("cnes" as DatasetId)) (["cnes_caps", "cnes_leitos", "cnes_prof"] as const).forEach((x) => available.add(x));
+  if (m) { muns = m; munIdx = new Map(muns.map((x, i) => [x.id, i])); }
   // indicador inicial: o padrão, ou o primeiro disponível
   const first = INDICATORS.find((i) => available.has(i.ds));
   if (first && !available.has(ind().ds)) state.ind = first.id;
@@ -178,9 +249,7 @@ async function init() {
     $("#app").hidden = true;
     return;
   }
-  muns = m;
   pop = p;
-  munIdx = new Map(muns.map((x, i) => [x.id, i]));
   if (meta) {
     const d = new Date(meta.gerado_em);
     const comp = meta.fontes.sih?.ultima_competencia;
@@ -196,7 +265,7 @@ async function init() {
 function setupControls() {
   const src = $<HTMLSelectElement>("#f-source");
   const usable = INDICATORS.filter((i) => available.has(i.ds));
-  src.innerHTML = (["Internações", "Óbitos"] as const).map((t) => {
+  src.innerHTML = TIPOS.map((t) => {
     const opts = usable.filter((i) => i.tipo === t);
     return opts.length
       ? `<optgroup label="${t}">${opts.map((i) => `<option value="${i.id}">${i.titulo}</option>`).join("")}</optgroup>`
@@ -209,7 +278,8 @@ function setupControls() {
     const ok = await ensureData(next.ds);
     src.disabled = false;
     if (!ok) { src.value = state.ind; return; }
-    const sameRange = data[next.ds]!.years.includes(state.y0) && data[next.ds]!.years.includes(state.y1);
+    const sameRange = data[next.ds]!.years.includes(state.y0) && data[next.ds]!.years.includes(state.y1)
+      && !next.estoque === !ind().estoque;
     state.ind = next.id;
     state.group = "all";
     if (sameRange) fillGroups(); else resetPeriod();
@@ -224,7 +294,7 @@ function setupControls() {
   };
   $<HTMLSelectElement>("#f-y1").onchange = (e) => {
     state.y1 = +(e.target as HTMLSelectElement).value;
-    if (state.y0 > state.y1) state.y0 = state.y1;
+    if (state.y0 > state.y1 || ind().estoque) state.y0 = state.y1;
     fillYears(); refresh();
   };
   document.querySelectorAll<HTMLButtonElement>("[data-level]").forEach((b) => {
@@ -282,6 +352,8 @@ function bboxOf(g: GeoJSON.Geometry): BBox {
 
 function yearLabel(y: number): string {
   const d = ds();
+  const comp = d.competencia?.[String(y)];
+  if (comp && !comp.startsWith("12/")) return `${y} (${MESES[+comp.slice(0, 2) - 1]})`;
   const cov = d.cobertura?.[String(y)];
   if (cov != null && cov < 0.99) return `${y} (parcial)`;
   if (d.preliminar?.includes(y)) return `${y} (preliminar)`;
@@ -292,8 +364,9 @@ function resetPeriod() {
   const d = ds();
   const complete = d.years.filter((y) => (d.cobertura?.[String(y)] ?? 1) >= 0.99 && !d.preliminar?.includes(y));
   const last = complete.length ? complete[complete.length - 1] : d.years[d.years.length - 1];
-  state.y1 = last;
-  state.y0 = Math.max(d.years[0], last - 2); // padrão: últimos 3 anos completos
+  state.y1 = ind().estoque ? d.years[d.years.length - 1] : last;
+  // padrão: últimos 3 anos completos; estoque: o retrato mais recente
+  state.y0 = ind().estoque ? state.y1 : Math.max(d.years[0], last - 2);
   fillGroups();
 }
 
@@ -339,6 +412,24 @@ function popFor(years: number[]): number[] {
   return out;
 }
 
+/** Contagem da área selecionada; para UF e Brasil usa os totais sem dupla contagem, se houver. */
+function selCount(groups: string[], years: number[]): number {
+  const d = ds();
+  const sel = state.sel;
+  if (d.ufCounts && sel.kind !== "mun") {
+    let s = 0;
+    for (const g of groups) for (const y of years) {
+      for (const [code, n] of Object.entries(d.ufCounts[g]?.[String(y)] ?? {})) {
+        if (sel.kind === "br" || UF_BY_CODE[code]?.[0] === sel.id) s += n;
+      }
+    }
+    return s;
+  }
+  return sumSel(countsFor(groups, years));
+}
+
+const smoothOn = () => state.smooth && !ind().estoque;
+
 function activeGroups(): string[] {
   return state.group === "all" ? indGroups().map((g) => g.id) : [state.group];
 }
@@ -349,17 +440,26 @@ function compute() {
   const p = popFor(years);
   const ufC: Record<string, number> = {}, ufP: Record<string, number> = {};
   muns.forEach((m, i) => { ufC[m.uf] = (ufC[m.uf] ?? 0) + c[i]; ufP[m.uf] = (ufP[m.uf] ?? 0) + p[i]; });
+  const uc = ds().ufCounts;
+  if (uc) {
+    for (const uf of UF_SIGLAS) ufC[uf] = 0;
+    for (const g of activeGroups()) for (const y of years) {
+      for (const [code, n] of Object.entries(uc[g]?.[String(y)] ?? {})) {
+        const uf = UF_BY_CODE[code]?.[0];
+        if (uf) ufC[uf] += n;
+      }
+    }
+  }
   const ufR: Record<string, number | null> = {};
   for (const uf of UF_SIGLAS) ufR[uf] = rate(ufC[uf] ?? 0, ufP[uf] ?? 0);
   const raw = c.map((x, i) => rate(x, p[i]));
-  const eb = empiricalBayes(c, p, muns.map((m) => m.uf));
-  const munRate = state.smooth ? eb : raw;
+  const munRate = smoothOn() ? empiricalBayes(c, p, muns.map((m) => m.uf)) : raw;
   const breaks = state.level === "uf"
     ? quantileBreaks(Object.values(ufR), 5)
     : quantileBreaks(munRate, 7);
   cur = {
     munCount: c, munPop: p, munRate, munRaw: raw, ufCount: ufC, ufPop: ufP, ufRate: ufR,
-    brCount: c.reduce((a, b) => a + b, 0), brPop: p.reduce((a, b) => a + b, 0), breaks,
+    brCount: Object.values(ufC).reduce((a, b) => a + b, 0), brPop: p.reduce((a, b) => a + b, 0), breaks,
   };
 }
 
@@ -487,8 +587,8 @@ function tooltipHtml(level: Level, id: string): string {
   if (i == null) return "";
   const m = muns[i];
   return `<strong>${m.nome} — ${m.uf}</strong>
-    <div class="tt-row"><span>Taxa${state.smooth ? " suavizada" : ""}</span><b>${fmtRate(cur.munRate[i])}</b></div>
-    ${state.smooth ? `<div class="tt-row"><span>Taxa bruta</span><b>${fmtRate(cur.munRaw[i])}</b></div>` : ""}
+    <div class="tt-row"><span>Taxa${smoothOn() ? " suavizada" : ""}</span><b>${fmtRate(cur.munRate[i])}</b></div>
+    ${smoothOn() ? `<div class="tt-row"><span>Taxa bruta</span><b>${fmtRate(cur.munRaw[i])}</b></div>` : ""}
     <div class="tt-row"><span>${cap(ev)}</span><b>${fmt.format(cur.munCount[i])}</b></div>`;
 }
 
@@ -496,30 +596,39 @@ function paintMap() {
   const n = cur.breaks.length + 1;
   const colors = rampFor(n);
   const showMun = state.level === "mun";
+  const est = !!ind().estoque;
+  const zero = cssVar("--zero");
+  const colorOf = (v: number | null) => {
+    if (est && v === 0) return zero; // estoque: "nenhum" é informação, não ausência de dado
+    const c = classOf(v, cur.breaks);
+    return c < 0 ? null : colors[c];
+  };
   map.setLayoutProperty("mun-fill", "visibility", showMun ? "visible" : "none");
   map.setLayoutProperty("mun-line", "visibility", showMun ? "visible" : "none");
   map.setLayoutProperty("uf-fill", "visibility", showMun ? "none" : "visible");
   if (showMun) {
-    muns.forEach((m, i) => {
-      const c = classOf(cur.munRate[i], cur.breaks);
-      map.setFeatureState({ source: "mun", id: m.id }, { cor: c < 0 ? null : colors[c] });
-    });
+    muns.forEach((m, i) => map.setFeatureState({ source: "mun", id: m.id }, { cor: colorOf(cur.munRate[i]) }));
   } else {
-    for (const uf of UF_SIGLAS) {
-      const c = classOf(cur.ufRate[uf], cur.breaks);
-      map.setFeatureState({ source: "uf", id: uf }, { cor: c < 0 ? null : colors[c] });
-    }
+    for (const uf of UF_SIGLAS) map.setFeatureState({ source: "uf", id: uf }, { cor: colorOf(cur.ufRate[uf]) });
   }
   // legenda
   const lab = (i: number) => {
-    const lo = i === 0 ? 0 : cur.breaks[i - 1];
+    const lo = i === 0 ? (est ? Math.min(...positives()) : 0) : cur.breaks[i - 1];
     const hi = cur.breaks[i];
     return hi == null ? `${fmtRate(lo)} ou mais` : `${fmtRate(lo)} a ${fmtRate(hi)}`;
   };
   $("#legend").innerHTML =
-    `<div class="legend-title">Taxa por 100 mil hab./ano${showMun && state.smooth ? " (suavizada)" : ""}</div>` +
-    colors.map((c, i) => `<div class="legend-row"><span class="sw" style="background:${c}"></span>${lab(i)}</div>`).join("") +
+    `<div class="legend-title">${est ? "Por 100 mil habitantes" : "Taxa por 100 mil hab./ano"}${showMun && smoothOn() ? " (suavizada)" : ""}</div>` +
+    (est ? `<div class="legend-row"><span class="sw sw-zero"></span>Nenhum</div>` : "") +
+    (cur.breaks.length || positives().length
+      ? colors.map((c, i) => `<div class="legend-row"><span class="sw" style="background:${c}"></span>${lab(i)}</div>`).join("") : "") +
     `<div class="legend-row"><span class="sw sw-nd"></span>Sem dados</div>`;
+}
+
+function positives(): number[] {
+  const vals = state.level === "uf" ? Object.values(cur.ufRate) : cur.munRate;
+  const v = vals.filter((x): x is number => x != null && x > 0);
+  return v.length ? v : [0];
 }
 
 // ------------------------------------------------------------------ seleção e painel
@@ -557,49 +666,57 @@ function renderPanel() {
   if (sel.kind === "uf") { name = UF_NAME[sel.id]; sub = "Estado"; }
   if (sel.kind === "mun") { const m = muns[munIdx.get(sel.id)!]; name = m.nome; sub = `Município · ${UF_NAME[m.uf]}`; }
   const years = yearsInRange();
-  const count = sumSel(cur.munCount);
+  const est = !!info.estoque;
+  const count = selCount(activeGroups(), years);
   const popY = sumSel(cur.munPop);
   const raw = rate(count, popY);
   let headline = raw;
   let note = "";
-  if (sel.kind === "mun" && state.smooth) {
+  if (info.id === "rede_caps" && raw != null) note = capsParametro(raw);
+  if (sel.kind === "mun" && smoothOn()) {
     const i = munIdx.get(sel.id)!;
     headline = cur.munRate[i];
     note = `Taxa bruta: ${fmtRate(raw)}. A taxa suavizada aproxima municípios pequenos da média do estado para reduzir oscilações aleatórias.`;
   }
-  const period = years.length > 1 ? `${years[0]}–${years[years.length - 1]}` : `${years[0]}`;
+  const compY = d.competencia?.[String(years[0])];
+  const period = years.length > 1 ? `${years[0]}–${years[years.length - 1]}`
+    : compY ? `competência ${compY}` : `${years[0]}`;
   const groupLabel = state.group === "all" ? info.todos : d.groups.find((g) => g.id === state.group)!.label;
 
   $("#p-sub").textContent = sub;
   $("#p-name").textContent = name;
   $("#btn-br").hidden = sel.kind === "br";
   $("#p-what").textContent = `${groupLabel} · ${period}`;
-  $("#p-rate").textContent = fmtRate(headline);
-  $("#p-count").textContent =
-    `${fmt.format(count)} ${info.evento} no período · população média ${fmt.format(Math.round(popY / Math.max(years.length, 1)))}`;
+  $("#p-rate").textContent = info.id === "rede_caps" ? fmtCaps(headline) : fmtRate(headline);
+  $("#p-unit").textContent = est ? "por 100 mil habitantes" : "por 100 mil habitantes por ano";
+  $("#p-count").textContent = est
+    ? `${fmt.format(count)} ${info.evento} · população ${fmt.format(popY)}`
+    : `${fmt.format(count)} ${info.evento} no período · população média ${fmt.format(Math.round(popY / Math.max(years.length, 1)))}`;
   $("#p-note").textContent = note;
   $("#p-note").hidden = !note;
 
   // série anual
   const groups = activeGroups();
   const series = d.years.map((y) => {
-    const c = sumSel(countsFor(groups, [y]));
+    const c = selCount(groups, [y]);
     const p = sumSel(popFor([y]));
-    const partial = (d.cobertura?.[String(y)] ?? 1) < 0.99 || !!d.preliminar?.includes(y);
+    const partial = (d.cobertura?.[String(y)] ?? 1) < 0.99 || !!d.preliminar?.includes(y)
+      || !!d.competencia?.[String(y)] && !d.competencia[String(y)].startsWith("12/");
     return { x: y, y: rate(c, p), partial, inRange: y >= state.y0 && y <= state.y1, n: c };
   });
   lineChart($("#c-series"), series, info.evento);
 
   // composição por grupo
   const comp = indGroups().map((g) => {
-    const c = sumSel(countsFor([g.id], years));
+    const c = selCount([g.id], years);
     return { label: g.label, value: rate(c, popY) ?? 0, n: c, active: state.group === "all" || state.group === g.id };
   }).sort((a, b) => b.value - a.value);
   $("#t-comp").textContent = info.compTitulo;
-  barList($("#c-comp"), comp, info.evento);
+  barList($("#c-comp"), comp, info.evento, est ? "por 100 mil hab." : undefined);
 
   // sexo e idade (apenas Brasil e UF)
-  const bd = sel.kind === "mun" ? null : d.breakdown[sel.kind === "br" ? "BR" : sel.id];
+  $("#demo-wrap").hidden = !d.breakdown;
+  const bd = sel.kind === "mun" || !d.breakdown ? null : d.breakdown[sel.kind === "br" ? "BR" : sel.id];
   const box = $("#c-demo");
   if (!bd) {
     box.innerHTML = `<p class="muted">A distribuição por sexo e idade está disponível para o Brasil e para os estados.</p>`;
@@ -616,7 +733,70 @@ function renderPanel() {
     shareBars($("#c-age"), FAIXAS.map((l, i) => ({ label: l, n: fx[i] })).filter((x) => x.label !== "Ignorada" || x.n > 0));
   }
   renderRede();
+  renderRaps();
   renderRanking();
+}
+
+// ------------------------------------------------------------------ rede de atenção psicossocial (CNES)
+/** Parâmetros do Ministério da Saúde para o indicador CAPS/100 mil habitantes. */
+function capsParametro(v: number): string {
+  const faixa = v >= 0.7 ? "muito boa" : v >= 0.5 ? "regular/boa" : v >= 0.35 ? "regular/baixa"
+    : v >= 0.2 ? "baixa" : "insuficiente/crítica";
+  return `Cobertura ${faixa} pelos parâmetros do Ministério da Saúde (muito boa a partir de 0,70; insuficiente abaixo de 0,20).`;
+}
+function fmtCaps(v: number | null): string {
+  return v == null ? "—" : v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+async function renderRaps() {
+  const wrap = $("#raps-wrap");
+  if (!available.has("cnes_caps")) { wrap.hidden = true; return; }
+  if (!cnes && !(await loadCnes())) { wrap.hidden = true; return; }
+  const c = cnes!;
+  wrap.hidden = false;
+  const y = c.years.includes(state.y1) ? state.y1 : c.years[c.years.length - 1];
+  const ys = String(y);
+  const sel = state.sel;
+  const f = selFilter();
+  const inSel = muns.map(f);
+  const sum = (set: CnesSet, g: string, w = 1) => {
+    if (set.uf && sel.kind !== "mun") {
+      let s = 0;
+      for (const [code, n] of Object.entries(set.uf[g]?.[ys] ?? {})) {
+        if (sel.kind === "br" || UF_BY_CODE[code]?.[0] === sel.id) s += n;
+      }
+      return s;
+    }
+    const sp = set.counts[g]?.[ys] ?? [];
+    let s = 0;
+    for (let k = 0; k < sp.length; k += 2) if (inSel[sp[k]]) s += sp[k + 1] * w;
+    return s;
+  };
+  const popY = sumSel(popFor([y]));
+  const per = (n: number) => fmtRate(rate(n, popY));
+  const row = (label: string, n: number, cls = "") =>
+    `<tr class="${cls}${n ? "" : " zero"}"><td>${label}</td><td>${fmt.format(n)}</td><td>${per(n)}</td></tr>`;
+  const capsGroups = c.sets.caps.groups;
+  const caps = capsGroups.map((g) => ({ g, n: sum(c.sets.caps, g.id) }));
+  const capsTotal = caps.reduce((a, x) => a + x.n, 0);
+  const ponder = capsGroups.reduce((a, g) => a + sum(c.sets.caps, g.id, g.peso ?? 0), 0);
+  const indCaps = rate(ponder, popY);
+  const leitos = c.sets.leitos.groups.map((g) => ({ g, n: sum(c.sets.leitos, g.id) }));
+  const leitosTotal = leitos.reduce((a, x) => a + x.n, 0);
+  let html = `<tr><th>Serviço</th><th>Quantidade</th><th>por 100 mil</th></tr>`;
+  html += row("CAPS", capsTotal);
+  caps.filter((x) => x.n).forEach((x) => (html += row(x.g.label, x.n, "sub")));
+  html += `<tr class="sub"><td>Indicador de cobertura (CAPS/100 mil, ponderado)</td><td></td><td>${fmtCaps(indCaps)}</td></tr>`;
+  for (const g of c.sets.residencial.groups) html += row(g.label, sum(c.sets.residencial, g.id));
+  html += row("Leitos SUS de saúde mental", leitosTotal);
+  leitos.filter((x) => x.n).forEach((x) => (html += row(x.g.label.replace(/^Leitos de /, "").replace(/^./, (s) => s.toUpperCase()), x.n, "sub")));
+  for (const g of c.sets.prof.groups) html += row(`${g.label} (SUS)`, sum(c.sets.prof, g.id));
+  $("#raps").innerHTML = html;
+  const comp = c.competencia[ys];
+  $("#raps-head").textContent = `Serviços e profissionais cadastrados no CNES, competência ${comp}.`;
+  $("#raps-note").textContent = sel.kind === "mun"
+    ? "Municípios pequenos costumam ser atendidos por serviços de referência em outros municípios da região."
+    : "";
 }
 
 // ------------------------------------------------------------------ rede: fluxo e tipo de leito
@@ -728,7 +908,9 @@ function refresh() {
   if (!map || !map.isStyleLoaded()) return;
   document.querySelectorAll<HTMLButtonElement>("[data-level]").forEach((b) =>
     b.setAttribute("aria-pressed", String(b.dataset.level === state.level)));
-  $<HTMLLabelElement>("#smooth-wrap").hidden = state.level !== "mun";
+  $<HTMLLabelElement>("#smooth-wrap").hidden = state.level !== "mun" || !!ind().estoque;
+  $("#y0-wrap").hidden = !!ind().estoque;
+  $("#l-y1").textContent = ind().estoque ? "Ano" : "Até";
   $("#map-title").textContent = ind().titulo;
   $("#source-note").textContent = `Fonte: ${ind().fonte}. População: IBGE.`;
   compute();
