@@ -43,9 +43,9 @@ O SIH e o SIM já são baixados todos os dias, mas hoje só aproveitamos parte d
 - **Funil de gravidade (parcial):** internação por lesão autoprovocada → óbito por suicídio.
 - **Acesso:** municípios cujos moradores são internados majoritariamente em outra cidade.
 
-### Fase 2 — CNES: a rede de cuidado (adiantada: implementada em dez/2026)
+### Fase 2 — CNES: a rede de cuidado (adiantada: concluída em dez/2026)
 
-> **Situação:** código no ar; os indicadores aparecem no site quando a carga automática dos arquivos do CNES (cerca de 1.300, de 2015 em diante) terminar. Ano a ano, cada retrato só é publicado com as 27 UFs completas. O tipo de CAPS vem das **habilitações** (arquivo HB), que é como o Ministério calcula a cobertura; residências terapêuticas e unidades de acolhimento vêm do arquivo SR (serviço 115). Os cruzamentos abaixo ficam para a Fase 5, junto com as demais sobreposições.
+> **Situação:** no ar, com retratos de dez/2015 a nov/2026. Cada retrato anual só é publicado com as 27 UFs completas. O tipo de CAPS vem das **habilitações** (arquivo HB), que é como o Ministério calcula a cobertura; residências terapêuticas e unidades de acolhimento vêm do arquivo SR (serviço 115). Os cruzamentos abaixo ficam para a Fase 5, junto com as demais sobreposições.
 
 **Arquivos:** estabelecimentos (ST), leitos (LT), serviços especializados (SR, serviço 115 — atenção psicossocial) e profissionais (PF). Para conter o volume, usamos **uma competência por ano** (dezembro) e a mais recente; o arquivo PF é grande e pede leitura só das colunas necessárias.
 
