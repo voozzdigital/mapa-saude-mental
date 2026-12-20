@@ -1485,6 +1485,4866 @@
    "versao": 2,
    "processado_em": "2026-12-19"
   },
+  "HBAC1512": {
+   "tamanho": 3114,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAC1612": {
+   "tamanho": 3124,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAC1712": {
+   "tamanho": 3177,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAC1812": {
+   "tamanho": 3177,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAC1912": {
+   "tamanho": 3271,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAC2012": {
+   "tamanho": 3293,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAC2112": {
+   "tamanho": 3382,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAC2212": {
+   "tamanho": 3399,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAC2312": {
+   "tamanho": 3476,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAC2412": {
+   "tamanho": 3525,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAC2512": {
+   "tamanho": 3649,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAC2611": {
+   "tamanho": 3894,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAL1512": {
+   "tamanho": 11254,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAL1612": {
+   "tamanho": 11333,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAL1712": {
+   "tamanho": 11769,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAL1812": {
+   "tamanho": 11641,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAL1912": {
+   "tamanho": 11891,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAL2012": {
+   "tamanho": 12153,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAL2112": {
+   "tamanho": 12562,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAL2212": {
+   "tamanho": 12577,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAL2312": {
+   "tamanho": 12694,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAL2412": {
+   "tamanho": 13277,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAL2512": {
+   "tamanho": 14484,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAL2611": {
+   "tamanho": 18434,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAM1512": {
+   "tamanho": 6924,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAM1612": {
+   "tamanho": 7078,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAM1712": {
+   "tamanho": 7188,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAM1812": {
+   "tamanho": 7383,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAM1912": {
+   "tamanho": 7718,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAM2012": {
+   "tamanho": 7991,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAM2112": {
+   "tamanho": 8462,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAM2212": {
+   "tamanho": 8097,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAM2312": {
+   "tamanho": 8537,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAM2412": {
+   "tamanho": 9194,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAM2512": {
+   "tamanho": 12388,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAM2611": {
+   "tamanho": 15297,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAP1512": {
+   "tamanho": 2114,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAP1612": {
+   "tamanho": 2175,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAP1712": {
+   "tamanho": 2047,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAP1812": {
+   "tamanho": 2356,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAP1912": {
+   "tamanho": 2436,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAP2012": {
+   "tamanho": 2459,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAP2112": {
+   "tamanho": 2631,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAP2212": {
+   "tamanho": 2626,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAP2312": {
+   "tamanho": 2723,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAP2412": {
+   "tamanho": 2883,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAP2512": {
+   "tamanho": 3733,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBAP2611": {
+   "tamanho": 3742,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBBA1512": {
+   "tamanho": 44325,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBBA1612": {
+   "tamanho": 43876,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBBA1712": {
+   "tamanho": 43894,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBBA1812": {
+   "tamanho": 43104,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBBA1912": {
+   "tamanho": 44608,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBBA2012": {
+   "tamanho": 46943,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBBA2112": {
+   "tamanho": 49974,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBBA2212": {
+   "tamanho": 48232,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBBA2312": {
+   "tamanho": 48902,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBBA2412": {
+   "tamanho": 50686,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBBA2512": {
+   "tamanho": 58735,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBBA2611": {
+   "tamanho": 69141,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBCE1512": {
+   "tamanho": 31072,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBCE1612": {
+   "tamanho": 31189,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBCE1712": {
+   "tamanho": 31767,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBCE1812": {
+   "tamanho": 30673,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBCE1912": {
+   "tamanho": 31894,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBCE2012": {
+   "tamanho": 33392,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBCE2112": {
+   "tamanho": 34802,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBCE2212": {
+   "tamanho": 34571,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBCE2312": {
+   "tamanho": 35751,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBCE2412": {
+   "tamanho": 37897,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBCE2512": {
+   "tamanho": 44708,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBCE2611": {
+   "tamanho": 51131,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBDF1512": {
+   "tamanho": 8511,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBDF1612": {
+   "tamanho": 8604,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBDF1712": {
+   "tamanho": 9160,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBDF1812": {
+   "tamanho": 9302,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBDF1912": {
+   "tamanho": 9833,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBDF2012": {
+   "tamanho": 10855,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBDF2112": {
+   "tamanho": 11048,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBDF2212": {
+   "tamanho": 10947,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBDF2312": {
+   "tamanho": 11754,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBDF2412": {
+   "tamanho": 11732,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBDF2512": {
+   "tamanho": 14019,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBDF2611": {
+   "tamanho": 19645,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBES1512": {
+   "tamanho": 11668,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBES1612": {
+   "tamanho": 11764,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBES1712": {
+   "tamanho": 11863,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBES1812": {
+   "tamanho": 12051,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBES1912": {
+   "tamanho": 12403,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBES2012": {
+   "tamanho": 13269,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBES2112": {
+   "tamanho": 13260,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBES2212": {
+   "tamanho": 13411,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBES2312": {
+   "tamanho": 13729,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBES2412": {
+   "tamanho": 14007,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBES2512": {
+   "tamanho": 15337,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBES2611": {
+   "tamanho": 18106,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBGO1512": {
+   "tamanho": 21418,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBGO1612": {
+   "tamanho": 20857,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBGO1712": {
+   "tamanho": 21735,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBGO1812": {
+   "tamanho": 21695,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBGO1912": {
+   "tamanho": 22214,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBGO2012": {
+   "tamanho": 23585,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBGO2112": {
+   "tamanho": 24840,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBGO2212": {
+   "tamanho": 25329,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBGO2312": {
+   "tamanho": 26226,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBGO2412": {
+   "tamanho": 27737,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBGO2512": {
+   "tamanho": 32336,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBGO2611": {
+   "tamanho": 38473,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMA1512": {
+   "tamanho": 14007,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMA1612": {
+   "tamanho": 12847,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMA1712": {
+   "tamanho": 13427,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMA1812": {
+   "tamanho": 13351,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMA1912": {
+   "tamanho": 13925,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMA2012": {
+   "tamanho": 15097,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMA2112": {
+   "tamanho": 16661,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMA2212": {
+   "tamanho": 17044,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMA2312": {
+   "tamanho": 18598,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMA2412": {
+   "tamanho": 20471,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMA2512": {
+   "tamanho": 23153,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMA2611": {
+   "tamanho": 28962,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMG1512": {
+   "tamanho": 67816,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMG1612": {
+   "tamanho": 67759,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMG1712": {
+   "tamanho": 71069,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMG1812": {
+   "tamanho": 71943,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMG1912": {
+   "tamanho": 75617,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMG2012": {
+   "tamanho": 81407,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMG2112": {
+   "tamanho": 85134,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMG2212": {
+   "tamanho": 82703,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMG2312": {
+   "tamanho": 87662,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMG2412": {
+   "tamanho": 95868,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMG2512": {
+   "tamanho": 119445,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMG2611": {
+   "tamanho": 137891,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMS1512": {
+   "tamanho": 10281,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMS1612": {
+   "tamanho": 10738,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMS1712": {
+   "tamanho": 11381,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMS1812": {
+   "tamanho": 11368,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMS1912": {
+   "tamanho": 11808,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMS2012": {
+   "tamanho": 12422,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMS2112": {
+   "tamanho": 12257,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMS2212": {
+   "tamanho": 12304,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMS2312": {
+   "tamanho": 12627,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMS2412": {
+   "tamanho": 13239,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMS2512": {
+   "tamanho": 14919,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMS2611": {
+   "tamanho": 17288,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMT1512": {
+   "tamanho": 12053,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMT1612": {
+   "tamanho": 11791,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMT1712": {
+   "tamanho": 12032,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMT1812": {
+   "tamanho": 11765,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMT1912": {
+   "tamanho": 11869,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMT2012": {
+   "tamanho": 12527,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMT2112": {
+   "tamanho": 13027,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMT2212": {
+   "tamanho": 12524,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMT2312": {
+   "tamanho": 12984,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMT2412": {
+   "tamanho": 13327,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMT2512": {
+   "tamanho": 13548,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBMT2611": {
+   "tamanho": 15958,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPA1512": {
+   "tamanho": 17395,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPA1612": {
+   "tamanho": 16951,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPA1712": {
+   "tamanho": 17695,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPA1812": {
+   "tamanho": 17910,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPA1912": {
+   "tamanho": 18541,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPA2012": {
+   "tamanho": 19153,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPA2112": {
+   "tamanho": 20962,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPA2212": {
+   "tamanho": 20975,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPA2312": {
+   "tamanho": 21784,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPA2412": {
+   "tamanho": 23669,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPA2512": {
+   "tamanho": 30597,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPA2611": {
+   "tamanho": 34988,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPB1512": {
+   "tamanho": 17343,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPB1612": {
+   "tamanho": 16448,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPB1712": {
+   "tamanho": 16941,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPB1812": {
+   "tamanho": 17039,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPB1912": {
+   "tamanho": 18049,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPB2012": {
+   "tamanho": 18891,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPB2112": {
+   "tamanho": 19956,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPB2212": {
+   "tamanho": 19299,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPB2312": {
+   "tamanho": 21846,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPB2412": {
+   "tamanho": 23711,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPB2512": {
+   "tamanho": 28025,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPB2611": {
+   "tamanho": 32547,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPE1512": {
+   "tamanho": 24873,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPE1612": {
+   "tamanho": 25093,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPE1712": {
+   "tamanho": 25864,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPE1812": {
+   "tamanho": 25575,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPE1912": {
+   "tamanho": 26668,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPE2012": {
+   "tamanho": 28414,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPE2112": {
+   "tamanho": 29544,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPE2212": {
+   "tamanho": 29094,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPE2312": {
+   "tamanho": 30787,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPE2412": {
+   "tamanho": 33122,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPE2512": {
+   "tamanho": 46007,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPE2611": {
+   "tamanho": 51783,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPI1512": {
+   "tamanho": 9403,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPI1612": {
+   "tamanho": 9736,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPI1712": {
+   "tamanho": 9917,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPI1812": {
+   "tamanho": 9936,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPI1912": {
+   "tamanho": 10294,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPI2012": {
+   "tamanho": 10943,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPI2112": {
+   "tamanho": 11357,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPI2212": {
+   "tamanho": 10916,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPI2312": {
+   "tamanho": 11558,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPI2412": {
+   "tamanho": 12391,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPI2512": {
+   "tamanho": 18362,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPI2611": {
+   "tamanho": 21103,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPR1512": {
+   "tamanho": 41386,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPR1612": {
+   "tamanho": 40558,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPR1712": {
+   "tamanho": 41967,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPR1812": {
+   "tamanho": 41976,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPR1912": {
+   "tamanho": 43085,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPR2012": {
+   "tamanho": 44782,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPR2112": {
+   "tamanho": 46302,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPR2212": {
+   "tamanho": 46440,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPR2312": {
+   "tamanho": 48364,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPR2412": {
+   "tamanho": 49888,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPR2512": {
+   "tamanho": 55632,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBPR2611": {
+   "tamanho": 61262,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRJ1512": {
+   "tamanho": 40761,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRJ1612": {
+   "tamanho": 40228,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRJ1712": {
+   "tamanho": 42051,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRJ1812": {
+   "tamanho": 40437,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRJ1912": {
+   "tamanho": 41673,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRJ2012": {
+   "tamanho": 44118,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRJ2112": {
+   "tamanho": 45137,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRJ2212": {
+   "tamanho": 44765,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRJ2312": {
+   "tamanho": 47338,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRJ2412": {
+   "tamanho": 50020,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRJ2512": {
+   "tamanho": 60823,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRJ2611": {
+   "tamanho": 71091,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRN1512": {
+   "tamanho": 12991,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRN1612": {
+   "tamanho": 12553,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRN1712": {
+   "tamanho": 13103,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRN1812": {
+   "tamanho": 13313,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRN1912": {
+   "tamanho": 13541,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRN2012": {
+   "tamanho": 14705,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRN2112": {
+   "tamanho": 15481,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRN2212": {
+   "tamanho": 14834,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRN2312": {
+   "tamanho": 14921,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRN2412": {
+   "tamanho": 15819,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRN2512": {
+   "tamanho": 18206,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRN2611": {
+   "tamanho": 25137,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRO1512": {
+   "tamanho": 5835,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRO1612": {
+   "tamanho": 5750,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRO1712": {
+   "tamanho": 6006,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRO1812": {
+   "tamanho": 6027,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRO1912": {
+   "tamanho": 6090,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRO2012": {
+   "tamanho": 6266,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRO2112": {
+   "tamanho": 6615,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRO2212": {
+   "tamanho": 6355,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRO2312": {
+   "tamanho": 6368,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRO2412": {
+   "tamanho": 7187,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRO2512": {
+   "tamanho": 8433,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRO2611": {
+   "tamanho": 8934,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRR1512": {
+   "tamanho": 2342,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRR1612": {
+   "tamanho": 2435,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRR1712": {
+   "tamanho": 2520,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRR1812": {
+   "tamanho": 2549,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRR1912": {
+   "tamanho": 2575,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRR2012": {
+   "tamanho": 2601,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRR2112": {
+   "tamanho": 2598,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRR2212": {
+   "tamanho": 2654,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRR2312": {
+   "tamanho": 2683,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRR2412": {
+   "tamanho": 2711,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRR2512": {
+   "tamanho": 2769,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRR2611": {
+   "tamanho": 3098,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRS1512": {
+   "tamanho": 44940,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRS1612": {
+   "tamanho": 44821,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRS1712": {
+   "tamanho": 44948,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRS1812": {
+   "tamanho": 45847,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRS1912": {
+   "tamanho": 47625,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRS2012": {
+   "tamanho": 50743,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRS2112": {
+   "tamanho": 51938,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRS2212": {
+   "tamanho": 50363,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRS2312": {
+   "tamanho": 52857,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRS2412": {
+   "tamanho": 57512,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRS2512": {
+   "tamanho": 63472,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBRS2611": {
+   "tamanho": 70143,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSC1512": {
+   "tamanho": 29588,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSC1612": {
+   "tamanho": 29089,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSC1712": {
+   "tamanho": 30458,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSC1812": {
+   "tamanho": 30680,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSC1912": {
+   "tamanho": 32476,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSC2012": {
+   "tamanho": 33843,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSC2112": {
+   "tamanho": 34725,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSC2212": {
+   "tamanho": 34054,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSC2312": {
+   "tamanho": 37533,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSC2412": {
+   "tamanho": 41762,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSC2512": {
+   "tamanho": 44603,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSC2611": {
+   "tamanho": 48870,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSE1512": {
+   "tamanho": 7390,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSE1612": {
+   "tamanho": 7696,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSE1712": {
+   "tamanho": 7690,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSE1812": {
+   "tamanho": 7572,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSE1912": {
+   "tamanho": 7746,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSE2012": {
+   "tamanho": 8331,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSE2112": {
+   "tamanho": 8484,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSE2212": {
+   "tamanho": 8487,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSE2312": {
+   "tamanho": 8634,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSE2412": {
+   "tamanho": 9115,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSE2512": {
+   "tamanho": 9970,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSE2611": {
+   "tamanho": 11209,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSP1512": {
+   "tamanho": 129015,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSP1612": {
+   "tamanho": 129202,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSP1712": {
+   "tamanho": 132237,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSP1812": {
+   "tamanho": 128491,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSP1912": {
+   "tamanho": 132818,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSP2012": {
+   "tamanho": 140530,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSP2112": {
+   "tamanho": 143770,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSP2212": {
+   "tamanho": 140241,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSP2312": {
+   "tamanho": 144812,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSP2412": {
+   "tamanho": 152418,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSP2512": {
+   "tamanho": 184757,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBSP2611": {
+   "tamanho": 215623,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBTO1512": {
+   "tamanho": 6589,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBTO1612": {
+   "tamanho": 6278,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBTO1712": {
+   "tamanho": 6609,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBTO1812": {
+   "tamanho": 6493,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBTO1912": {
+   "tamanho": 6482,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBTO2012": {
+   "tamanho": 7024,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBTO2112": {
+   "tamanho": 7347,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBTO2212": {
+   "tamanho": 6866,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBTO2312": {
+   "tamanho": 7022,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBTO2412": {
+   "tamanho": 7491,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBTO2512": {
+   "tamanho": 9313,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "HBTO2611": {
+   "tamanho": 10649,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAC1512": {
+   "tamanho": 3086,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAC1612": {
+   "tamanho": 3078,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAC1712": {
+   "tamanho": 3052,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAC1812": {
+   "tamanho": 3051,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAC1912": {
+   "tamanho": 3301,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAC2012": {
+   "tamanho": 3233,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAC2112": {
+   "tamanho": 3598,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAC2212": {
+   "tamanho": 3609,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAC2312": {
+   "tamanho": 3683,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAC2412": {
+   "tamanho": 3675,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAC2512": {
+   "tamanho": 3731,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAC2611": {
+   "tamanho": 3621,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAL1512": {
+   "tamanho": 8597,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAL1612": {
+   "tamanho": 8587,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAL1712": {
+   "tamanho": 8623,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAL1812": {
+   "tamanho": 7912,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAL1912": {
+   "tamanho": 8542,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAL2012": {
+   "tamanho": 8891,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAL2112": {
+   "tamanho": 9197,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAL2212": {
+   "tamanho": 8987,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAL2312": {
+   "tamanho": 9119,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAL2412": {
+   "tamanho": 9227,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAL2512": {
+   "tamanho": 9630,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAL2611": {
+   "tamanho": 9681,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAM1512": {
+   "tamanho": 8459,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAM1612": {
+   "tamanho": 8397,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAM1712": {
+   "tamanho": 8272,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAM1812": {
+   "tamanho": 8392,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAM1912": {
+   "tamanho": 8585,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAM2012": {
+   "tamanho": 9263,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAM2112": {
+   "tamanho": 9560,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAM2212": {
+   "tamanho": 9104,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAM2312": {
+   "tamanho": 9159,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAM2412": {
+   "tamanho": 9689,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAM2512": {
+   "tamanho": 9837,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAM2611": {
+   "tamanho": 9941,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAP1512": {
+   "tamanho": 2271,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAP1612": {
+   "tamanho": 2195,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAP1712": {
+   "tamanho": 2083,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAP1812": {
+   "tamanho": 2179,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAP1912": {
+   "tamanho": 2247,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAP2012": {
+   "tamanho": 2354,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAP2112": {
+   "tamanho": 2462,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAP2212": {
+   "tamanho": 2404,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAP2312": {
+   "tamanho": 2456,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAP2412": {
+   "tamanho": 2505,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAP2512": {
+   "tamanho": 2548,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTAP2611": {
+   "tamanho": 2513,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTBA1512": {
+   "tamanho": 43592,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTBA1612": {
+   "tamanho": 43151,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTBA1712": {
+   "tamanho": 43712,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTBA1812": {
+   "tamanho": 44026,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTBA1912": {
+   "tamanho": 44151,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTBA2012": {
+   "tamanho": 45859,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTBA2112": {
+   "tamanho": 47911,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTBA2212": {
+   "tamanho": 47104,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTBA2312": {
+   "tamanho": 48089,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTBA2412": {
+   "tamanho": 49292,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTBA2512": {
+   "tamanho": 49453,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTBA2611": {
+   "tamanho": 50311,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTCE1512": {
+   "tamanho": 23522,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTCE1612": {
+   "tamanho": 23483,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTCE1712": {
+   "tamanho": 24256,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTCE1812": {
+   "tamanho": 23966,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTCE1912": {
+   "tamanho": 24358,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTCE2012": {
+   "tamanho": 25545,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTCE2112": {
+   "tamanho": 26481,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTCE2212": {
+   "tamanho": 25609,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTCE2312": {
+   "tamanho": 25250,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTCE2412": {
+   "tamanho": 25181,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTCE2512": {
+   "tamanho": 26283,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTCE2611": {
+   "tamanho": 25962,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTDF1512": {
+   "tamanho": 6886,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTDF1612": {
+   "tamanho": 6198,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTDF1712": {
+   "tamanho": 6308,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTDF1812": {
+   "tamanho": 6480,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTDF1912": {
+   "tamanho": 6819,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTDF2012": {
+   "tamanho": 7911,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTDF2112": {
+   "tamanho": 8387,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTDF2212": {
+   "tamanho": 7911,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTDF2312": {
+   "tamanho": 8189,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTDF2412": {
+   "tamanho": 8237,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTDF2512": {
+   "tamanho": 8072,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTDF2611": {
+   "tamanho": 8187,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTES1512": {
+   "tamanho": 11930,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTES1612": {
+   "tamanho": 11968,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTES1712": {
+   "tamanho": 11870,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTES1812": {
+   "tamanho": 11671,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTES1912": {
+   "tamanho": 12131,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTES2012": {
+   "tamanho": 12275,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTES2112": {
+   "tamanho": 12679,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTES2212": {
+   "tamanho": 12429,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTES2312": {
+   "tamanho": 12643,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTES2412": {
+   "tamanho": 12801,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTES2512": {
+   "tamanho": 13130,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTES2611": {
+   "tamanho": 13347,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTGO1512": {
+   "tamanho": 31544,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTGO1612": {
+   "tamanho": 31596,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTGO1712": {
+   "tamanho": 32193,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTGO1812": {
+   "tamanho": 32210,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTGO1912": {
+   "tamanho": 31720,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTGO2012": {
+   "tamanho": 33194,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTGO2112": {
+   "tamanho": 34507,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTGO2212": {
+   "tamanho": 33496,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTGO2312": {
+   "tamanho": 33393,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTGO2412": {
+   "tamanho": 33498,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTGO2512": {
+   "tamanho": 33591,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTGO2611": {
+   "tamanho": 33221,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMA1512": {
+   "tamanho": 20178,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMA1612": {
+   "tamanho": 20262,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMA1712": {
+   "tamanho": 20608,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMA1812": {
+   "tamanho": 20398,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMA1912": {
+   "tamanho": 20576,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMA2012": {
+   "tamanho": 21378,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMA2112": {
+   "tamanho": 21841,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMA2212": {
+   "tamanho": 22024,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMA2312": {
+   "tamanho": 22096,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMA2412": {
+   "tamanho": 22108,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMA2512": {
+   "tamanho": 22864,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMA2611": {
+   "tamanho": 23017,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMG1512": {
+   "tamanho": 57510,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMG1612": {
+   "tamanho": 56758,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMG1712": {
+   "tamanho": 57315,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMG1812": {
+   "tamanho": 57954,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMG1912": {
+   "tamanho": 58353,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMG2012": {
+   "tamanho": 61193,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMG2112": {
+   "tamanho": 63797,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMG2212": {
+   "tamanho": 61405,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMG2312": {
+   "tamanho": 61336,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMG2412": {
+   "tamanho": 62574,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMG2512": {
+   "tamanho": 63227,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMG2611": {
+   "tamanho": 63251,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMS1512": {
+   "tamanho": 11213,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMS1612": {
+   "tamanho": 11274,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMS1712": {
+   "tamanho": 11345,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMS1812": {
+   "tamanho": 11267,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMS1912": {
+   "tamanho": 11456,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMS2012": {
+   "tamanho": 12234,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMS2112": {
+   "tamanho": 11914,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMS2212": {
+   "tamanho": 11963,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMS2312": {
+   "tamanho": 11871,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMS2412": {
+   "tamanho": 12105,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMS2512": {
+   "tamanho": 12055,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMS2611": {
+   "tamanho": 11941,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMT1512": {
+   "tamanho": 14245,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMT1612": {
+   "tamanho": 14520,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMT1712": {
+   "tamanho": 14788,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMT1812": {
+   "tamanho": 14948,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMT1912": {
+   "tamanho": 15241,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMT2012": {
+   "tamanho": 15511,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMT2112": {
+   "tamanho": 16329,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMT2212": {
+   "tamanho": 15957,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMT2312": {
+   "tamanho": 15145,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMT2412": {
+   "tamanho": 15121,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMT2512": {
+   "tamanho": 14796,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTMT2611": {
+   "tamanho": 15096,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPA1512": {
+   "tamanho": 22805,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPA1612": {
+   "tamanho": 22817,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPA1712": {
+   "tamanho": 22863,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPA1812": {
+   "tamanho": 22705,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPA1912": {
+   "tamanho": 21968,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPA2012": {
+   "tamanho": 22850,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPA2112": {
+   "tamanho": 23283,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPA2212": {
+   "tamanho": 22869,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPA2312": {
+   "tamanho": 22663,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPA2412": {
+   "tamanho": 23810,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPA2512": {
+   "tamanho": 24729,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPA2611": {
+   "tamanho": 25078,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPB1512": {
+   "tamanho": 13651,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPB1612": {
+   "tamanho": 13437,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPB1712": {
+   "tamanho": 13628,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPB1812": {
+   "tamanho": 12899,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPB1912": {
+   "tamanho": 12942,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPB2012": {
+   "tamanho": 13492,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPB2112": {
+   "tamanho": 14539,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPB2212": {
+   "tamanho": 14605,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPB2312": {
+   "tamanho": 14914,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPB2412": {
+   "tamanho": 15488,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPB2512": {
+   "tamanho": 16072,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPB2611": {
+   "tamanho": 16395,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPE1512": {
+   "tamanho": 25010,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPE1612": {
+   "tamanho": 25383,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPE1712": {
+   "tamanho": 25729,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPE1812": {
+   "tamanho": 25750,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPE1912": {
+   "tamanho": 26354,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPE2012": {
+   "tamanho": 27621,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPE2112": {
+   "tamanho": 28384,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPE2212": {
+   "tamanho": 27766,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPE2312": {
+   "tamanho": 28423,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPE2412": {
+   "tamanho": 28755,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPE2512": {
+   "tamanho": 28944,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPE2611": {
+   "tamanho": 28815,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPI1512": {
+   "tamanho": 13258,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPI1612": {
+   "tamanho": 13174,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPI1712": {
+   "tamanho": 13318,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPI1812": {
+   "tamanho": 13046,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPI1912": {
+   "tamanho": 12832,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPI2012": {
+   "tamanho": 13171,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPI2112": {
+   "tamanho": 13376,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPI2212": {
+   "tamanho": 12978,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPI2312": {
+   "tamanho": 12814,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPI2412": {
+   "tamanho": 12716,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPI2512": {
+   "tamanho": 12816,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPI2611": {
+   "tamanho": 13096,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPR1512": {
+   "tamanho": 40492,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPR1612": {
+   "tamanho": 40549,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPR1712": {
+   "tamanho": 40724,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPR1812": {
+   "tamanho": 40460,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPR1912": {
+   "tamanho": 40282,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPR2012": {
+   "tamanho": 39722,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPR2112": {
+   "tamanho": 40382,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPR2212": {
+   "tamanho": 38480,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPR2312": {
+   "tamanho": 38604,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPR2412": {
+   "tamanho": 39024,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPR2512": {
+   "tamanho": 39235,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTPR2611": {
+   "tamanho": 39714,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRJ1512": {
+   "tamanho": 45091,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRJ1612": {
+   "tamanho": 44405,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRJ1712": {
+   "tamanho": 43550,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRJ1812": {
+   "tamanho": 42950,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRJ1912": {
+   "tamanho": 42211,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRJ2012": {
+   "tamanho": 44937,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRJ2112": {
+   "tamanho": 45677,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRJ2212": {
+   "tamanho": 44844,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRJ2312": {
+   "tamanho": 45860,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRJ2412": {
+   "tamanho": 46335,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRJ2512": {
+   "tamanho": 46253,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRJ2611": {
+   "tamanho": 46388,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRN1512": {
+   "tamanho": 12797,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRN1612": {
+   "tamanho": 12613,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRN1712": {
+   "tamanho": 12654,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRN1812": {
+   "tamanho": 12369,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRN1912": {
+   "tamanho": 12406,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRN2012": {
+   "tamanho": 13293,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRN2112": {
+   "tamanho": 13994,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRN2212": {
+   "tamanho": 13368,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRN2312": {
+   "tamanho": 13301,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRN2412": {
+   "tamanho": 13611,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRN2512": {
+   "tamanho": 13602,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRN2611": {
+   "tamanho": 13835,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRO1512": {
+   "tamanho": 8060,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRO1612": {
+   "tamanho": 7999,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRO1712": {
+   "tamanho": 8242,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRO1812": {
+   "tamanho": 8255,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRO1912": {
+   "tamanho": 7990,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRO2012": {
+   "tamanho": 8725,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRO2112": {
+   "tamanho": 8996,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRO2212": {
+   "tamanho": 8830,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRO2312": {
+   "tamanho": 9250,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRO2412": {
+   "tamanho": 9268,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRO2512": {
+   "tamanho": 9942,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRO2611": {
+   "tamanho": 10131,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRR1512": {
+   "tamanho": 2200,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRR1612": {
+   "tamanho": 2175,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRR1712": {
+   "tamanho": 2165,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRR1812": {
+   "tamanho": 2081,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRR1912": {
+   "tamanho": 2178,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRR2012": {
+   "tamanho": 2255,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRR2112": {
+   "tamanho": 2253,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRR2212": {
+   "tamanho": 2261,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRR2312": {
+   "tamanho": 2360,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRR2412": {
+   "tamanho": 2399,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRR2512": {
+   "tamanho": 2325,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRR2611": {
+   "tamanho": 2373,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRS1512": {
+   "tamanho": 38638,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRS1612": {
+   "tamanho": 38229,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRS1712": {
+   "tamanho": 38010,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRS1812": {
+   "tamanho": 36590,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRS1912": {
+   "tamanho": 36291,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRS2012": {
+   "tamanho": 36441,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRS2112": {
+   "tamanho": 36196,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRS2212": {
+   "tamanho": 35153,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRS2312": {
+   "tamanho": 34630,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRS2412": {
+   "tamanho": 34424,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRS2512": {
+   "tamanho": 35284,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTRS2611": {
+   "tamanho": 35319,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSC1512": {
+   "tamanho": 23840,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSC1612": {
+   "tamanho": 23370,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSC1712": {
+   "tamanho": 23180,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSC1812": {
+   "tamanho": 23700,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSC1912": {
+   "tamanho": 23254,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSC2012": {
+   "tamanho": 24181,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSC2112": {
+   "tamanho": 24765,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSC2212": {
+   "tamanho": 23746,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSC2312": {
+   "tamanho": 23986,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSC2412": {
+   "tamanho": 24243,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSC2512": {
+   "tamanho": 25376,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSC2611": {
+   "tamanho": 25537,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSE1512": {
+   "tamanho": 5267,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSE1612": {
+   "tamanho": 5289,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSE1712": {
+   "tamanho": 5346,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSE1812": {
+   "tamanho": 5413,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSE1912": {
+   "tamanho": 5508,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSE2012": {
+   "tamanho": 5730,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSE2112": {
+   "tamanho": 5660,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSE2212": {
+   "tamanho": 5242,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSE2312": {
+   "tamanho": 5357,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSE2412": {
+   "tamanho": 5516,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSE2512": {
+   "tamanho": 5810,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSE2611": {
+   "tamanho": 5816,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSP1512": {
+   "tamanho": 91723,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSP1612": {
+   "tamanho": 92171,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSP1712": {
+   "tamanho": 94390,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSP1812": {
+   "tamanho": 96089,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSP1912": {
+   "tamanho": 96309,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSP2012": {
+   "tamanho": 100678,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSP2112": {
+   "tamanho": 102424,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSP2212": {
+   "tamanho": 99231,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSP2312": {
+   "tamanho": 98869,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSP2412": {
+   "tamanho": 100095,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSP2512": {
+   "tamanho": 100991,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTSP2611": {
+   "tamanho": 101018,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTTO1512": {
+   "tamanho": 5697,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTTO1612": {
+   "tamanho": 5715,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTTO1712": {
+   "tamanho": 5816,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTTO1812": {
+   "tamanho": 5971,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTTO1912": {
+   "tamanho": 6115,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTTO2012": {
+   "tamanho": 6657,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTTO2112": {
+   "tamanho": 7111,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTTO2212": {
+   "tamanho": 6965,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTTO2312": {
+   "tamanho": 7173,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTTO2412": {
+   "tamanho": 7467,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTTO2512": {
+   "tamanho": 7830,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "LTTO2611": {
+   "tamanho": 8488,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAC1512": {
+   "tamanho": 635414,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAC1612": {
+   "tamanho": 657403,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAC1712": {
+   "tamanho": 695849,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAC1812": {
+   "tamanho": 722934,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAC1912": {
+   "tamanho": 761077,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAC2012": {
+   "tamanho": 820364,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAC2112": {
+   "tamanho": 914394,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAC2212": {
+   "tamanho": 957735,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAC2312": {
+   "tamanho": 1068687,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAC2412": {
+   "tamanho": 1153479,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAC2512": {
+   "tamanho": 1219243,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAC2611": {
+   "tamanho": 1286645,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAL1512": {
+   "tamanho": 2169756,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAL1612": {
+   "tamanho": 2260815,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAL1712": {
+   "tamanho": 2380466,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAL1812": {
+   "tamanho": 2639609,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAL1912": {
+   "tamanho": 2804253,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAL2012": {
+   "tamanho": 3073228,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAL2112": {
+   "tamanho": 3349749,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAL2212": {
+   "tamanho": 3652253,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAL2312": {
+   "tamanho": 3926241,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAL2412": {
+   "tamanho": 4203389,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAL2512": {
+   "tamanho": 4373541,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAL2611": {
+   "tamanho": 4770645,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAM1512": {
+   "tamanho": 2602650,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAM1612": {
+   "tamanho": 2682020,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAM1712": {
+   "tamanho": 2903985,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAM1812": {
+   "tamanho": 3316360,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAM1912": {
+   "tamanho": 3578907,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAM2012": {
+   "tamanho": 3960664,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAM2112": {
+   "tamanho": 4188119,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAM2212": {
+   "tamanho": 4270800,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAM2312": {
+   "tamanho": 4739616,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAM2412": {
+   "tamanho": 4947085,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAM2512": {
+   "tamanho": 5333427,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAM2611": {
+   "tamanho": 5543850,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAP1512": {
+   "tamanho": 538426,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAP1612": {
+   "tamanho": 571834,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAP1712": {
+   "tamanho": 492057,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAP1812": {
+   "tamanho": 662530,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAP1912": {
+   "tamanho": 664572,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAP2012": {
+   "tamanho": 747608,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAP2112": {
+   "tamanho": 809098,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAP2212": {
+   "tamanho": 966110,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAP2312": {
+   "tamanho": 1103916,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAP2412": {
+   "tamanho": 1197493,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAP2512": {
+   "tamanho": 1315622,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFAP2611": {
+   "tamanho": 1452435,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFBA1512": {
+   "tamanho": 9620034,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFBA1612": {
+   "tamanho": 10014773,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFBA1712": {
+   "tamanho": 10729016,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFBA1812": {
+   "tamanho": 11692237,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFBA1912": {
+   "tamanho": 12380090,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFBA2012": {
+   "tamanho": 13388582,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFBA2112": {
+   "tamanho": 14659510,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFBA2212": {
+   "tamanho": 15745186,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFBA2312": {
+   "tamanho": 16778593,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFBA2412": {
+   "tamanho": 17960698,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFBA2512": {
+   "tamanho": 19044201,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFBA2611": {
+   "tamanho": 20285831,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFCE1512": {
+   "tamanho": 5282707,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFCE1612": {
+   "tamanho": 5418769,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFCE1712": {
+   "tamanho": 5804749,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFCE1812": {
+   "tamanho": 6204348,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFCE1912": {
+   "tamanho": 6794946,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFCE2012": {
+   "tamanho": 7614400,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFCE2112": {
+   "tamanho": 8728767,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFCE2212": {
+   "tamanho": 9635773,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFCE2312": {
+   "tamanho": 10417950,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFCE2412": {
+   "tamanho": 11238888,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFCE2512": {
+   "tamanho": 11930238,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFCE2611": {
+   "tamanho": 12812540,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFDF1512": {
+   "tamanho": 2799218,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFDF1612": {
+   "tamanho": 3234295,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFDF1712": {
+   "tamanho": 3401966,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFDF1812": {
+   "tamanho": 3730521,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFDF1912": {
+   "tamanho": 4079662,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFDF2012": {
+   "tamanho": 4639273,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFDF2112": {
+   "tamanho": 5301768,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFDF2212": {
+   "tamanho": 5510544,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFDF2312": {
+   "tamanho": 5757515,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFDF2412": {
+   "tamanho": 6345165,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFDF2512": {
+   "tamanho": 6398383,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFDF2611": {
+   "tamanho": 7105487,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFES1512": {
+   "tamanho": 3389822,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFES1612": {
+   "tamanho": 3561457,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFES1712": {
+   "tamanho": 3807918,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFES1812": {
+   "tamanho": 4157355,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFES1912": {
+   "tamanho": 4523804,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFES2012": {
+   "tamanho": 4769740,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFES2112": {
+   "tamanho": 5211499,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFES2212": {
+   "tamanho": 5644910,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFES2312": {
+   "tamanho": 6195156,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFES2412": {
+   "tamanho": 6592305,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFES2512": {
+   "tamanho": 7178880,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFES2611": {
+   "tamanho": 7698712,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFGO1512": {
+   "tamanho": 4621031,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFGO1612": {
+   "tamanho": 4930432,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFGO1712": {
+   "tamanho": 5343855,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFGO1812": {
+   "tamanho": 5734712,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFGO1912": {
+   "tamanho": 6074927,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFGO2012": {
+   "tamanho": 6583445,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFGO2112": {
+   "tamanho": 7463198,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFGO2212": {
+   "tamanho": 8203575,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFGO2312": {
+   "tamanho": 8712584,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFGO2412": {
+   "tamanho": 9356565,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFGO2512": {
+   "tamanho": 9854673,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFGO2611": {
+   "tamanho": 10433585,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMA1512": {
+   "tamanho": 3845362,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMA1612": {
+   "tamanho": 4018069,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMA1712": {
+   "tamanho": 4365952,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMA1812": {
+   "tamanho": 4700446,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMA1912": {
+   "tamanho": 4887448,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMA2012": {
+   "tamanho": 5266067,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMA2112": {
+   "tamanho": 5887293,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMA2212": {
+   "tamanho": 6393067,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMA2312": {
+   "tamanho": 7087247,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMA2412": {
+   "tamanho": 7546457,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMA2512": {
+   "tamanho": 8172175,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMA2611": {
+   "tamanho": 8723162,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMG1512": {
+   "tamanho": 19350856,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMG1612": {
+   "tamanho": 20323842,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMG1712": {
+   "tamanho": 21745352,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMG1812": {
+   "tamanho": 23257519,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMG1912": {
+   "tamanho": 25089987,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMG2012": {
+   "tamanho": 27014212,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMG2112": {
+   "tamanho": 30582390,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMG2212": {
+   "tamanho": 32724995,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMG2312": {
+   "tamanho": 34593648,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMG2412": {
+   "tamanho": 36677455,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMG2512": {
+   "tamanho": 38735579,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMG2611": {
+   "tamanho": 41089270,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMS1512": {
+   "tamanho": 2363870,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMS1612": {
+   "tamanho": 2530552,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMS1712": {
+   "tamanho": 2694984,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMS1812": {
+   "tamanho": 2927359,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMS1912": {
+   "tamanho": 3151662,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMS2012": {
+   "tamanho": 3398039,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMS2112": {
+   "tamanho": 3764255,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMS2212": {
+   "tamanho": 4058680,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMS2312": {
+   "tamanho": 4277878,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMS2412": {
+   "tamanho": 4596557,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMS2512": {
+   "tamanho": 4803139,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMS2611": {
+   "tamanho": 5164852,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMT1512": {
+   "tamanho": 2540745,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMT1612": {
+   "tamanho": 2664129,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMT1712": {
+   "tamanho": 2812151,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMT1812": {
+   "tamanho": 3054680,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMT1912": {
+   "tamanho": 3297335,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMT2012": {
+   "tamanho": 3653535,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMT2112": {
+   "tamanho": 4159297,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMT2212": {
+   "tamanho": 4472422,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMT2312": {
+   "tamanho": 4799282,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMT2412": {
+   "tamanho": 5178487,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMT2512": {
+   "tamanho": 5660662,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFMT2611": {
+   "tamanho": 6191214,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPA1512": {
+   "tamanho": 4016729,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPA1612": {
+   "tamanho": 4265428,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPA1712": {
+   "tamanho": 4514923,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPA1812": {
+   "tamanho": 4827005,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPA1912": {
+   "tamanho": 5089649,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPA2012": {
+   "tamanho": 5467159,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPA2112": {
+   "tamanho": 6048350,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPA2212": {
+   "tamanho": 6552708,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPA2312": {
+   "tamanho": 7099298,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPA2412": {
+   "tamanho": 7642234,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPA2512": {
+   "tamanho": 8237019,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPA2611": {
+   "tamanho": 8938918,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPB1512": {
+   "tamanho": 3010704,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPB1612": {
+   "tamanho": 3099212,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPB1712": {
+   "tamanho": 3263883,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPB1812": {
+   "tamanho": 3432624,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPB1912": {
+   "tamanho": 3532369,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPB2012": {
+   "tamanho": 3774469,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPB2112": {
+   "tamanho": 4188701,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPB2212": {
+   "tamanho": 4443551,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPB2312": {
+   "tamanho": 5113547,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPB2412": {
+   "tamanho": 5606438,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPB2512": {
+   "tamanho": 6007649,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPB2611": {
+   "tamanho": 6386560,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPE1512": {
+   "tamanho": 6335138,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPE1612": {
+   "tamanho": 6700262,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPE1712": {
+   "tamanho": 7099415,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPE1812": {
+   "tamanho": 7528274,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPE1912": {
+   "tamanho": 7856177,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPE2012": {
+   "tamanho": 8448169,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPE2112": {
+   "tamanho": 9244768,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPE2212": {
+   "tamanho": 9858453,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPE2312": {
+   "tamanho": 10444305,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPE2412": {
+   "tamanho": 11362129,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPE2512": {
+   "tamanho": 12430591,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPE2611": {
+   "tamanho": 13463640,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPI1512": {
+   "tamanho": 2183806,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPI1612": {
+   "tamanho": 2313032,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPI1712": {
+   "tamanho": 2429205,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPI1812": {
+   "tamanho": 2542824,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPI1912": {
+   "tamanho": 2637811,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPI2012": {
+   "tamanho": 2753809,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPI2112": {
+   "tamanho": 3010820,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPI2212": {
+   "tamanho": 3208007,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPI2312": {
+   "tamanho": 3585402,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPI2412": {
+   "tamanho": 3774160,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPI2512": {
+   "tamanho": 4063502,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPI2611": {
+   "tamanho": 4394433,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPR1512": {
+   "tamanho": 9573707,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPR1612": {
+   "tamanho": 10165265,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPR1712": {
+   "tamanho": 10699148,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPR1812": {
+   "tamanho": 11455681,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPR1912": {
+   "tamanho": 12088515,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPR2012": {
+   "tamanho": 13222418,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPR2112": {
+   "tamanho": 15131298,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPR2212": {
+   "tamanho": 16537130,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPR2312": {
+   "tamanho": 17421592,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPR2412": {
+   "tamanho": 18417192,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPR2512": {
+   "tamanho": 19119294,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFPR2611": {
+   "tamanho": 20319049,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRJ1512": {
+   "tamanho": 14696630,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRJ1612": {
+   "tamanho": 15162930,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRJ1712": {
+   "tamanho": 16014713,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRJ1812": {
+   "tamanho": 16946375,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRJ1912": {
+   "tamanho": 17224390,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRJ2012": {
+   "tamanho": 18060420,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRJ2112": {
+   "tamanho": 21681177,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRJ2212": {
+   "tamanho": 23534999,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRJ2312": {
+   "tamanho": 25104426,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRJ2412": {
+   "tamanho": 26857228,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRJ2512": {
+   "tamanho": 28206847,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRJ2611": {
+   "tamanho": 30181628,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRN1512": {
+   "tamanho": 2555846,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRN1612": {
+   "tamanho": 2654697,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRN1712": {
+   "tamanho": 2805267,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRN1812": {
+   "tamanho": 2953780,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRN1912": {
+   "tamanho": 3183512,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRN2012": {
+   "tamanho": 3312376,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRN2112": {
+   "tamanho": 3787279,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRN2212": {
+   "tamanho": 4091559,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRN2312": {
+   "tamanho": 4473265,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRN2412": {
+   "tamanho": 4900896,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRN2512": {
+   "tamanho": 5357524,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRN2611": {
+   "tamanho": 5876947,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRO1512": {
+   "tamanho": 1254961,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRO1612": {
+   "tamanho": 1359354,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRO1712": {
+   "tamanho": 1447691,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRO1812": {
+   "tamanho": 1584029,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRO1912": {
+   "tamanho": 1657843,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRO2012": {
+   "tamanho": 1949678,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRO2112": {
+   "tamanho": 2106330,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRO2212": {
+   "tamanho": 2247210,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRO2312": {
+   "tamanho": 2424433,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRO2412": {
+   "tamanho": 2557057,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRO2512": {
+   "tamanho": 2781389,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRO2611": {
+   "tamanho": 2953314,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRR1512": {
+   "tamanho": 487019,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRR1612": {
+   "tamanho": 489685,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRR1712": {
+   "tamanho": 558756,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRR1812": {
+   "tamanho": 591659,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRR1912": {
+   "tamanho": 603694,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRR2012": {
+   "tamanho": 686510,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRR2112": {
+   "tamanho": 746666,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRR2212": {
+   "tamanho": 833541,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRR2312": {
+   "tamanho": 861578,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRR2412": {
+   "tamanho": 911303,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRR2512": {
+   "tamanho": 951352,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRR2611": {
+   "tamanho": 1045434,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRS1512": {
+   "tamanho": 9988464,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRS1612": {
+   "tamanho": 10531478,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRS1712": {
+   "tamanho": 11257655,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRS1812": {
+   "tamanho": 11969917,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRS1912": {
+   "tamanho": 12614885,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRS2012": {
+   "tamanho": 13979595,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRS2112": {
+   "tamanho": 15343540,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRS2212": {
+   "tamanho": 16543453,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRS2312": {
+   "tamanho": 17686299,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRS2412": {
+   "tamanho": 18858957,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRS2512": {
+   "tamanho": 20232229,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFRS2611": {
+   "tamanho": 21376450,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSC1512": {
+   "tamanho": 6227336,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSC1612": {
+   "tamanho": 6549216,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSC1712": {
+   "tamanho": 7036104,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSC1812": {
+   "tamanho": 7659876,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSC1912": {
+   "tamanho": 8185726,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSC2012": {
+   "tamanho": 9019588,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSC2112": {
+   "tamanho": 10258881,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSC2212": {
+   "tamanho": 11163692,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSC2312": {
+   "tamanho": 12082567,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSC2412": {
+   "tamanho": 13235346,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSC2512": {
+   "tamanho": 14235983,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSC2611": {
+   "tamanho": 15440888,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSE1512": {
+   "tamanho": 1775518,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSE1612": {
+   "tamanho": 1814768,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSE1712": {
+   "tamanho": 1861065,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSE1812": {
+   "tamanho": 1969145,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSE1912": {
+   "tamanho": 2105921,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSE2012": {
+   "tamanho": 2283603,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSE2112": {
+   "tamanho": 2514792,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSE2212": {
+   "tamanho": 2694005,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSE2312": {
+   "tamanho": 3016850,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSE2412": {
+   "tamanho": 3154860,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSE2512": {
+   "tamanho": 3544723,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSE2611": {
+   "tamanho": 3848014,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSP1512": {
+   "tamanho": 41924402,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSP1612": {
+   "tamanho": 43727302,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSP1712": {
+   "tamanho": 45859035,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSP1812": {
+   "tamanho": 49068949,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSP1912": {
+   "tamanho": 51844146,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSP2012": {
+   "tamanho": 55311424,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSP2112": {
+   "tamanho": 60359071,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSP2212": {
+   "tamanho": 64144830,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSP2312": {
+   "tamanho": 68365858,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSP2412": {
+   "tamanho": 73979513,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSP2512": {
+   "tamanho": 78131357,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFSP2611": {
+   "tamanho": 82693965,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFTO1512": {
+   "tamanho": 1275908,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFTO1612": {
+   "tamanho": 1380364,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFTO1712": {
+   "tamanho": 1511802,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFTO1812": {
+   "tamanho": 1604545,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFTO1912": {
+   "tamanho": 1655490,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFTO2012": {
+   "tamanho": 1815974,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFTO2112": {
+   "tamanho": 1931057,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFTO2212": {
+   "tamanho": 2032364,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFTO2312": {
+   "tamanho": 2171617,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFTO2412": {
+   "tamanho": 2322329,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFTO2512": {
+   "tamanho": 2464509,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "PFTO2611": {
+   "tamanho": 2681948,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
   "PRELIM_DOAC2025": {
    "tamanho": 345174,
    "processado_em": "adotado"
@@ -20892,6 +25752,1626 @@
    "tamanho": 646657,
    "versao": 2,
    "processado_em": "2026-12-19"
+  },
+  "STAC1512": {
+   "tamanho": 36706,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAC1612": {
+   "tamanho": 39269,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAC1712": {
+   "tamanho": 39188,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAC1812": {
+   "tamanho": 41266,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAC1912": {
+   "tamanho": 44603,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAC2012": {
+   "tamanho": 47178,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAC2112": {
+   "tamanho": 53501,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAC2212": {
+   "tamanho": 57906,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAC2312": {
+   "tamanho": 62114,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAC2412": {
+   "tamanho": 65525,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAC2512": {
+   "tamanho": 70496,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAC2611": {
+   "tamanho": 76249,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAL1512": {
+   "tamanho": 130579,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAL1612": {
+   "tamanho": 137529,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAL1712": {
+   "tamanho": 144281,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAL1812": {
+   "tamanho": 149907,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAL1912": {
+   "tamanho": 154809,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAL2012": {
+   "tamanho": 162222,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAL2112": {
+   "tamanho": 169939,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAL2212": {
+   "tamanho": 176778,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAL2312": {
+   "tamanho": 184056,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAL2412": {
+   "tamanho": 193387,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAL2512": {
+   "tamanho": 206402,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAL2611": {
+   "tamanho": 220393,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAM1512": {
+   "tamanho": 102321,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAM1612": {
+   "tamanho": 105290,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAM1712": {
+   "tamanho": 98728,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAM1812": {
+   "tamanho": 108203,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAM1912": {
+   "tamanho": 109085,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAM2012": {
+   "tamanho": 117757,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAM2112": {
+   "tamanho": 126725,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAM2212": {
+   "tamanho": 132986,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAM2312": {
+   "tamanho": 138016,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAM2412": {
+   "tamanho": 139496,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAM2512": {
+   "tamanho": 145801,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAM2611": {
+   "tamanho": 157118,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAP1512": {
+   "tamanho": 26530,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAP1612": {
+   "tamanho": 27717,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAP1712": {
+   "tamanho": 29669,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAP1812": {
+   "tamanho": 32111,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAP1912": {
+   "tamanho": 34311,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAP2012": {
+   "tamanho": 36303,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAP2112": {
+   "tamanho": 39551,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAP2212": {
+   "tamanho": 42893,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAP2312": {
+   "tamanho": 47596,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAP2412": {
+   "tamanho": 50712,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAP2512": {
+   "tamanho": 54135,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STAP2611": {
+   "tamanho": 58506,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STBA1512": {
+   "tamanho": 676955,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STBA1612": {
+   "tamanho": 702271,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STBA1712": {
+   "tamanho": 736227,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STBA1812": {
+   "tamanho": 777997,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STBA1912": {
+   "tamanho": 789088,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STBA2012": {
+   "tamanho": 828146,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STBA2112": {
+   "tamanho": 885894,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STBA2212": {
+   "tamanho": 928310,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STBA2312": {
+   "tamanho": 959963,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STBA2412": {
+   "tamanho": 1020945,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STBA2512": {
+   "tamanho": 1073030,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STBA2611": {
+   "tamanho": 1145074,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STCE1512": {
+   "tamanho": 420566,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STCE1612": {
+   "tamanho": 441643,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STCE1712": {
+   "tamanho": 468208,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STCE1812": {
+   "tamanho": 495314,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STCE1912": {
+   "tamanho": 521202,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STCE2012": {
+   "tamanho": 541950,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STCE2112": {
+   "tamanho": 577544,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STCE2212": {
+   "tamanho": 606074,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STCE2312": {
+   "tamanho": 618956,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STCE2412": {
+   "tamanho": 652312,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STCE2512": {
+   "tamanho": 698678,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STCE2611": {
+   "tamanho": 730682,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STDF1512": {
+   "tamanho": 269364,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STDF1612": {
+   "tamanho": 247333,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STDF1712": {
+   "tamanho": 142849,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STDF1812": {
+   "tamanho": 160467,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STDF1912": {
+   "tamanho": 166071,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STDF2012": {
+   "tamanho": 197265,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STDF2112": {
+   "tamanho": 247778,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STDF2212": {
+   "tamanho": 271264,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STDF2312": {
+   "tamanho": 303860,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STDF2412": {
+   "tamanho": 351736,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STDF2512": {
+   "tamanho": 313736,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STDF2611": {
+   "tamanho": 331264,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STES1512": {
+   "tamanho": 278845,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STES1612": {
+   "tamanho": 295862,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STES1712": {
+   "tamanho": 319423,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STES1812": {
+   "tamanho": 341723,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STES1912": {
+   "tamanho": 356066,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STES2012": {
+   "tamanho": 342855,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STES2112": {
+   "tamanho": 379632,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STES2212": {
+   "tamanho": 400887,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STES2312": {
+   "tamanho": 421972,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STES2412": {
+   "tamanho": 445505,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STES2512": {
+   "tamanho": 466719,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STES2611": {
+   "tamanho": 501662,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STGO1512": {
+   "tamanho": 383764,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STGO1612": {
+   "tamanho": 404500,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STGO1712": {
+   "tamanho": 430919,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STGO1812": {
+   "tamanho": 459989,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STGO1912": {
+   "tamanho": 487530,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STGO2012": {
+   "tamanho": 509679,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STGO2112": {
+   "tamanho": 551701,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STGO2212": {
+   "tamanho": 568059,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STGO2312": {
+   "tamanho": 595134,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STGO2412": {
+   "tamanho": 636189,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STGO2512": {
+   "tamanho": 675620,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STGO2611": {
+   "tamanho": 737992,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMA1512": {
+   "tamanho": 194003,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMA1612": {
+   "tamanho": 199876,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMA1712": {
+   "tamanho": 212022,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMA1812": {
+   "tamanho": 220089,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMA1912": {
+   "tamanho": 225608,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMA2012": {
+   "tamanho": 237887,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMA2112": {
+   "tamanho": 257791,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMA2212": {
+   "tamanho": 273254,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMA2312": {
+   "tamanho": 287982,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMA2412": {
+   "tamanho": 303621,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMA2512": {
+   "tamanho": 323123,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMA2611": {
+   "tamanho": 349170,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMG1512": {
+   "tamanho": 1540296,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMG1612": {
+   "tamanho": 1614307,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMG1712": {
+   "tamanho": 1726631,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMG1812": {
+   "tamanho": 1823825,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMG1912": {
+   "tamanho": 1925313,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMG2012": {
+   "tamanho": 1960846,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMG2112": {
+   "tamanho": 2175678,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMG2212": {
+   "tamanho": 2309220,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMG2312": {
+   "tamanho": 2425377,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMG2412": {
+   "tamanho": 2585098,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMG2512": {
+   "tamanho": 2791635,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMG2611": {
+   "tamanho": 3005320,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMS1512": {
+   "tamanho": 201544,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMS1612": {
+   "tamanho": 211018,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMS1712": {
+   "tamanho": 224334,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMS1812": {
+   "tamanho": 225645,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMS1912": {
+   "tamanho": 223712,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMS2012": {
+   "tamanho": 239222,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMS2112": {
+   "tamanho": 259706,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMS2212": {
+   "tamanho": 274282,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMS2312": {
+   "tamanho": 270679,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMS2412": {
+   "tamanho": 287523,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMS2512": {
+   "tamanho": 306154,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMS2611": {
+   "tamanho": 332161,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMT1512": {
+   "tamanho": 218414,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMT1612": {
+   "tamanho": 229554,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMT1712": {
+   "tamanho": 248903,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMT1812": {
+   "tamanho": 269265,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMT1912": {
+   "tamanho": 290263,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMT2012": {
+   "tamanho": 303428,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMT2112": {
+   "tamanho": 339732,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMT2212": {
+   "tamanho": 364303,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMT2312": {
+   "tamanho": 389071,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMT2412": {
+   "tamanho": 441370,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMT2512": {
+   "tamanho": 497452,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STMT2611": {
+   "tamanho": 550291,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPA1512": {
+   "tamanho": 255154,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPA1612": {
+   "tamanho": 268306,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPA1712": {
+   "tamanho": 284708,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPA1812": {
+   "tamanho": 302014,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPA1912": {
+   "tamanho": 312715,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPA2012": {
+   "tamanho": 278830,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPA2112": {
+   "tamanho": 320230,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPA2212": {
+   "tamanho": 339521,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPA2312": {
+   "tamanho": 355252,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPA2412": {
+   "tamanho": 380168,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPA2512": {
+   "tamanho": 400612,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPA2611": {
+   "tamanho": 453079,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPB1512": {
+   "tamanho": 216518,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPB1612": {
+   "tamanho": 221101,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPB1712": {
+   "tamanho": 236231,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPB1812": {
+   "tamanho": 245799,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPB1912": {
+   "tamanho": 249073,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPB2012": {
+   "tamanho": 258513,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPB2112": {
+   "tamanho": 280406,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPB2212": {
+   "tamanho": 296982,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPB2312": {
+   "tamanho": 317002,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPB2412": {
+   "tamanho": 338452,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPB2512": {
+   "tamanho": 363003,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPB2611": {
+   "tamanho": 387459,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPE1512": {
+   "tamanho": 353949,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPE1612": {
+   "tamanho": 368914,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPE1712": {
+   "tamanho": 389762,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPE1812": {
+   "tamanho": 417244,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPE1912": {
+   "tamanho": 429274,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPE2012": {
+   "tamanho": 373161,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPE2112": {
+   "tamanho": 419766,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPE2212": {
+   "tamanho": 456960,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPE2312": {
+   "tamanho": 486160,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPE2412": {
+   "tamanho": 539710,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPE2512": {
+   "tamanho": 587610,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPE2611": {
+   "tamanho": 641420,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPI1512": {
+   "tamanho": 167304,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPI1612": {
+   "tamanho": 173635,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPI1712": {
+   "tamanho": 181165,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPI1812": {
+   "tamanho": 187466,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPI1912": {
+   "tamanho": 191520,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPI2012": {
+   "tamanho": 164605,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPI2112": {
+   "tamanho": 178921,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPI2212": {
+   "tamanho": 190941,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPI2312": {
+   "tamanho": 201322,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPI2412": {
+   "tamanho": 214762,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPI2512": {
+   "tamanho": 220840,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPI2611": {
+   "tamanho": 234771,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPR1512": {
+   "tamanho": 1033170,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPR1612": {
+   "tamanho": 1083787,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPR1712": {
+   "tamanho": 1140427,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPR1812": {
+   "tamanho": 1197297,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPR1912": {
+   "tamanho": 1233032,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPR2012": {
+   "tamanho": 1286025,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPR2112": {
+   "tamanho": 1413103,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPR2212": {
+   "tamanho": 1471358,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPR2312": {
+   "tamanho": 1515264,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPR2412": {
+   "tamanho": 1458693,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPR2512": {
+   "tamanho": 1508574,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STPR2611": {
+   "tamanho": 1617148,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRJ1512": {
+   "tamanho": 930799,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRJ1612": {
+   "tamanho": 998713,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRJ1712": {
+   "tamanho": 1109520,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRJ1812": {
+   "tamanho": 1218998,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRJ1912": {
+   "tamanho": 1298249,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRJ2012": {
+   "tamanho": 995616,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRJ2112": {
+   "tamanho": 1177202,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRJ2212": {
+   "tamanho": 1321513,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRJ2312": {
+   "tamanho": 1401378,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRJ2412": {
+   "tamanho": 1672908,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRJ2512": {
+   "tamanho": 1742601,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRJ2611": {
+   "tamanho": 1871889,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRN1512": {
+   "tamanho": 169799,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRN1612": {
+   "tamanho": 176371,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRN1712": {
+   "tamanho": 187868,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRN1812": {
+   "tamanho": 194865,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRN1912": {
+   "tamanho": 200813,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRN2012": {
+   "tamanho": 160247,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRN2112": {
+   "tamanho": 184605,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRN2212": {
+   "tamanho": 212448,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRN2312": {
+   "tamanho": 221765,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRN2412": {
+   "tamanho": 260341,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRN2512": {
+   "tamanho": 275162,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRN2611": {
+   "tamanho": 278280,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRO1512": {
+   "tamanho": 113770,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRO1612": {
+   "tamanho": 120450,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRO1712": {
+   "tamanho": 123579,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRO1812": {
+   "tamanho": 134713,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRO1912": {
+   "tamanho": 138714,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRO2012": {
+   "tamanho": 156510,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRO2112": {
+   "tamanho": 174339,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRO2212": {
+   "tamanho": 190819,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRO2312": {
+   "tamanho": 197739,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRO2412": {
+   "tamanho": 217478,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRO2512": {
+   "tamanho": 237118,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRO2611": {
+   "tamanho": 257133,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRR1512": {
+   "tamanho": 29908,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRR1612": {
+   "tamanho": 30671,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRR1712": {
+   "tamanho": 33876,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRR1812": {
+   "tamanho": 36177,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRR1912": {
+   "tamanho": 35762,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRR2012": {
+   "tamanho": 35645,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRR2112": {
+   "tamanho": 37905,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRR2212": {
+   "tamanho": 40527,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRR2312": {
+   "tamanho": 44894,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRR2412": {
+   "tamanho": 48643,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRR2512": {
+   "tamanho": 48810,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRR2611": {
+   "tamanho": 60690,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRS1512": {
+   "tamanho": 991498,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRS1612": {
+   "tamanho": 1028496,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRS1712": {
+   "tamanho": 1084368,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRS1812": {
+   "tamanho": 1139143,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRS1912": {
+   "tamanho": 1188298,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRS2012": {
+   "tamanho": 1254952,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRS2112": {
+   "tamanho": 1372972,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRS2212": {
+   "tamanho": 1469005,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRS2312": {
+   "tamanho": 1553969,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRS2412": {
+   "tamanho": 1645049,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRS2512": {
+   "tamanho": 1756950,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STRS2611": {
+   "tamanho": 1900988,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSC1512": {
+   "tamanho": 662788,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSC1612": {
+   "tamanho": 691495,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSC1712": {
+   "tamanho": 744398,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSC1812": {
+   "tamanho": 801972,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSC1912": {
+   "tamanho": 841925,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSC2012": {
+   "tamanho": 882050,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSC2112": {
+   "tamanho": 980978,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSC2212": {
+   "tamanho": 1050089,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSC2312": {
+   "tamanho": 1109079,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSC2412": {
+   "tamanho": 1192605,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSC2512": {
+   "tamanho": 1286959,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSC2611": {
+   "tamanho": 1410939,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSE1512": {
+   "tamanho": 130853,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSE1612": {
+   "tamanho": 135007,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSE1712": {
+   "tamanho": 140124,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSE1812": {
+   "tamanho": 146421,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSE1912": {
+   "tamanho": 155886,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSE2012": {
+   "tamanho": 162278,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSE2112": {
+   "tamanho": 164248,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSE2212": {
+   "tamanho": 171019,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSE2312": {
+   "tamanho": 174025,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSE2412": {
+   "tamanho": 187941,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSE2512": {
+   "tamanho": 206694,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSE2611": {
+   "tamanho": 226002,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSP1512": {
+   "tamanho": 3202540,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSP1612": {
+   "tamanho": 3379241,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSP1712": {
+   "tamanho": 3568177,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSP1812": {
+   "tamanho": 3751702,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSP1912": {
+   "tamanho": 3902170,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSP2012": {
+   "tamanho": 3510011,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSP2112": {
+   "tamanho": 3857644,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSP2212": {
+   "tamanho": 4120637,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSP2312": {
+   "tamanho": 4380035,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSP2412": {
+   "tamanho": 4961428,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSP2512": {
+   "tamanho": 5262796,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STSP2611": {
+   "tamanho": 5628659,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STTO1512": {
+   "tamanho": 83404,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STTO1612": {
+   "tamanho": 87002,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STTO1712": {
+   "tamanho": 95096,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STTO1812": {
+   "tamanho": 101304,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STTO1912": {
+   "tamanho": 105811,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STTO2012": {
+   "tamanho": 111984,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STTO2112": {
+   "tamanho": 118892,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STTO2212": {
+   "tamanho": 128073,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STTO2312": {
+   "tamanho": 133877,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STTO2412": {
+   "tamanho": 141502,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STTO2512": {
+   "tamanho": 151331,
+   "versao": 1,
+   "processado_em": "2026-12-20"
+  },
+  "STTO2611": {
+   "tamanho": 165130,
+   "versao": 1,
+   "processado_em": "2026-12-20"
   }
  },
  "pendentes": 0
