@@ -159,8 +159,8 @@ def _sparse(s: pd.Series, pos: dict) -> list[int]:
 
 def _cnes(mun_index: pd.Index) -> dict | None:
     """Estoque da rede (retrato do CNES em dezembro de cada ano, ou na competência
-    mais recente do ano corrente). Um ano só entra quando os quatro arquivos
-    (ST, HB, LT, PF) das 27 UFs estão agregados."""
+    mais recente do ano corrente). Um ano só entra quando os cinco arquivos
+    (ST, HB, LT, PF, SR) das 27 UFs estão agregados."""
     files = {t: _cnes_files(t) for t in C.CNES_TIPOS}
     years = sorted({y for (_, y) in files["ST"]})
     years = [y for y in years
@@ -178,8 +178,8 @@ def _cnes(mun_index: pd.Index) -> dict | None:
     peso = {g["id"]: g["peso"] for g in caps_groups}
     sets: dict = {
         "caps": {"groups": caps_groups, "counts": {g["id"]: {} for g in caps_groups}},
-        "residencial": {"groups": [{"id": g[0], "label": g[1]} for g in C.HAB_RESIDENCIAL],
-                        "counts": {g[0]: {} for g in C.HAB_RESIDENCIAL}},
+        "residencial": {"groups": [{"id": g[0], "label": g[1]} for g in C.SERV_RESIDENCIAL],
+                        "counts": {g[0]: {} for g in C.SERV_RESIDENCIAL}},
         "leitos": {"groups": [{"id": g[0], "label": g[1]} for g in C.CNES_LEITOS],
                    "counts": {g[0]: {} for g in C.CNES_LEITOS}},
         "prof": {"groups": [{"id": g[0], "label": g[1]} for g in C.CNES_PROF],
@@ -200,7 +200,8 @@ def _cnes(mun_index: pd.Index) -> dict | None:
         g = units.groupby(["hab", "mun"]).size()
         for gid in sets["caps"]["counts"]:
             sets["caps"]["counts"][gid][str(y)] = _sparse(g.get(gid, pd.Series(dtype=int)), pos)
-        res = hb[hb["hab"].isin(sets["residencial"]["counts"])].drop_duplicates(["cnes", "hab"])
+        sr = read("SR", y)
+        res = sr.drop_duplicates(["cnes", "hab"])
         g = res.groupby(["hab", "mun"]).size()
         for gid in sets["residencial"]["counts"]:
             sets["residencial"]["counts"][gid][str(y)] = _sparse(g.get(gid, pd.Series(dtype=int)), pos)

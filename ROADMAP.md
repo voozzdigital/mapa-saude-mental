@@ -45,7 +45,7 @@ O SIH e o SIM já são baixados todos os dias, mas hoje só aproveitamos parte d
 
 ### Fase 2 — CNES: a rede de cuidado (adiantada: implementada em dez/2026)
 
-> **Situação:** código no ar; os indicadores aparecem no site quando a carga automática dos arquivos do CNES (cerca de 1.300, de 2015 em diante) terminar. Ano a ano, cada retrato só é publicado com as 27 UFs completas. Em vez do arquivo SR, o tipo de CAPS, as residências terapêuticas e as unidades de acolhimento vêm das **habilitações** (arquivo HB), que é como o Ministério calcula a cobertura. Os cruzamentos abaixo ficam para a Fase 5, junto com as demais sobreposições.
+> **Situação:** código no ar; os indicadores aparecem no site quando a carga automática dos arquivos do CNES (cerca de 1.300, de 2015 em diante) terminar. Ano a ano, cada retrato só é publicado com as 27 UFs completas. O tipo de CAPS vem das **habilitações** (arquivo HB), que é como o Ministério calcula a cobertura; residências terapêuticas e unidades de acolhimento vêm do arquivo SR (serviço 115). Os cruzamentos abaixo ficam para a Fase 5, junto com as demais sobreposições.
 
 **Arquivos:** estabelecimentos (ST), leitos (LT), serviços especializados (SR, serviço 115 — atenção psicossocial) e profissionais (PF). Para conter o volume, usamos **uma competência por ano** (dezembro) e a mais recente; o arquivo PF é grande e pede leitura só das colunas necessárias.
 

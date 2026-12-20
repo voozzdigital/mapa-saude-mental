@@ -16,14 +16,23 @@ START_YEAR = 2015  # primeiro ano incluído na série
 # sih/sim 1: internações F00-F99; suicídio
 # sih/sim 2: + lesão autoprovocada, tipo de leito, fluxo; óbitos F00-F99
 # cnes 1: CAPS (estabelecimentos + habilitações), leitos de saúde mental, profissionais
-AGG_VERSION = {"sih": 2, "sim": 2, "cnes": 1}
+# cnes_pf 2: profissionais distintos pelo CPF (CPF_PROF); CPFUNICO é só um indicador
+# Arquivos do CNES usam a chave "cnes_<tipo>" quando houver; senão, "cnes".
+AGG_VERSION = {"sih": 2, "sim": 2, "cnes": 1, "cnes_pf": 2}
+
+
+def agg_version(source: str, key: str) -> int:
+    if source == "cnes":
+        return AGG_VERSION.get(f"cnes_{key[:2].lower()}", AGG_VERSION["cnes"])
+    return AGG_VERSION[source]
 
 # Agregados gerados a partir de cada fonte (diretórios em data/agg/)
 AGG_OUTPUTS = {
     "sih": ["sih", "sih_lesao", "sih_leito", "sih_fluxo"],
     "sim": ["sim", "sim_tm"],
 }
-CNES_TIPOS = ["ST", "HB", "LT", "PF"]  # estabelecimentos, habilitações, leitos, profissionais
+# estabelecimentos, habilitações, leitos, profissionais, serviços especializados
+CNES_TIPOS = ["ST", "HB", "LT", "PF", "SR"]
 
 
 def agg_outputs(source: str, key: str) -> list[str]:
@@ -47,9 +56,10 @@ CAPS_TIPOS = [
     ("caps_ad3", "CAPS AD III e AD IV", {"0635", "0637"}, 1.5),
 ]
 CAPS_SEM_TIPO = ("caps_outro", "CAPS sem habilitação de tipo", 0.0)
-HAB_RESIDENCIAL = [
-    ("srt", "Residências terapêuticas", {"8226", "8227"}),
-    ("ua", "Unidades de acolhimento", {"8221"}),
+# Serviço especializado 115 (atenção psicossocial), classificação SERV_ESP + CLASS_SR
+SERV_RESIDENCIAL = [
+    ("srt", "Residências terapêuticas", {"115004", "115005"}),
+    ("ua", "Unidades de acolhimento", {"115006", "115007"}),
 ]
 # Leitos (CODLEITO): 47 psiquiatria; 87 saúde mental (clínico, hospital geral); 73 saúde mental (hospital-dia)
 CNES_LEITOS = [

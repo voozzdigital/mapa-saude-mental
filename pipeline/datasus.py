@@ -280,9 +280,6 @@ def _hab_group(code) -> str | None:
     for gid, _label, codes, _peso in C.CAPS_TIPOS:
         if code in codes:
             return gid
-    for gid, _label, codes in C.HAB_RESIDENCIAL:
-        if code in codes:
-            return gid
     return None
 
 
@@ -328,17 +325,37 @@ def aggregate_cnes(path: Path, rf: RemoteFile) -> dict[str, pd.DataFrame]:
         df["existentes"] = pd.to_numeric(df["QT_EXIST"], errors="coerce").fillna(0).astype(int)
         df["sus"] = pd.to_numeric(df["QT_SUS"], errors="coerce").fillna(0).astype(int)
         out = df.groupby(["mun", "leito"])[["existentes", "sus"]].sum().reset_index()
+    elif tipo == "SR":
+        # residências terapêuticas e unidades de acolhimento (serviço 115)
+        df = read_dbc(path, ["CNES", "CODUFMUN", "SERV_ESP", "CLASS_SR"])
+        serv = df["SERV_ESP"].fillna("").str.strip().str.zfill(3)
+        cls = df["CLASS_SR"].fillna("").str.strip()
+        code = cls.where(cls.str.len() == 6, serv + cls.str.zfill(3))
+        groups = {c: gid for gid, _l, codes in C.SERV_RESIDENCIAL for c in codes}
+        df["hab"] = code.map(groups)
+        df = df[df["hab"].notna()].copy()
+        df["mun"] = df["CODUFMUN"].map(C.norm_mun)
+        df["cnes"] = df["CNES"].str.strip()
+        out = df[df["mun"].notna()][["mun", "cnes", "hab"]].drop_duplicates()
+        out["n"] = 1
     elif tipo == "PF":
-        # profissionais que atendem ao SUS, contados uma vez por município
-        # (mun = "UF") e uma vez por estado (mun = "uf" + código da UF)
-        df = read_dbc(path, ["CODUFMUN", "CBO", "CPFUNICO", "PROF_SUS"])
+        # profissionais que atendem ao SUS, contados uma vez por município e uma vez
+        # por estado (mun = "uf" + código da UF). O CPF só serve para não contar a
+        # mesma pessoa duas vezes: o agregado guarda apenas as contagens.
+        df = read_dbc(path, ["CODUFMUN", "CBO", "CPF_PROF", "CNS_PROF", "PROF_SUS"])
         df["prof"] = df["CBO"].map(_prof_group)
         df = df[df["prof"].notna() & (df["PROF_SUS"].fillna("").str.strip() == "1")].copy()
         df["mun"] = df["CODUFMUN"].map(C.norm_mun)
-        df = df[df["mun"].notna() & df["CPFUNICO"].notna()]
-        per_mun = df.groupby(["mun", "prof"])["CPFUNICO"].nunique().rename("n").reset_index()
+        ident = df["CPF_PROF"].fillna("").str.strip()
+        ident = ident.mask(ident.str.fullmatch(r"0*|9+"), "")
+        cns = df["CNS_PROF"].fillna("").str.strip()
+        df["pid"] = ident.where(ident != "", "cns" + cns)
+        df = df[df["mun"].notna() & (df["pid"] != "cns")]
+        if df.empty:
+            raise ValueError(f"{rf.key}: nenhum profissional identificável (colunas CPF_PROF/CNS_PROF)")
+        per_mun = df.groupby(["mun", "prof"])["pid"].nunique().rename("n").reset_index()
         per_uf = (df.assign(mun="uf" + df["mun"].str[:2])
-                    .groupby(["mun", "prof"])["CPFUNICO"].nunique().rename("n").reset_index())
+                    .groupby(["mun", "prof"])["pid"].nunique().rename("n").reset_index())
         out = pd.concat([per_mun, per_uf], ignore_index=True)
     else:
         raise ValueError(f"tipo CNES desconhecido: {rf.key}")

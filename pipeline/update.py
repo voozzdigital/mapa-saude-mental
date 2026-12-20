@@ -118,7 +118,7 @@ def main() -> None:
                 # só conta como formato atual se todos os agregados da fonte existirem
                 complete = all((C.AGG / n / f"{rf.key}.csv.gz").exists() for n in outs)
                 known[rf.key] = {"tamanho": rf.size,
-                                 "versao": C.AGG_VERSION[rf.source] if complete else 0,
+                                 "versao": C.agg_version(rf.source, rf.key) if complete else 0,
                                  "processado_em": "adotado"}
                 adopted += 1
         if adopted:
@@ -126,7 +126,7 @@ def main() -> None:
         # novo/alterado no FTP, ou agregado num formato antigo (C.AGG_VERSION)
         todo = [rf for rf in remote
                 if known.get(rf.key, {}).get("tamanho") != rf.size
-                or known.get(rf.key, {}).get("versao", 1) < C.AGG_VERSION[rf.source]]
+                or known.get(rf.key, {}).get("versao", 1) < C.agg_version(rf.source, rf.key)]
         # mais recentes primeiro: o site ganha os dados novos antes do histórico
         todo.sort(key=lambda r: (r.year, r.month or 0, r.source), reverse=True)
         if args.max_files:
@@ -158,7 +158,7 @@ def main() -> None:
                     futures.pop(fut)
                     try:
                         fut.result()
-                        known[rf.key] = {"tamanho": rf.size, "versao": C.AGG_VERSION[rf.source],
+                        known[rf.key] = {"tamanho": rf.size, "versao": C.agg_version(rf.source, rf.key),
                                          "processado_em": datetime.now(timezone.utc).date().isoformat()}
                         done += 1
                         if done % 20 == 0:
