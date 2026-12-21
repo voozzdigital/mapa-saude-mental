@@ -2,7 +2,7 @@
 
 Plano de implantação das próximas fontes de dados abertos do Mapa da Saúde Mental no Brasil, em ordem de valor e de esforço. As datas são estimativas e podem mudar conforme a disponibilidade e a qualidade de cada base.
 
-**Já no ar (dez/2026):** internações por transtornos mentais (SIH/SUS, CID F00–F99), mortalidade por suicídio (SIM, X60–X84 e Y87.0), por estado e município, de 2015 até hoje, com atualização diária e busca de municípios.
+**Já no ar (dez/2026):** internações e óbitos por transtornos mentais, álcool e outras drogas e lesão autoprovocada (SIH/SUS e SIM) e a rede de atenção psicossocial (CNES: CAPS, leitos, residências terapêuticas, profissionais), por estado e município, de 2015 até hoje, com atualização diária e busca de municípios.
 
 ## Princípios
 
@@ -16,11 +16,11 @@ Plano de implantação das próximas fontes de dados abertos do Mapa da Saúde M
 | Fase | Quando | Fontes | O que entra no site |
 |---|---|---|---|
 | 1 | dez/2026 ✔ | SIH e SIM (arquivos já baixados) | Álcool e drogas, lesão autoprovocada internada, fluxo de pacientes, leito psiquiátrico × hospital geral |
-| 2 | fev/2027 | CNES | Rede de atenção psicossocial: CAPS, leitos, residências terapêuticas, profissionais |
-| 3 | mar/2027 | SINAN | Violência autoprovocada (tentativas) e intoxicação exógena com intenção suicida |
-| 4 | abr/2027 | SIA/SUS (RAAS-PSI) | Atendimentos nos CAPS |
-| 5 | mai/2027 | — | Ferramenta de cruzamento: mapa bivariado, dispersão, comparação de municípios |
-| 6 | jun/2027 em diante | PNS, PeNSE, INSS, SNGPC | Painéis de contexto por estado |
+| 2 | dez/2026 ✔ | CNES | Rede de atenção psicossocial: CAPS, leitos, residências terapêuticas, profissionais |
+| 3 | jan/2027 | SINAN | Violência autoprovocada (tentativas) e intoxicação exógena com intenção suicida |
+| 4 | fev/2027 | SIA/SUS (RAAS-PSI) | Atendimentos nos CAPS |
+| 5 | mar/2027 | — | Ferramenta de cruzamento: mapa bivariado, dispersão, comparação de municípios |
+| 6 | abr/2027 em diante | PNS, PeNSE, INSS, SNGPC | Painéis de contexto por estado |
 
 ### Fase 1 — Extrair mais dos arquivos que já baixamos (concluída em dez/2026)
 
@@ -59,7 +59,7 @@ O SIH e o SIM já são baixados todos os dias, mas hoje só aproveitamos parte d
 - **Oferta × uso:** cobertura de CAPS × taxa de internação. Hipótese clássica da reforma psiquiátrica: mais CAPS, menos internação.
 - **"Vazios assistenciais":** municípios com taxas altas de suicídio e nenhum CAPS ou psiquiatra no município nem na região.
 
-### Fase 3 — SINAN: tentativas e notificações (mar/2027, ~2 semanas)
+### Fase 3 — SINAN: tentativas e notificações (jan/2027, ~2 semanas)
 
 **Arquivos:** violência interpessoal/autoprovocada (`VIOL`) e intoxicação exógena (`IEXO`), nacionais por ano, com bases preliminares para os anos recentes.
 
@@ -73,7 +73,7 @@ O SIH e o SIM já são baixados todos os dias, mas hoje só aproveitamos parte d
 - **Funil completo:** notificação (SINAN) → internação (SIH) → óbito (SIM), por município.
 - **Indicador de subnotificação:** municípios com óbitos por suicídio e nenhuma notificação de lesão autoprovocada no período.
 
-### Fase 4 — SIA/SUS RAAS-PSI: atendimentos nos CAPS (abr/2027, ~2 semanas)
+### Fase 4 — SIA/SUS RAAS-PSI: atendimentos nos CAPS (fev/2027, ~2 semanas)
 
 **Arquivos:** RAAS de atenção psicossocial (`PS`), mensais por UF. O volume é parecido com o do SIH, e a primeira carga levará algumas execuções, como aconteceu com o SIH.
 
@@ -81,7 +81,7 @@ O SIH e o SIM já são baixados todos os dias, mas hoje só aproveitamos parte d
 
 **Cruzamentos:** cuidado comunitário × internação. Municípios que atendem muito nos CAPS internam menos?
 
-### Fase 5 — Ferramenta de cruzamento na interface (mai/2027, ~3 semanas)
+### Fase 5 — Ferramenta de cruzamento na interface (mar/2027, ~3 semanas)
 
 Com 10 ou mais indicadores no catálogo, o site passa a oferecer:
 
@@ -92,7 +92,7 @@ Com 10 ou mais indicadores no catálogo, o site passa a oferecer:
 
 Aviso permanente: *associação entre territórios não implica causa, nem vale para indivíduos (falácia ecológica)*.
 
-### Fase 6 — Contexto por estado (jun/2027 em diante)
+### Fase 6 — Contexto por estado (abr/2027 em diante)
 
 | Base | O que traz | Nível | Observação |
 |---|---|---|---|
