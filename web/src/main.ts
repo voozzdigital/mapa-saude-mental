@@ -6,6 +6,7 @@ import "./style.css";
 import { classOf, empiricalBayes, fmt, fmtRate, quantileBreaks, rate } from "./stats";
 import { barList, lineChart, shareBars } from "./charts";
 import { setupSearch, type SearchItem } from "./search";
+import { inject } from '@vercel/analytics';
 
 // ------------------------------------------------------------------ tipos
 type Group = { id: string; label: string; cid?: string; peso?: number };
@@ -919,6 +920,9 @@ function refresh() {
 }
 
 function cap(s: string) { return s[0].toUpperCase() + s.slice(1); }
+
+// Initialize Vercel Analytics
+inject();
 
 init().catch((e) => {
   console.error(e);
