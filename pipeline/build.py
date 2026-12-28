@@ -15,11 +15,10 @@ SEXES = ["F", "M", "I"]
 
 def _read_aggs(source: str) -> tuple[pd.DataFrame, list[str]]:
     files = sorted((C.AGG / source).glob("*.csv.gz"))
-    if source.startswith("sim"):
-        # o arquivo final do SIM substitui o preliminar do mesmo UF-ano
-        final = {f.name.replace(".csv.gz", "") for f in files if not f.name.startswith("PRELIM_")}
-        files = [f for f in files
-                 if not (f.name.startswith("PRELIM_") and f.name[7:].replace(".csv.gz", "") in final)]
+    # o arquivo final (SIM, SINAN) substitui o preliminar do mesmo recorte e ano
+    final = {f.name.replace(".csv.gz", "") for f in files if not f.name.startswith("PRELIM_")}
+    files = [f for f in files
+             if not (f.name.startswith("PRELIM_") and f.name[7:].replace(".csv.gz", "") in final)]
     keys = [f.name.replace(".csv.gz", "") for f in files]
     if not files:
         return pd.DataFrame(), keys
@@ -284,6 +283,19 @@ def build() -> dict:
             _dump("sim_tm.json", _dataset(tm, mun_index, mun_uf, years, _groups(C.CID_F_GROUPS),
                                           preliminar=prelim_years))
             meta["fontes"]["sim_tm"] = {"anos": years, "anos_preliminares": prelim_years}
+
+    # ---------------- SINAN: notificações (lesão autoprovocada; intoxicação com intenção suicida)
+    for name, defs in (("sinan_viol", C.VIOL_MEIOS), ("sinan_iexo", C.IEXO_AGENTES)):
+        df, keys = _read_aggs(name)
+        if df.empty:
+            continue
+        df = df[(df["ano"] >= C.START_YEAR) & df["mun"].isin(mun_index)]
+        years = sorted(int(y) for y in df["ano"].unique())
+        prelim_years = sorted({2000 + int(k[-2:]) for k in keys if k.startswith("PRELIM_")})
+        _dump(f"{name}.json", _dataset(df, mun_index, mun_uf, years,
+                                       [{"id": g[0], "label": g[1]} for g in defs],
+                                       preliminar=prelim_years))
+        meta["fontes"][name] = {"anos": years, "arquivos": len(keys), "anos_preliminares": prelim_years}
 
     # ---------------- CNES: estoque da rede de atenção psicossocial
     cnes = _cnes(mun_index)

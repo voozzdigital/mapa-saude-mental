@@ -18,7 +18,8 @@ START_YEAR = 2015  # primeiro ano incluído na série
 # cnes 1: CAPS (estabelecimentos + habilitações), leitos de saúde mental, profissionais
 # cnes_pf 2: profissionais distintos pelo CPF (CPF_PROF); CPFUNICO é só um indicador
 # Arquivos do CNES usam a chave "cnes_<tipo>" quando houver; senão, "cnes".
-AGG_VERSION = {"sih": 2, "sim": 2, "cnes": 1, "cnes_pf": 2}
+# sinan 1: notificações de lesão autoprovocada (VIOL) e intoxicação com intenção suicida (IEXO)
+AGG_VERSION = {"sih": 2, "sim": 2, "cnes": 1, "cnes_pf": 2, "sinan": 1}
 
 
 def agg_version(source: str, key: str) -> int:
@@ -39,8 +40,29 @@ def agg_outputs(source: str, key: str) -> list[str]:
     """Diretórios de agregado que um arquivo de origem gera."""
     if source == "cnes":
         return [f"cnes_{key[:2].lower()}"]
+    if source == "sinan":  # VIOLBR24, PRELIM_IEXOBR25
+        return [f"sinan_{key.removeprefix('PRELIM_')[:4].lower()}"]
     return AGG_OUTPUTS[source]
 
+
+# ---------------------------------------------------------------- SINAN
+# Agravos usados: violência interpessoal/autoprovocada e intoxicação exógena
+SINAN_AGRAVOS = ["VIOL", "IEXO"]
+# VIOL com LES_AUTOP = 1. Meio pelo primeiro campo AG_* marcado como "1", nesta ordem.
+VIOL_MEIOS = [
+    ("envenenamento", "Envenenamento ou intoxicação", "AG_ENVEN"),
+    ("enforcamento", "Enforcamento", "AG_ENFOR"),
+    ("perfurocortante", "Objeto perfurocortante", "AG_CORTE"),
+    ("outros", "Outros meios ou não informado", None),
+]
+# IEXO com CIRCUNSTAN = 10 (tentativa de suicídio), por grupo do agente tóxico (AGENTE_TOX)
+IEXO_AGENTES = [
+    ("medicamento", "Medicamentos", {"01"}),
+    ("agrotoxico", "Agrotóxicos e raticidas", {"02", "03", "04", "05"}),
+    ("drogas", "Drogas de abuso", {"11"}),
+    ("outros", "Outros agentes ou não informado", None),
+]
+IEXO_TENTATIVA_SUICIDIO = "10"
 
 # ---------------------------------------------------------------- CNES
 # Tipo de estabelecimento (TP_UNID) 70 = Centro de Atenção Psicossocial

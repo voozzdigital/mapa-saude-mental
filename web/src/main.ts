@@ -27,7 +27,8 @@ type Cnes = {
   sets: { caps: CnesSet; residencial: CnesSet; leitos: CnesSet; prof: CnesSet };
 };
 type Mun = { id: string; nome: string; uf: string };
-type DatasetId = "sih" | "sim" | "sih_lesao" | "sim_tm" | "cnes_caps" | "cnes_leitos" | "cnes_prof";
+type DatasetId = "sih" | "sim" | "sih_lesao" | "sim_tm" | "sinan_viol" | "sinan_iexo"
+  | "cnes_caps" | "cnes_leitos" | "cnes_prof";
 type Rede = {
   years: number[];
   leito: { groups: Group[]; counts: Record<string, Record<string, number[]>> };
@@ -50,16 +51,18 @@ const UF_SIGLAS = Object.values(UF_BY_CODE).map((u) => u[0]);
 
 // Catálogo de indicadores: cada um é um recorte (grupos) de um conjunto de dados.
 type Indicator = {
-  id: string; ds: DatasetId; tipo: "Internações" | "Óbitos" | "Rede de atenção (estoque)";
+  id: string; ds: DatasetId; tipo: "Internações" | "Óbitos" | "Notificações" | "Rede de atenção (estoque)";
   titulo: string; evento: string; todos: string; fonte: string;
   grupoLabel: string; compTitulo: string;
   grupos?: string[];   // subconjunto dos grupos do conjunto de dados (padrão: todos)
   rede?: boolean;      // mostra "onde foram internados" e "tipo de leito"
   estoque?: boolean;   // retrato num momento (CNES): um ano por vez, taxa sem "/ano", sem suavização
+  funil?: boolean;     // mostra notificação (SINAN) → internação (SIH) → óbito (SIM)
 };
-const TIPOS = ["Internações", "Óbitos", "Rede de atenção (estoque)"] as const;
+const TIPOS = ["Internações", "Óbitos", "Notificações", "Rede de atenção (estoque)"] as const;
 const FONTE_SIH = "SIH/SUS — internações pagas pelo SUS, por município de residência";
 const FONTE_SIM = "SIM — óbitos por município de residência";
+const FONTE_SINAN = "SINAN — notificações por município de residência";
 const FONTE_CNES = "CNES — Cadastro Nacional de Estabelecimentos de Saúde, retrato de dezembro de cada ano (ou da competência mais recente)";
 const CAPS_TIPOS = ["caps_i", "caps_ii", "caps_iii", "caps_inf", "caps_ad", "caps_ad3"];
 const INDICATORS: Indicator[] = [
@@ -78,14 +81,14 @@ const INDICATORS: Indicator[] = [
     grupoLabel: "Substância", compTitulo: "Taxa por substância",
   },
   {
-    id: "int_lesao", ds: "sih_lesao", tipo: "Internações",
+    id: "int_lesao", ds: "sih_lesao", tipo: "Internações", funil: true,
     titulo: "Internações por lesão autoprovocada", evento: "internações",
     todos: "Todos os meios (CID X60–X84, Y87.0)",
     fonte: `${FONTE_SIH}, com lesão autoprovocada intencionalmente em qualquer diagnóstico`,
     grupoLabel: "Meio", compTitulo: "Taxa por meio utilizado",
   },
   {
-    id: "obito_suic", ds: "sim", tipo: "Óbitos",
+    id: "obito_suic", ds: "sim", tipo: "Óbitos", funil: true,
     titulo: "Mortalidade por suicídio", evento: "óbitos",
     todos: "Todos os meios (CID X60–X84, Y87.0)",
     fonte: `${FONTE_SIM}, por lesão autoprovocada intencionalmente`,
@@ -104,6 +107,20 @@ const INDICATORS: Indicator[] = [
     todos: "Álcool e outras drogas (CID F10–F19)",
     fonte: `${FONTE_SIM}, com causa básica F10–F19`,
     grupoLabel: "Substância", compTitulo: "Taxa por substância",
+  },
+  {
+    id: "not_autoprov", ds: "sinan_viol", tipo: "Notificações", funil: true,
+    titulo: "Notificações de lesão autoprovocada", evento: "notificações",
+    todos: "Todos os meios",
+    fonte: `${FONTE_SINAN}: violência autoprovocada (tentativas de suicídio e autolesão)`,
+    grupoLabel: "Meio", compTitulo: "Taxa por meio utilizado",
+  },
+  {
+    id: "not_iexo", ds: "sinan_iexo", tipo: "Notificações", funil: true,
+    titulo: "Intoxicações com intenção suicida", evento: "notificações",
+    todos: "Todos os agentes tóxicos",
+    fonte: `${FONTE_SINAN}: intoxicação exógena com circunstância "tentativa de suicídio"`,
+    grupoLabel: "Agente tóxico", compTitulo: "Taxa por agente tóxico",
   },
   {
     id: "rede_caps", ds: "cnes_caps", tipo: "Rede de atenção (estoque)", estoque: true, grupos: CAPS_TIPOS,
@@ -733,8 +750,70 @@ function renderPanel() {
     shareBars($("#c-age"), FAIXAS.map((l, i) => ({ label: l, n: fx[i] })).filter((x) => x.label !== "Ignorada" || x.n > 0));
   }
   renderRede();
+  renderFunil();
   renderRaps();
   renderRanking();
+}
+
+// ------------------------------------------------------------------ funil: notificação → internação → óbito
+/** Soma de todos os grupos de um conjunto de dados, por município, nos anos dados (só os que existem nele). */
+function totalPorMun(id: DatasetId, years: number[]): { arr: number[]; anos: number[] } {
+  const d = data[id]!;
+  const anos = years.filter((y) => d.years.includes(y));
+  const arr = new Array(muns.length).fill(0);
+  for (const g of d.groups) for (const y of anos) {
+    const a = d.counts[g.id]?.[String(y)];
+    if (a) for (let i = 0; i < a.length; i++) arr[i] += a[i];
+  }
+  return { arr, anos };
+}
+
+async function renderFunil() {
+  const wrap = $("#funil-wrap");
+  const etapas: [DatasetId, string][] = [
+    ["sinan_viol", "Notificações de lesão autoprovocada (SINAN)"],
+    ["sih_lesao", "Internações por lesão autoprovocada (SIH)"],
+    ["sim", "Óbitos por suicídio (SIM)"],
+  ];
+  const usaveis = etapas.filter(([id]) => available.has(id));
+  if (!ind().funil || usaveis.length < 2) { wrap.hidden = true; return; }
+  const indAtual = state.ind, selAtual = state.sel;
+  const oks = await Promise.all(usaveis.map(([id]) => ensureData(id)));
+  if (state.ind !== indAtual || state.sel !== selAtual) return; // a seleção mudou durante a carga
+  const years = yearsInRange();
+  const f = selFilter();
+  const popY = sumSel(popFor(years));
+  const linhas: string[] = [];
+  const tot: Partial<Record<DatasetId, number[]>> = {};
+  let incompleto = false;
+  usaveis.forEach(([id, label], k) => {
+    if (!oks[k]) return;
+    const { arr, anos } = totalPorMun(id, years);
+    if (anos.length < years.length) incompleto = true;
+    tot[id] = arr;
+    let n = 0;
+    muns.forEach((m, i) => { if (f(m)) n += arr[i]; });
+    const taxa = anos.length ? rate(n, popY * (anos.length / years.length)) : null;
+    linhas.push(`<tr><td>${label}</td><td>${anos.length ? fmt.format(n) : "—"}</td><td>${fmtRate(taxa)}</td></tr>`);
+  });
+  wrap.hidden = false;
+  $("#funil").innerHTML = `<tr><th>Etapa</th><th>Casos</th><th>por 100 mil/ano</th></tr>` + linhas.join("");
+  // possível subnotificação: óbitos por suicídio sem nenhuma notificação de lesão autoprovocada
+  const ob = tot.sim, nt = tot.sinan_viol;
+  let nota = "";
+  if (ob && nt) {
+    if (state.sel.kind === "mun") {
+      const i = munIdx.get(state.sel.id)!;
+      if (ob[i] > 0 && nt[i] === 0) nota = "O município registrou óbitos por suicídio, mas nenhuma notificação de lesão autoprovocada no período: possível subnotificação.";
+    } else {
+      let comObito = 0, semNotif = 0;
+      muns.forEach((m, i) => { if (f(m) && ob[i] > 0) { comObito++; if (nt[i] === 0) semNotif++; } });
+      if (comObito) nota = `${fmt.format(semNotif)} de ${fmt.format(comObito)} municípios com óbitos por suicídio não notificaram nenhuma lesão autoprovocada no período (${Math.round((semNotif / comObito) * 100)}%): possível subnotificação.`;
+    }
+  }
+  if (incompleto) nota += (nota ? " " : "") + "Algumas bases não cobrem todos os anos do período; a taxa usa só os anos disponíveis.";
+  $("#funil-note").textContent = nota;
+  $("#funil-note").hidden = !nota;
 }
 
 // ------------------------------------------------------------------ rede de atenção psicossocial (CNES)

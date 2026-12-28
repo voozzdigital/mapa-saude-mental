@@ -49,7 +49,8 @@ def process(rf: D.RemoteFile) -> D.RemoteFile:
         except Exception:  # noqa: BLE001
             pass
     try:
-        agg_fn = {"sih": D.aggregate_sih, "sim": D.aggregate_sim, "cnes": D.aggregate_cnes}[rf.source]
+        agg_fn = {"sih": D.aggregate_sih, "sim": D.aggregate_sim, "cnes": D.aggregate_cnes,
+                  "sinan": D.aggregate_sinan}[rf.source]
         aggs = agg_fn(path, rf)
         for name, agg in aggs.items():
             D.write_agg(agg, C.AGG / name / f"{rf.key}.csv.gz")
@@ -67,7 +68,8 @@ def main() -> None:
     ap.add_argument("--max-files", type=int, default=0, help="limite de arquivos (teste)")
     args = ap.parse_args()
 
-    agg_dirs = [n for ns in C.AGG_OUTPUTS.values() for n in ns] + [f"cnes_{t.lower()}" for t in C.CNES_TIPOS]
+    agg_dirs = ([n for ns in C.AGG_OUTPUTS.values() for n in ns] + [f"cnes_{t.lower()}" for t in C.CNES_TIPOS]
+                + [f"sinan_{a.lower()}" for a in C.SINAN_AGRAVOS])
     for d in (C.DATA, C.CACHE, *(C.AGG / n for n in agg_dirs)):
         d.mkdir(parents=True, exist_ok=True)
 

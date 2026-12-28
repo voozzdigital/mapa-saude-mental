@@ -24,6 +24,8 @@ SIH_DIR = "/dissemin/publicos/SIHSUS/200801_/Dados"
 SIM_FINAL_DIR = "/dissemin/publicos/SIM/CID10/DORES"
 SIM_PRELIM_DIR = "/dissemin/publicos/SIM/PRELIM/DORES"
 CNES_DIR = "/dissemin/publicos/CNES/200508_/Dados"
+SINAN_FINAL_DIR = "/dissemin/publicos/SINAN/DADOS/FINAIS"
+SINAN_PRELIM_DIR = "/dissemin/publicos/SINAN/DADOS/PRELIM"
 
 AGE_BANDS = ["0-14", "15-29", "30-49", "50-69", "70+"]
 
@@ -116,6 +118,29 @@ def list_remote(ftp: ftplib.FTP) -> list[RemoteFile]:
             files.append(RemoteFile("sim", directory, name, key, size, year, uf,
                                     prelim=prelim))
     files.extend(list_cnes(ftp))
+    files.extend(list_sinan(ftp))
+    return files
+
+
+def list_sinan(ftp: ftplib.FTP) -> list[RemoteFile]:
+    """Arquivos nacionais anuais do SINAN (ex.: VIOLBR24.dbc); preliminares com prefixo PRELIM_."""
+    files: list[RemoteFile] = []
+    rx = re.compile(rf"^({'|'.join(C.SINAN_AGRAVOS)})BR(\d{{2}})\.DBC$", re.I)
+    for directory, prelim in ((SINAN_FINAL_DIR, False), (SINAN_PRELIM_DIR, True)):
+        try:
+            listing = _sizes(ftp, directory)
+        except ftplib.all_errors as e:
+            print(f"[aviso] não consegui listar {directory}: {e}")
+            continue
+        for name, size in listing.items():
+            m = rx.match(name)
+            if not m:
+                continue
+            agravo, year = m.group(1).upper(), 2000 + int(m.group(2))
+            if year < C.START_YEAR:
+                continue
+            key = ("PRELIM_" if prelim else "") + f"{agravo}BR{year % 100:02d}"
+            files.append(RemoteFile("sinan", directory, name, key, size, year, "BR", prelim=prelim))
     return files
 
 
@@ -271,6 +296,53 @@ def aggregate_sim(path: Path, rf: RemoteFile) -> dict[str, pd.DataFrame]:
         out[name] = (d.groupby(["mun", "ano", "grupo", "sexo", "faixa"], observed=True)
                        .size().rename("n").reset_index())
     return out
+
+
+# ---------------------------------------------------------------- SINAN
+
+def _sinan_age(idade: pd.Series) -> pd.Series:
+    """NU_IDADE_N no formato TNNN: 1 hora, 2 dia, 3 mês, 4 ano."""
+    s = idade.fillna("").str.strip().str.zfill(4)
+    unit = s.str[0]
+    val = pd.to_numeric(s.str[1:], errors="coerce")
+    years = val.where(unit == "4")
+    years = years.mask(unit.isin(["1", "2", "3"]), 0)
+    return _age_band(years)
+
+
+def aggregate_sinan(path: Path, rf: RemoteFile) -> dict[str, pd.DataFrame]:
+    """VIOL: notificações de lesão autoprovocada, por meio. IEXO: intoxicações com
+    circunstância tentativa de suicídio, por grupo de agente tóxico."""
+    agravo = rf.key.removeprefix("PRELIM_")[:4]
+    base = ["ID_MN_RESI", "CS_SEXO", "NU_IDADE_N"]
+    if agravo == "VIOL":
+        meio_cols = [c for _g, _l, c in C.VIOL_MEIOS if c]
+        df = read_dbc(path, base + ["LES_AUTOP"] + meio_cols)
+        df = df[df["LES_AUTOP"].fillna("").str.strip() == "1"].copy()
+        grupo = pd.Series(pd.NA, index=df.index, dtype="string")
+        for gid, _l, col in C.VIOL_MEIOS:
+            if col:
+                grupo = grupo.mask(grupo.isna() & (df[col].fillna("").str.strip() == "1"), gid)
+        df["grupo"] = grupo.fillna("outros")
+    elif agravo == "IEXO":
+        df = read_dbc(path, base + ["CIRCUNSTAN", "AGENTE_TOX"])
+        circ = df["CIRCUNSTAN"].fillna("").str.strip().str.zfill(2)
+        df = df[circ == C.IEXO_TENTATIVA_SUICIDIO].copy()
+        ag = df["AGENTE_TOX"].fillna("").str.strip().str.zfill(2)
+        df["grupo"] = "outros"
+        for gid, _l, codes in C.IEXO_AGENTES:
+            if codes:
+                df.loc[ag.isin(codes), "grupo"] = gid
+    else:
+        raise ValueError(f"agravo SINAN desconhecido: {rf.key}")
+    df["mun"] = df["ID_MN_RESI"].map(C.norm_mun)
+    df = df[df["mun"].notna()].copy()
+    df["sexo"] = df["CS_SEXO"].fillna("").str.strip().str.upper().map({"M": "M", "F": "F"}).fillna("I")
+    df["faixa"] = _sinan_age(df["NU_IDADE_N"])
+    df["ano"] = rf.year
+    out = (df.groupby(["mun", "ano", "grupo", "sexo", "faixa"], observed=True)
+             .size().rename("n").reset_index())
+    return {f"sinan_{agravo.lower()}": out}
 
 
 # ---------------------------------------------------------------- CNES
