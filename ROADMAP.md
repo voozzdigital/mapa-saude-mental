@@ -10,6 +10,7 @@ Plano de implantação das próximas fontes de dados abertos do Mapa da Saúde M
 - **Um indicador = um arquivo no site** (`web/public/data/<indicador>.json`), carregado só quando escolhido, para o site continuar leve.
 - **Bases municipais entram no mapa**. Inquéritos (PNS, PeNSE) e bases sem detalhe municipal entram como painel de **contexto por estado**, nunca pintados como se fossem municipais.
 - **Cruzamentos são ecológicos**: mostram associação entre territórios, não entre pessoas. O site precisa dizer isso onde houver cruzamento.
+- **Só dados públicos e de reuso garantido**: bases oficiais abertas (DATASUS, IBGE e similares). Estudos de terceiros sem licença aberta ficam fora do Mapa, mesmo com autorização pontual, porque ela pode ser revista (decisão de dez/2026).
 
 ## Cronograma
 
@@ -104,6 +105,16 @@ Aviso permanente: *associação entre territórios não implica causa, nem vale 
 **Fora do escopo por enquanto:**
 - SISAB/e-SUS APS: só há relatórios agregados, sem microdados estáveis.
 - Dados da saúde suplementar (ANS): o acesso é difícil e a cobertura é parcial.
+
+## Ideia futura: pesquisa própria da MintisLab (sem data)
+
+Os dados do SUS medem **uso de serviços e desfechos graves**, não quantas pessoas estão em sofrimento. A única estimativa populacional pública hoje é a PNS (IBGE), feita a cada vários anos. Uma pesquisa própria, organizada pela MintisLab, preencheria essa lacuna com dados abertos desde a origem:
+
+- **Desenho:** amostra probabilística nacional, repetida periodicamente, com tamanho que permita ao menos resultados por região e, se possível, por estado.
+- **Instrumentos validados e de uso livre**, como PHQ-9 (depressão) e GAD-7 (ansiedade), para comparar com a PNS e com estudos internacionais.
+- **Dados abertos:** microdados anonimizados e tabelas publicados com licença aberta (por exemplo, CC BY 4.0), com dicionário de dados e código de ponderação.
+- **Ética e parcerias:** aprovação em Comitê de Ética em Pesquisa (CEP/Conep), parceria com universidades e financiamento a definir.
+- **No Mapa:** entraria como painel de contexto (Fase 6), nunca pintado como dado municipal.
 
 ## Riscos e dependências
 
