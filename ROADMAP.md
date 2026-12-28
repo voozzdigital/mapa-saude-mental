@@ -2,7 +2,7 @@
 
 Plano de implantação das próximas fontes de dados abertos do Mapa da Saúde Mental no Brasil, em ordem de valor e de esforço. As datas são estimativas e podem mudar conforme a disponibilidade e a qualidade de cada base.
 
-**Já no ar (dez/2026):** internações e óbitos por transtornos mentais, álcool e outras drogas e lesão autoprovocada (SIH/SUS e SIM) e a rede de atenção psicossocial (CNES: CAPS, leitos, residências terapêuticas, profissionais), por estado e município, de 2015 até hoje, com atualização diária e busca de municípios.
+**Já no ar (dez/2026):** internações e óbitos por transtornos mentais, álcool e outras drogas e lesão autoprovocada (SIH/SUS e SIM) as notificações de lesão autoprovocada e de intoxicação com intenção suicida (SINAN) e a rede de atenção psicossocial (CNES: CAPS, leitos, residências terapêuticas, profissionais), por estado e município, de 2015 até hoje, com atualização diária e busca de municípios.
 
 ## Princípios
 
@@ -18,7 +18,7 @@ Plano de implantação das próximas fontes de dados abertos do Mapa da Saúde M
 |---|---|---|---|
 | 1 | dez/2026 ✔ | SIH e SIM (arquivos já baixados) | Álcool e drogas, lesão autoprovocada internada, fluxo de pacientes, leito psiquiátrico × hospital geral |
 | 2 | dez/2026 ✔ | CNES | Rede de atenção psicossocial: CAPS, leitos, residências terapêuticas, profissionais |
-| 3 | jan/2027 | SINAN | Violência autoprovocada (tentativas) e intoxicação exógena com intenção suicida |
+| 3 | dez/2026 ✔ | SINAN | Violência autoprovocada (tentativas) e intoxicação exógena com intenção suicida |
 | 4 | fev/2027 | SIA/SUS (RAAS-PSI) | Atendimentos nos CAPS |
 | 5 | mar/2027 | — | Ferramenta de cruzamento: mapa bivariado, dispersão, comparação de municípios |
 | 6 | abr/2027 em diante | PNS, PeNSE, INSS, SNGPC | Painéis de contexto por estado |
@@ -60,7 +60,9 @@ O SIH e o SIM já são baixados todos os dias, mas hoje só aproveitamos parte d
 - **Oferta × uso:** cobertura de CAPS × taxa de internação. Hipótese clássica da reforma psiquiátrica: mais CAPS, menos internação.
 - **"Vazios assistenciais":** municípios com taxas altas de suicídio e nenhum CAPS ou psiquiatra no município nem na região.
 
-### Fase 3 — SINAN: tentativas e notificações (jan/2027, ~2 semanas)
+### Fase 3 — SINAN: tentativas e notificações (adiantada: concluída em dez/2026)
+
+> **Situação:** no ar, de 2015 a 2025 (violência autoprovocada, 2025 preliminar) e de 2015 a 2026 (intoxicação exógena, 2023 em diante preliminar). O funil notificação → internação → óbito e o alerta de subnotificação estão no painel; o mapa de subnotificação como camada própria fica para a Fase 5.
 
 **Arquivos:** violência interpessoal/autoprovocada (`VIOL`) e intoxicação exógena (`IEXO`), nacionais por ano, com bases preliminares para os anos recentes.
 
