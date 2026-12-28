@@ -27,7 +27,7 @@ type Cnes = {
   sets: { caps: CnesSet; residencial: CnesSet; leitos: CnesSet; prof: CnesSet };
 };
 type Mun = { id: string; nome: string; uf: string };
-type DatasetId = "sih" | "sim" | "sih_lesao" | "sim_tm" | "sinan_viol" | "sinan_iexo"
+type DatasetId = "sih" | "sim" | "sih_lesao" | "sim_tm" | "sinan_viol" | "sinan_iexo" | "raas_pac" | "raas_atend"
   | "cnes_caps" | "cnes_leitos" | "cnes_prof";
 type Rede = {
   years: number[];
@@ -51,23 +51,40 @@ const UF_SIGLAS = Object.values(UF_BY_CODE).map((u) => u[0]);
 
 // Catálogo de indicadores: cada um é um recorte (grupos) de um conjunto de dados.
 type Indicator = {
-  id: string; ds: DatasetId; tipo: "Internações" | "Óbitos" | "Notificações" | "Rede de atenção (estoque)";
+  id: string; ds: DatasetId; tipo: (typeof TIPOS)[number];
   titulo: string; evento: string; todos: string; fonte: string;
   grupoLabel: string; compTitulo: string;
   grupos?: string[];   // subconjunto dos grupos do conjunto de dados (padrão: todos)
   rede?: boolean;      // mostra "onde foram internados" e "tipo de leito"
   estoque?: boolean;   // retrato num momento (CNES): um ano por vez, taxa sem "/ano", sem suavização
   funil?: boolean;     // mostra notificação (SINAN) → internação (SIH) → óbito (SIM)
+  media?: boolean;     // valor anual é média mensal (pessoas acompanhadas): taxa sem "/ano"
+  cuidado?: boolean;   // mostra atendimentos nos CAPS × internações
 };
-const TIPOS = ["Internações", "Óbitos", "Notificações", "Rede de atenção (estoque)"] as const;
+const TIPOS = ["Atendimentos nos CAPS", "Internações", "Óbitos", "Notificações", "Rede de atenção (estoque)"] as const;
 const FONTE_SIH = "SIH/SUS — internações pagas pelo SUS, por município de residência";
 const FONTE_SIM = "SIM — óbitos por município de residência";
+const FONTE_RAAS = "SIA/SUS — RAAS psicossocial (CAPS e unidades de acolhimento), por município de residência";
 const FONTE_SINAN = "SINAN — notificações por município de residência";
 const FONTE_CNES = "CNES — Cadastro Nacional de Estabelecimentos de Saúde, retrato de dezembro de cada ano (ou da competência mais recente)";
 const CAPS_TIPOS = ["caps_i", "caps_ii", "caps_iii", "caps_inf", "caps_ad", "caps_ad3"];
 const INDICATORS: Indicator[] = [
   {
-    id: "int_tm", ds: "sih", tipo: "Internações", rede: true,
+    id: "caps_pessoas", ds: "raas_pac", tipo: "Atendimentos nos CAPS", media: true, cuidado: true,
+    titulo: "Pessoas acompanhadas nos CAPS", evento: "pessoas por mês",
+    todos: "Todos os diagnósticos",
+    fonte: `${FONTE_RAAS}. Média mensal de pessoas distintas com algum registro no mês`,
+    grupoLabel: "Diagnóstico", compTitulo: "Taxa por diagnóstico principal",
+  },
+  {
+    id: "caps_atend", ds: "raas_atend", tipo: "Atendimentos nos CAPS", cuidado: true,
+    titulo: "Atendimentos nos CAPS", evento: "atendimentos",
+    todos: "Todos os diagnósticos",
+    fonte: `${FONTE_RAAS}. Quantidade aprovada de procedimentos`,
+    grupoLabel: "Diagnóstico", compTitulo: "Taxa por diagnóstico principal",
+  },
+  {
+    id: "int_tm", ds: "sih", tipo: "Internações", rede: true, cuidado: true,
     titulo: "Internações por transtornos mentais", evento: "internações",
     todos: "Todos os transtornos mentais (CID F00–F99)",
     fonte: `${FONTE_SIH} e diagnóstico principal`,
@@ -635,7 +652,7 @@ function paintMap() {
     return hi == null ? `${fmtRate(lo)} ou mais` : `${fmtRate(lo)} a ${fmtRate(hi)}`;
   };
   $("#legend").innerHTML =
-    `<div class="legend-title">${est ? "Por 100 mil habitantes" : "Taxa por 100 mil hab./ano"}${showMun && smoothOn() ? " (suavizada)" : ""}</div>` +
+    `<div class="legend-title">${est ? "Por 100 mil habitantes" : ind().media ? "Por 100 mil hab. (média mensal)" : "Taxa por 100 mil hab./ano"}${showMun && smoothOn() ? " (suavizada)" : ""}</div>` +
     (est ? `<div class="legend-row"><span class="sw sw-zero"></span>Nenhum</div>` : "") +
     (cur.breaks.length || positives().length
       ? colors.map((c, i) => `<div class="legend-row"><span class="sw" style="background:${c}"></span>${lab(i)}</div>`).join("") : "") +
@@ -705,9 +722,12 @@ function renderPanel() {
   $("#btn-br").hidden = sel.kind === "br";
   $("#p-what").textContent = `${groupLabel} · ${period}`;
   $("#p-rate").textContent = info.id === "rede_caps" ? fmtCaps(headline) : fmtRate(headline);
-  $("#p-unit").textContent = est ? "por 100 mil habitantes" : "por 100 mil habitantes por ano";
+  $("#p-unit").textContent = est ? "por 100 mil habitantes"
+    : info.media ? "por 100 mil habitantes (média mensal)" : "por 100 mil habitantes por ano";
   $("#p-count").textContent = est
     ? `${fmt.format(count)} ${info.evento} · população ${fmt.format(popY)}`
+    : info.media
+    ? `${fmt.format(Math.round(count / Math.max(years.length, 1)))} ${info.evento}, em média · população média ${fmt.format(Math.round(popY / Math.max(years.length, 1)))}`
     : `${fmt.format(count)} ${info.evento} no período · população média ${fmt.format(Math.round(popY / Math.max(years.length, 1)))}`;
   $("#p-note").textContent = note;
   $("#p-note").hidden = !note;
@@ -729,7 +749,7 @@ function renderPanel() {
     return { label: g.label, value: rate(c, popY) ?? 0, n: c, active: state.group === "all" || state.group === g.id };
   }).sort((a, b) => b.value - a.value);
   $("#t-comp").textContent = info.compTitulo;
-  barList($("#c-comp"), comp, info.evento, est ? "por 100 mil hab." : undefined);
+  barList($("#c-comp"), comp, info.evento, est ? "por 100 mil hab." : info.media ? "por 100 mil hab. (média mensal)" : undefined);
 
   // sexo e idade (apenas Brasil e UF)
   $("#demo-wrap").hidden = !d.breakdown;
@@ -751,6 +771,7 @@ function renderPanel() {
   }
   renderRede();
   renderFunil();
+  renderCuidado();
   renderRaps();
   renderRanking();
 }
@@ -814,6 +835,32 @@ async function renderFunil() {
   if (incompleto) nota += (nota ? " " : "") + "Algumas bases não cobrem todos os anos do período; a taxa usa só os anos disponíveis.";
   $("#funil-note").textContent = nota;
   $("#funil-note").hidden = !nota;
+}
+
+// ------------------------------------------------------------------ cuidado na comunidade × internação
+async function renderCuidado() {
+  const wrap = $("#cuidado-wrap");
+  if (!ind().cuidado || !available.has("raas_atend") || !available.has("sih")) { wrap.hidden = true; return; }
+  const indAtual = state.ind, selAtual = state.sel;
+  const oks = await Promise.all([ensureData("raas_atend"), ensureData("sih")]);
+  if (state.ind !== indAtual || state.sel !== selAtual) return;
+  if (!oks[0] || !oks[1]) { wrap.hidden = true; return; }
+  // só anos completos nas duas bases, dentro do período escolhido
+  const completo = (id: DatasetId, y: number) => (data[id]!.cobertura?.[String(y)] ?? 1) >= 0.99 && data[id]!.years.includes(y);
+  const years = yearsInRange().filter((y) => completo("raas_atend", y) && completo("sih", y));
+  if (!years.length) { wrap.hidden = true; return; }
+  const f = selFilter();
+  const popY = sumSel(popFor(years));
+  const soma = (id: DatasetId) => { const { arr } = totalPorMun(id, years); let n = 0; muns.forEach((m, i) => { if (f(m)) n += arr[i]; }); return n; };
+  const at = soma("raas_atend"), it = soma("sih");
+  wrap.hidden = false;
+  const per = years.length > 1 ? `${years[0]}–${years[years.length - 1]}` : `${years[0]}`;
+  $("#cuidado").innerHTML = `<tr><th>${per}</th><th>Total</th><th>por 100 mil/ano</th></tr>`
+    + `<tr><td>Atendimentos nos CAPS (RAAS)</td><td>${fmt.format(at)}</td><td>${fmtRate(rate(at, popY))}</td></tr>`
+    + `<tr><td>Internações por transtornos mentais (SIH)</td><td>${fmt.format(it)}</td><td>${fmtRate(rate(it, popY))}</td></tr>`;
+  $("#cuidado-note").textContent = it > 0
+    ? `${at / it < 10 ? (at / it).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) : fmt.format(Math.round(at / it))} atendimentos em CAPS para cada internação por transtorno mental.`
+    : at > 0 ? "Nenhuma internação por transtorno mental no período." : "";
 }
 
 // ------------------------------------------------------------------ rede de atenção psicossocial (CNES)

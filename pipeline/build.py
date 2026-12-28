@@ -49,7 +49,11 @@ def _matrix(df: pd.DataFrame, mun_index: pd.Index, years: list[int], groups: lis
                 s = g.loc[(gid, y)]
             except KeyError:
                 s = pd.Series(dtype=int)
-            out[gid][str(y)] = s.reindex(mun_index, fill_value=0).astype(int).tolist()
+            s = s.reindex(mun_index, fill_value=0)
+            if pd.api.types.is_float_dtype(s):  # médias (ex.: pessoas por mês): 1 casa decimal
+                out[gid][str(y)] = [int(v) if v == int(v) else v for v in s.round(1).tolist()]
+            else:
+                out[gid][str(y)] = s.astype(int).tolist()
     return out
 
 
@@ -296,6 +300,34 @@ def build() -> dict:
                                        [{"id": g[0], "label": g[1]} for g in defs],
                                        preliminar=prelim_years))
         meta["fontes"][name] = {"anos": years, "arquivos": len(keys), "anos_preliminares": prelim_years}
+
+    # ---------------- RAAS: pessoas acompanhadas e atendimentos nos CAPS
+    pac, keys = _read_aggs("raas_pac")
+    if not pac.empty and _complete("raas_atend", keys):
+        meses: dict[tuple[str, int], int] = {}  # (UF, ano) -> competências carregadas
+        for k in keys:  # PSSP2401
+            uf, y = k[2:4], 2000 + int(k[4:6])
+            meses[(uf, y)] = meses.get((uf, y), 0) + 1
+        years = sorted({y for _, y in meses if y >= C.START_YEAR})
+        cob = {str(y): round(sum(v for (_, yy), v in meses.items() if yy == y) / (27 * 12), 3)
+               for y in years}
+        # só vai ao ar depois da carga inicial: anos anteriores ao corrente quase completos
+        if years and all(cob[str(y)] >= 0.95 for y in years[:-1]):
+            groups = _groups(C.CID_F_GROUPS) + [{"id": C.RAAS_OUTROS[0], "label": C.RAAS_OUTROS[1]}]
+            pac = pac[(pac["ano"] >= C.START_YEAR) & pac["mun"].isin(mun_index)].copy()
+            # média mensal no ano: soma das competências / competências carregadas da UF no ano
+            div = [meses.get((u, int(a)), 12) for u, a in zip(pac["mun"].map(mun_uf), pac["ano"])]
+            pac["n"] = pac["n"] / pd.Series(div, index=pac.index)
+            _dump("raas_pac.json", _dataset(pac, mun_index, mun_uf, years, groups, cobertura=cob))
+            at, _ = _read_aggs("raas_atend")
+            at = at[(at["ano"] >= C.START_YEAR) & at["mun"].isin(mun_index)]
+            _dump("raas_atend.json", _dataset(at, mun_index, mun_uf, years, groups, cobertura=cob))
+            ult = max(((2000 + int(k[4:6]), int(k[6:8])) for k in keys))
+            for name in ("raas_pac", "raas_atend"):
+                meta["fontes"][name] = {"anos": years, "arquivos": len(keys), "cobertura": cob,
+                                        "ultima_competencia": f"{ult[1]:02d}/{ult[0]}"}
+        else:
+            print(f"RAAS ainda em carga ({len(keys)} arquivos): não publicado. Cobertura: {cob}")
 
     # ---------------- CNES: estoque da rede de atenção psicossocial
     cnes = _cnes(mun_index)

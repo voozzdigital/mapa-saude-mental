@@ -18,6 +18,8 @@ Mapa interativo com indicadores de saúde mental por **estado e município**, a 
 | Mortalidade por suicídio | SIM (arquivos DO) | meio utilizado (X60–X84, Y87.0) |
 | Mortalidade por transtornos mentais | SIM | causa básica F00–F99, 10 grupos |
 | Mortalidade por álcool e outras drogas | SIM | causa básica F10 e F11–F19 |
+| Pessoas acompanhadas nos CAPS | SIA/SUS (RAAS psicossocial, arquivos PS) | média mensal de pessoas distintas, por diagnóstico |
+| Atendimentos nos CAPS | SIA/SUS (RAAS psicossocial) | quantidade aprovada de procedimentos, por diagnóstico |
 | Notificações de lesão autoprovocada | SINAN (arquivos VIOL) | violência autoprovocada, por meio utilizado |
 | Intoxicações com intenção suicida | SINAN (arquivos IEXO) | circunstância "tentativa de suicídio", por agente tóxico |
 | Cobertura de CAPS | CNES (ST e HB) | indicador CAPS/100 mil do Ministério da Saúde, ponderado por tipo |

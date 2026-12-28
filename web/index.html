@@ -17,7 +17,7 @@
   <header class="top">
     <div>
       <h1>Mapa da Saúde Mental no Brasil</h1>
-      <p class="lede">Internações, óbitos, notificações e a rede de atenção em saúde mental por estado e município, com dados abertos do SUS.</p>
+      <p class="lede">Atendimentos nos CAPS, internações, óbitos, notificações e a rede de atenção em saúde mental por estado e município, com dados abertos do SUS.</p>
     </div>
     <p class="small brand">Um produto da <a href="https://mintislab.com.br" target="_blank" rel="noopener">MintisLab</a><span id="updated" class="muted"></span></p>
   </header>
@@ -106,6 +106,13 @@
           <p id="funil-note" class="note small"></p>
         </div>
 
+        <div id="cuidado-wrap" hidden>
+          <h3>Cuidado na comunidade e internação</h3>
+          <p class="muted xsmall">Moradores da área, só anos completos nas duas bases. Mais cuidado nos CAPS tende a evitar internações, mas a relação também depende da oferta de leitos e de como cada serviço registra a produção.</p>
+          <table id="cuidado" class="raps"></table>
+          <p id="cuidado-note" class="note small"></p>
+        </div>
+
         <div id="raps-wrap" hidden>
           <h3>Rede de atenção psicossocial</h3>
           <p id="raps-head" class="muted xsmall"></p>
@@ -132,6 +139,11 @@
             <li><strong>Mortalidade por transtornos mentais</strong> (SIM): óbitos com causa básica F00–F99, como as síndromes de dependência do álcool e as demências. <strong>Álcool e outras drogas</strong> é o recorte F10–F19.</li>
           </ul>
           <p>Para internações por transtornos mentais, o painel mostra também <strong>onde</strong> os moradores foram internados e em que <strong>tipo de leito</strong>.</p>
+          <p><strong>Atendimentos nos CAPS</strong> (SIA/SUS, RAAS psicossocial), pelo município de residência:</p>
+          <ul>
+            <li><strong>Pessoas acompanhadas</strong>: pessoas distintas com algum registro no mês nos CAPS e unidades de acolhimento, em média por mês no ano. A pessoa é contada pelo Cartão SUS codificado, que nunca é guardado.</li>
+            <li><strong>Atendimentos</strong>: quantidade aprovada de procedimentos registrados, por diagnóstico principal.</li>
+          </ul>
           <p><strong>Notificações</strong> (SINAN), pelo município de residência e pelo ano da notificação:</p>
           <ul>
             <li><strong>Lesão autoprovocada</strong>: fichas de violência interpessoal/autoprovocada marcadas como autoprovocadas (tentativas de suicídio e autolesão), por meio utilizado.</li>
@@ -155,13 +167,14 @@
             <li>Os anos mais recentes podem estar <strong>incompletos</strong> (SIH) ou ser <strong>preliminares</strong> (SIM).</li>
             <li>A lesão autoprovocada só aparece nas internações quando a causa externa é registrada. As taxas são <strong>menores que o número real</strong> de tentativas e variam com a qualidade do registro em cada hospital.</li>
             <li>Em óbitos por demência (F00–F09), a causa básica depende muito de como o atestado é preenchido. Compare lugares com cautela.</li>
+            <li>Os atendimentos nos CAPS refletem também <strong>como cada serviço registra</strong> a produção: CAPS que deixam de enviar a RAAS aparecem com poucos ou nenhum atendimento.</li>
             <li>Notificações dependem de o serviço de saúde <strong>notificar</strong>. Taxas baixas podem indicar <strong>subnotificação</strong>, e não menos casos; taxas altas podem refletir uma vigilância mais ativa. Os anos mais recentes do SINAN são preliminares.</li>
             <li>Na rede de atenção, <strong>nenhum serviço no município</strong> não significa desassistência: municípios pequenos costumam ser atendidos por serviços de referência da região. O CNES depende da atualização feita por cada estabelecimento.</li>
           </ul>
         </div>
         <div>
           <h3>Fontes e atualização</h3>
-          <p>Microdados públicos do DATASUS/Ministério da Saúde (SIH/SUS, SIM, SINAN e CNES), população do IBGE (estimativas e Censo 2022) e malhas territoriais do IBGE. Os dados são baixados e agregados automaticamente todos os dias e o site é republicado quando há arquivos novos. Nenhum dado individual é armazenado.</p>
+          <p>Microdados públicos do DATASUS/Ministério da Saúde (SIH/SUS, SIA/SUS, SIM, SINAN e CNES), população do IBGE (estimativas e Censo 2022) e malhas territoriais do IBGE. Os dados são baixados e agregados automaticamente todos os dias e o site é republicado quando há arquivos novos. Nenhum dado individual é armazenado.</p>
           <p class="help"><strong>Precisa de ajuda?</strong> Se você está passando por um momento difícil, ligue para o <strong>CVV – 188</strong> (gratuito, 24 horas) ou procure o CAPS ou a Unidade Básica de Saúde mais próxima. Em emergências, ligue para o SAMU (192).</p>
         </div>
       </div>

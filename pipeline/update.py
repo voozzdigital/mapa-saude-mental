@@ -50,7 +50,7 @@ def process(rf: D.RemoteFile) -> D.RemoteFile:
             pass
     try:
         agg_fn = {"sih": D.aggregate_sih, "sim": D.aggregate_sim, "cnes": D.aggregate_cnes,
-                  "sinan": D.aggregate_sinan}[rf.source]
+                  "sinan": D.aggregate_sinan, "raas": D.aggregate_raas}[rf.source]
         aggs = agg_fn(path, rf)
         for name, agg in aggs.items():
             D.write_agg(agg, C.AGG / name / f"{rf.key}.csv.gz")
@@ -69,7 +69,7 @@ def main() -> None:
     args = ap.parse_args()
 
     agg_dirs = ([n for ns in C.AGG_OUTPUTS.values() for n in ns] + [f"cnes_{t.lower()}" for t in C.CNES_TIPOS]
-                + [f"sinan_{a.lower()}" for a in C.SINAN_AGRAVOS])
+                + [f"sinan_{a.lower()}" for a in C.SINAN_AGRAVOS])  # raas_* vêm de AGG_OUTPUTS
     for d in (C.DATA, C.CACHE, *(C.AGG / n for n in agg_dirs)):
         d.mkdir(parents=True, exist_ok=True)
 

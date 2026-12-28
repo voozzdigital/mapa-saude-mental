@@ -76,7 +76,9 @@ O SIH e o SIM já são baixados todos os dias, mas hoje só aproveitamos parte d
 - **Funil completo:** notificação (SINAN) → internação (SIH) → óbito (SIM), por município.
 - **Indicador de subnotificação:** municípios com óbitos por suicídio e nenhuma notificação de lesão autoprovocada no período.
 
-### Fase 4 — SIA/SUS RAAS-PSI: atendimentos nos CAPS (fev/2027, ~2 semanas)
+### Fase 4 — SIA/SUS RAAS-PSI: atendimentos nos CAPS (adiantada: em andamento em dez/2026)
+
+> **Situação:** código pronto; carga inicial dos arquivos mensais em andamento. Entram pessoas acompanhadas (média mensal) e atendimentos, por diagnóstico, sexo e idade, e o quadro "Cuidado na comunidade e internação" (atendimentos nos CAPS × internações por transtornos mentais). O site só publica depois que a carga cobrir todos os anos.
 
 **Arquivos:** RAAS de atenção psicossocial (`PS`), mensais por UF. O volume é parecido com o do SIH, e a primeira carga levará algumas execuções, como aconteceu com o SIH.
 

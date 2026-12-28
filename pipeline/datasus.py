@@ -24,6 +24,7 @@ SIH_DIR = "/dissemin/publicos/SIHSUS/200801_/Dados"
 SIM_FINAL_DIR = "/dissemin/publicos/SIM/CID10/DORES"
 SIM_PRELIM_DIR = "/dissemin/publicos/SIM/PRELIM/DORES"
 CNES_DIR = "/dissemin/publicos/CNES/200508_/Dados"
+SIA_DIR = "/dissemin/publicos/SIASUS/200801_/Dados"
 SINAN_FINAL_DIR = "/dissemin/publicos/SINAN/DADOS/FINAIS"
 SINAN_PRELIM_DIR = "/dissemin/publicos/SINAN/DADOS/PRELIM"
 
@@ -119,6 +120,28 @@ def list_remote(ftp: ftplib.FTP) -> list[RemoteFile]:
                                     prelim=prelim))
     files.extend(list_cnes(ftp))
     files.extend(list_sinan(ftp))
+    files.extend(list_raas(ftp))
+    return files
+
+
+def list_raas(ftp: ftplib.FTP) -> list[RemoteFile]:
+    """RAAS psicossocial do SIA/SUS (PS{UF}{AA}{MM}.dbc), mensal por UF."""
+    files: list[RemoteFile] = []
+    rx = re.compile(r"^PS([A-Z]{2})(\d{2})(\d{2})\.DBC$", re.I)
+    try:
+        listing = _sizes(ftp, SIA_DIR)
+    except ftplib.all_errors as e:
+        print(f"[aviso] não consegui listar {SIA_DIR}: {e}")
+        return files
+    for name, size in listing.items():
+        m = rx.match(name)
+        if not m:
+            continue
+        uf, yy, mm = m.group(1).upper(), int(m.group(2)), int(m.group(3))
+        year = 2000 + yy
+        if uf not in C.UFS or year < C.START_YEAR or not 1 <= mm <= 12:
+            continue
+        files.append(RemoteFile("raas", SIA_DIR, name, f"PS{uf}{yy:02d}{mm:02d}", size, year, uf, mm))
     return files
 
 
@@ -196,7 +219,7 @@ def read_dbc(path: Path, columns: list[str]) -> pd.DataFrame:
         table = DBF(str(dbf), encoding="latin-1", char_decode_errors="replace",
                     ignore_missing_memofile=True)
         # nomes de campo em maiúsculas ou minúsculas conforme o arquivo
-        fields = {f.upper(): f for f in table.field_names}
+        fields = {f.strip().upper(): f for f in table.field_names}  # há nomes com espaços à direita
         present = [c for c in columns if c.upper() in fields]
         rows = ({c: r.get(fields[c.upper()]) for c in present} for r in table)
         df = pd.DataFrame(rows, columns=present)
@@ -296,6 +319,44 @@ def aggregate_sim(path: Path, rf: RemoteFile) -> dict[str, pd.DataFrame]:
         out[name] = (d.groupby(["mun", "ano", "grupo", "sexo", "faixa"], observed=True)
                        .size().rename("n").reset_index())
     return out
+
+
+# ---------------------------------------------------------------- RAAS
+
+def _raas_age(dtnasc: pd.Series, year: int, month: int) -> pd.Series:
+    """Idade em anos completos na competência, a partir de DTNASC (AAAAMMDD)."""
+    s = dtnasc.fillna("").str.strip()
+    by = pd.to_numeric(s.str[:4], errors="coerce").astype("float64")
+    bm = pd.to_numeric(s.str[4:6], errors="coerce").astype("float64")
+    years = year - by - (bm > month).astype("float64")
+    years = years.where((by > 1880) & (years >= 0) & (years <= 120))
+    return _age_band(years)
+
+
+def aggregate_raas(path: Path, rf: RemoteFile) -> dict[str, pd.DataFrame]:
+    """Pessoas distintas acompanhadas no mês (pelo CNS codificado, nunca guardado) e
+    atendimentos aprovados, por município de residência, diagnóstico, sexo e idade."""
+    df = read_dbc(path, ["MUNPAC", "CNS_PAC", "SEXOPAC", "DTNASC", "CIDPRI", "PA_QTDAPR"])
+    if df.empty:
+        raise ValueError("arquivo RAAS vazio")
+    df["mun"] = df["MUNPAC"].map(C.norm_mun)
+    df = df[df["mun"].notna()].copy()
+    df["grupo"] = df["CIDPRI"].map(C.cid_f_group).fillna(C.RAAS_OUTROS[0])
+    df["sexo"] = df["SEXOPAC"].fillna("").str.strip().str.upper().map({"M": "M", "F": "F"}).fillna("I")
+    df["faixa"] = _raas_age(df["DTNASC"], rf.year, rf.month or 12)
+    df["ano"], df["mes"] = rf.year, rf.month
+    df["qtd"] = pd.to_numeric(df["PA_QTDAPR"], errors="coerce").fillna(0).astype(int)
+    keys = ["mun", "ano", "mes", "grupo", "sexo", "faixa"]
+    atend = df.groupby(keys, observed=True)["qtd"].sum().rename("n").reset_index()
+    atend = atend[atend["n"] > 0]
+    # uma pessoa conta uma vez no mês: fica o registro com mais atendimentos
+    cns = df["CNS_PAC"].fillna("").str.strip()
+    p = df[cns.str.len() > 0].assign(cns=cns).sort_values("qtd", ascending=False)
+    p = p.drop_duplicates("cns")
+    pac = p.groupby(keys, observed=True).size().rename("n").reset_index()
+    if pac.empty and not df.empty:
+        raise ValueError("RAAS sem CNS de paciente: layout mudou?")
+    return {"raas_pac": pac, "raas_atend": atend}
 
 
 # ---------------------------------------------------------------- SINAN

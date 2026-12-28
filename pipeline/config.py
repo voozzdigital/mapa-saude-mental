@@ -19,7 +19,8 @@ START_YEAR = 2015  # primeiro ano incluído na série
 # cnes_pf 2: profissionais distintos pelo CPF (CPF_PROF); CPFUNICO é só um indicador
 # Arquivos do CNES usam a chave "cnes_<tipo>" quando houver; senão, "cnes".
 # sinan 1: notificações de lesão autoprovocada (VIOL) e intoxicação com intenção suicida (IEXO)
-AGG_VERSION = {"sih": 2, "sim": 2, "cnes": 1, "cnes_pf": 2, "sinan": 1}
+# raas 1: atendimentos e pessoas acompanhadas nos CAPS (RAAS psicossocial, SIA/SUS)
+AGG_VERSION = {"sih": 2, "sim": 2, "cnes": 1, "cnes_pf": 2, "sinan": 1, "raas": 1}
 
 
 def agg_version(source: str, key: str) -> int:
@@ -31,6 +32,7 @@ def agg_version(source: str, key: str) -> int:
 AGG_OUTPUTS = {
     "sih": ["sih", "sih_lesao", "sih_leito", "sih_fluxo"],
     "sim": ["sim", "sim_tm"],
+    "raas": ["raas_pac", "raas_atend"],
 }
 # estabelecimentos, habilitações, leitos, profissionais, serviços especializados
 CNES_TIPOS = ["ST", "HB", "LT", "PF", "SR"]
@@ -44,6 +46,10 @@ def agg_outputs(source: str, key: str) -> list[str]:
         return [f"sinan_{key.removeprefix('PRELIM_')[:4].lower()}"]
     return AGG_OUTPUTS[source]
 
+
+# ---------------------------------------------------------------- RAAS (SIA/SUS)
+# Diagnóstico principal fora do capítulo F (ou não informado) nas RAAS psicossociais
+RAAS_OUTROS = ("outros", "Outros diagnósticos ou não informado")
 
 # ---------------------------------------------------------------- SINAN
 # Agravos usados: violência interpessoal/autoprovocada e intoxicação exógena
