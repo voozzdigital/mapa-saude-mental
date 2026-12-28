@@ -2,7 +2,7 @@
 
 Plano de implantação das próximas fontes de dados abertos do Mapa da Saúde Mental no Brasil, em ordem de valor e de esforço. As datas são estimativas e podem mudar conforme a disponibilidade e a qualidade de cada base.
 
-**Já no ar (dez/2026):** internações e óbitos por transtornos mentais, álcool e outras drogas e lesão autoprovocada (SIH/SUS e SIM) as notificações de lesão autoprovocada e de intoxicação com intenção suicida (SINAN) e a rede de atenção psicossocial (CNES: CAPS, leitos, residências terapêuticas, profissionais), por estado e município, de 2015 até hoje, com atualização diária e busca de municípios.
+**Já no ar (dez/2026):** internações e óbitos por transtornos mentais, álcool e outras drogas e lesão autoprovocada (SIH/SUS e SIM) os atendimentos nos CAPS (SIA/SUS RAAS), as notificações de lesão autoprovocada e de intoxicação com intenção suicida (SINAN) e a rede de atenção psicossocial (CNES: CAPS, leitos, residências terapêuticas, profissionais), por estado e município, de 2015 até hoje, com atualização diária e busca de municípios.
 
 ## Princípios
 
@@ -19,7 +19,7 @@ Plano de implantação das próximas fontes de dados abertos do Mapa da Saúde M
 | 1 | dez/2026 ✔ | SIH e SIM (arquivos já baixados) | Álcool e drogas, lesão autoprovocada internada, fluxo de pacientes, leito psiquiátrico × hospital geral |
 | 2 | dez/2026 ✔ | CNES | Rede de atenção psicossocial: CAPS, leitos, residências terapêuticas, profissionais |
 | 3 | dez/2026 ✔ | SINAN | Violência autoprovocada (tentativas) e intoxicação exógena com intenção suicida |
-| 4 | fev/2027 | SIA/SUS (RAAS-PSI) | Atendimentos nos CAPS |
+| 4 | dez/2026 ✔ | SIA/SUS (RAAS-PSI) | Atendimentos nos CAPS |
 | 5 | mar/2027 | — | Ferramenta de cruzamento: mapa bivariado, dispersão, comparação de municípios |
 | 6 | abr/2027 em diante | PNS, PeNSE, INSS, SNGPC | Painéis de contexto por estado |
 
@@ -76,9 +76,9 @@ O SIH e o SIM já são baixados todos os dias, mas hoje só aproveitamos parte d
 - **Funil completo:** notificação (SINAN) → internação (SIH) → óbito (SIM), por município.
 - **Indicador de subnotificação:** municípios com óbitos por suicídio e nenhuma notificação de lesão autoprovocada no período.
 
-### Fase 4 — SIA/SUS RAAS-PSI: atendimentos nos CAPS (adiantada: em andamento em dez/2026)
+### Fase 4 — SIA/SUS RAAS-PSI: atendimentos nos CAPS (adiantada: concluída em dez/2026)
 
-> **Situação:** código pronto; carga inicial dos arquivos mensais em andamento. Entram pessoas acompanhadas (média mensal) e atendimentos, por diagnóstico, sexo e idade, e o quadro "Cuidado na comunidade e internação" (atendimentos nos CAPS × internações por transtornos mentais). O site só publica depois que a carga cobrir todos os anos.
+> **Situação:** no ar, de 2015 a 2026 (competência mais recente 10/2026). Pessoas acompanhadas (média mensal) e atendimentos nos CAPS, por diagnóstico, sexo e idade, e o quadro "Cuidado na comunidade e internação" (atendimentos nos CAPS × internações por transtornos mentais). A análise estatística entre municípios fica para a ferramenta de cruzamento da Fase 5.
 
 **Arquivos:** RAAS de atenção psicossocial (`PS`), mensais por UF. O volume é parecido com o do SIH, e a primeira carga levará algumas execuções, como aconteceu com o SIH.
 
