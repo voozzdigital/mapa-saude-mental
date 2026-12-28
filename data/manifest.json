@@ -3105,6 +3105,46 @@
    "versao": 1,
    "processado_em": "2026-12-20"
   },
+  "IEXOBR15": {
+   "tamanho": 7458640,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "IEXOBR16": {
+   "tamanho": 8094508,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "IEXOBR17": {
+   "tamanho": 10848689,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "IEXOBR18": {
+   "tamanho": 12577118,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "IEXOBR19": {
+   "tamanho": 14867319,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "IEXOBR20": {
+   "tamanho": 11316424,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "IEXOBR21": {
+   "tamanho": 12565912,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "IEXOBR22": {
+   "tamanho": 15265991,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
   "LTAC1512": {
    "tamanho": 3086,
    "versao": 1,
@@ -6587,6 +6627,31 @@
    "tamanho": 493054,
    "versao": 2,
    "processado_em": "2026-12-19"
+  },
+  "PRELIM_IEXOBR23": {
+   "tamanho": 19561708,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "PRELIM_IEXOBR24": {
+   "tamanho": 20157378,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "PRELIM_IEXOBR25": {
+   "tamanho": 23925593,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "PRELIM_IEXOBR26": {
+   "tamanho": 21179976,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "PRELIM_VIOLBR25": {
+   "tamanho": 44066715,
+   "versao": 1,
+   "processado_em": "2026-12-28"
   },
   "RDAC1501": {
    "tamanho": 316098,
@@ -28992,6 +29057,56 @@
    "tamanho": 165130,
    "versao": 1,
    "processado_em": "2026-12-20"
+  },
+  "VIOLBR15": {
+   "tamanho": 13780571,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "VIOLBR16": {
+   "tamanho": 12999073,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "VIOLBR17": {
+   "tamanho": 17159953,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "VIOLBR18": {
+   "tamanho": 24879592,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "VIOLBR19": {
+   "tamanho": 21534398,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "VIOLBR20": {
+   "tamanho": 16961346,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "VIOLBR21": {
+   "tamanho": 19683116,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "VIOLBR22": {
+   "tamanho": 33611838,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "VIOLBR23": {
+   "tamanho": 34888592,
+   "versao": 1,
+   "processado_em": "2026-12-28"
+  },
+  "VIOLBR24": {
+   "tamanho": 46449962,
+   "versao": 1,
+   "processado_em": "2026-12-28"
   }
  },
  "pendentes": 0
