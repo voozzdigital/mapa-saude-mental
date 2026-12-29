@@ -28,7 +28,7 @@ type Cnes = {
   sets: { caps: CnesSet; residencial: CnesSet; leitos: CnesSet; prof: CnesSet };
 };
 type Mun = { id: string; nome: string; uf: string };
-type DatasetId = "sih" | "sim" | "sih_lesao" | "sim_tm" | "sinan_viol" | "sinan_iexo" | "raas_pac" | "raas_atend"
+type DatasetId = "contexto" | "sih" | "sim" | "sih_lesao" | "sim_tm" | "sinan_viol" | "sinan_iexo" | "raas_pac" | "raas_atend"
   | "cnes_caps" | "cnes_leitos" | "cnes_prof";
 type Rede = {
   years: number[];
@@ -62,11 +62,14 @@ type Indicator = {
   funil?: boolean;     // mostra notificação (SINAN) → internação (SIH) → óbito (SIM)
   media?: boolean;     // valor anual é média mensal (pessoas acompanhadas): taxa sem "/ano"
   cuidado?: boolean;   // mostra atendimentos nos CAPS × internações
+  pesquisa?: boolean;  // estimativa amostral (PNS) só por estado: percentual, um ano, sem municípios
 };
-const TIPOS = ["Atendimentos nos CAPS", "Internações", "Óbitos", "Notificações", "Rede de atenção (estoque)"] as const;
+const TIPOS = ["Atendimentos nos CAPS", "Internações", "Óbitos", "Notificações", "Rede de atenção (estoque)",
+  "Pesquisa Nacional de Saúde (só estados)"] as const;
 const FONTE_SIH = "SIH/SUS — internações pagas pelo SUS, por município de residência";
 const FONTE_SIM = "SIM — óbitos por município de residência";
 const FONTE_RAAS = "SIA/SUS — RAAS psicossocial (CAPS e unidades de acolhimento), por município de residência";
+const FONTE_PNS = "IBGE, Pesquisa Nacional de Saúde (PNS), estimativa amostral por estado com intervalo de confiança de 95%";
 const FONTE_SINAN = "SINAN — notificações por município de residência";
 const FONTE_CNES = "CNES — Cadastro Nacional de Estabelecimentos de Saúde, retrato de dezembro de cada ano (ou da competência mais recente)";
 const CAPS_TIPOS = ["caps_i", "caps_ii", "caps_iii", "caps_inf", "caps_ad", "caps_ad3"];
@@ -169,6 +172,17 @@ const INDICATORS: Indicator[] = [
     fonte: `${FONTE_CNES}. Profissionais com vínculo que atende ao SUS, contados uma vez em cada município onde trabalham`,
     grupoLabel: "Ocupação", compTitulo: "Profissionais por ocupação",
   },
+  ...([
+    ["pns_dep", "Depressão diagnosticada (PNS)"],
+    ["pns_dep_assist", "Depressão: assistência médica (PNS)"],
+    ["pns_dep_psico", "Depressão: psicoterapia (PNS)"],
+    ["pns_dep_med", "Depressão: uso de medicamento (PNS)"],
+    ["pns_dep_limit", "Depressão: limitação intensa (PNS)"],
+  ] as const).map(([id, titulo]): Indicator => ({
+    id, ds: "contexto", tipo: "Pesquisa Nacional de Saúde (só estados)", pesquisa: true,
+    titulo, evento: "", todos: "Total", fonte: FONTE_PNS,
+    grupoLabel: "Recorte", compTitulo: "Por sexo",
+  })),
 ];
 const IND_BY_ID = new Map(INDICATORS.map((i) => [i.id, i]));
 
@@ -234,7 +248,41 @@ async function loadCnes(): Promise<boolean> {
   return true;
 }
 
+// ------------------------------------------------------------------ contexto por estado (PNS)
+type CtxInd = {
+  id: string; titulo: string; denominador: string; descricao: string; nota?: string; anos: number[];
+  valores: Record<string, Record<string, (number | null)[]>>; // ano -> BR | UF | c<mun> -> [p, li, ls, cv]
+  sexo: Record<string, Record<string, { F?: number | null; M?: number | null }>>;
+};
+const CTX = new Map<string, CtxInd>();
+async function loadContexto(): Promise<boolean> {
+  const c = await getJSON<{ indicadores: CtxInd[] }>("contexto.json");
+  if (!c) return false;
+  c.indicadores.forEach((i) => CTX.set(i.id, i));
+  const years = [...new Set(c.indicadores.flatMap((i) => i.anos))].sort();
+  data.contexto = { years, groups: [], counts: {} };
+  return true;
+}
+type CtxVal = { p: number; li: number | null; ls: number | null; cv: number | null; area: string; capital: boolean; doEstado: boolean };
+/** Valor da PNS para uma área: Brasil, UF, capital (estimativa própria) ou, para outro
+ * município, o do seu estado (marcado como tal) quando estadoParaMun = true. */
+function ctxValue(indId: string, year: number, kind: "br" | Level, id: string, estadoParaMun = true): CtxVal | null {
+  const v = CTX.get(indId)?.valores[String(year)];
+  if (!v) return null;
+  const mk = (k: string, capital = false, doEstado = false): CtxVal | null => {
+    const r = v[k];
+    return r && r[0] != null ? { p: r[0], li: r[1], ls: r[2], cv: r[3], area: k, capital, doEstado } : null;
+  };
+  if (kind === "br") return mk("BR");
+  if (kind === "uf") return mk(id);
+  const capital = mk("c" + id, true);
+  if (capital) return capital;
+  return estadoParaMun ? mk(muns[munIdx.get(id)!].uf, false, true) : null;
+}
+const umAno = (i: Indicator = ind()) => !!i.estoque || !!i.pesquisa;
+
 async function ensureData(id: DatasetId): Promise<boolean> {
+  if (!data[id] && id === "contexto") return loadContexto();
   if (!data[id] && id.startsWith("cnes_")) return loadCnes();
   if (!data[id]) {
     const d = await getJSON<SourceData>(`${id}.json`);
@@ -279,6 +327,7 @@ async function init() {
     getJSON<Topology>("ufs.topo.json"),
   ]);
   available = new Set(Object.keys(meta?.fontes ?? { sih: 1, sim: 1 }) as DatasetId[]);
+  // contexto (PNS) é carregado só quando usado
   if (available.has("cnes" as DatasetId)) (["cnes_caps", "cnes_leitos", "cnes_prof"] as const).forEach((x) => available.add(x));
   if (m) { muns = m; munIdx = new Map(muns.map((x, i) => [x.id, i])); }
   // indicador inicial: o padrão, ou o primeiro disponível
@@ -320,7 +369,7 @@ function setupControls() {
     src.disabled = false;
     if (!ok) { src.value = state.ind; return; }
     const sameRange = data[next.ds]!.years.includes(state.y0) && data[next.ds]!.years.includes(state.y1)
-      && !next.estoque === !ind().estoque;
+      && umAno(next) === umAno();
     state.ind = next.id;
     state.group = "all";
     if (state.cross === next.id) state.cross = "";
@@ -360,7 +409,7 @@ function setupControls() {
   };
   $<HTMLSelectElement>("#f-y1").onchange = (e) => {
     state.y1 = +(e.target as HTMLSelectElement).value;
-    if (state.y0 > state.y1 || ind().estoque) state.y0 = state.y1;
+    if (state.y0 > state.y1 || umAno()) state.y0 = state.y1;
     fillYears(); refresh();
   };
   document.querySelectorAll<HTMLButtonElement>("[data-level]").forEach((b) => {
@@ -430,9 +479,9 @@ function resetPeriod() {
   const d = ds();
   const complete = d.years.filter((y) => (d.cobertura?.[String(y)] ?? 1) >= 0.99 && !d.preliminar?.includes(y));
   const last = complete.length ? complete[complete.length - 1] : d.years[d.years.length - 1];
-  state.y1 = ind().estoque ? d.years[d.years.length - 1] : last;
-  // padrão: últimos 3 anos completos; estoque: o retrato mais recente
-  state.y0 = ind().estoque ? state.y1 : Math.max(d.years[0], last - 2);
+  state.y1 = umAno() ? d.years[d.years.length - 1] : last;
+  // padrão: últimos 3 anos completos; estoque e pesquisa: o retrato mais recente
+  state.y0 = umAno() ? state.y1 : Math.max(d.years[0], last - 2);
   fillGroups();
 }
 
@@ -494,13 +543,30 @@ function selCount(groups: string[], years: number[]): number {
   return sumSel(countsFor(groups, years));
 }
 
-const smoothOn = () => state.smooth && !ind().estoque;
+const smoothOn = () => state.smooth && !umAno();
 
 function activeGroups(): string[] {
   return state.group === "all" ? indGroups().map((g) => g.id) : [state.group];
 }
 
+function computePesquisa() {
+  const y = state.y1;
+  const years = [y];
+  const p = popFor(years);
+  const ufR: Record<string, number | null> = {}, ufP: Record<string, number> = {};
+  muns.forEach((m, i) => { ufP[m.uf] = (ufP[m.uf] ?? 0) + p[i]; });
+  for (const uf of UF_SIGLAS) ufR[uf] = ctxValue(state.ind, y, "uf", uf)?.p ?? null;
+  const nul = new Array(muns.length).fill(null);
+  cur = {
+    munCount: new Array(muns.length).fill(0), munPop: p, munRate: nul, munRaw: nul,
+    ufCount: {}, ufPop: ufP, ufRate: ufR, brCount: 0, brPop: p.reduce((a, b) => a + b, 0),
+    breaks: quantileBreaks(Object.values(ufR), 5),
+  };
+  crossVec = crossOn() ? vectorsFor(crossInd()!) : null;
+}
+
 function compute() {
+  if (ind().pesquisa) { computePesquisa(); return; }
   const years = yearsInRange();
   const c = countsFor(activeGroups(), years);
   const p = popFor(years);
@@ -553,7 +619,11 @@ function fillCross() {
  * mais recente até o fim do período. */
 function crossYears(b: Indicator): number[] {
   const d = data[b.ds]!;
-  if (b.estoque) { const ok = d.years.filter((y) => y <= state.y1); return [ok.length ? ok[ok.length - 1] : d.years[0]]; }
+  if (umAno(b)) {
+    const ys = b.pesquisa ? CTX.get(b.id)?.anos ?? d.years : d.years;
+    const ok = ys.filter((y) => y <= state.y1);
+    return [ok.length ? ok[ok.length - 1] : ys[0]];
+  }
   return d.years.filter((y) => y >= state.y0 && y <= state.y1);
 }
 
@@ -561,6 +631,12 @@ function crossYears(b: Indicator): number[] {
 function vectorsFor(info: Indicator): Vec {
   const d = data[info.ds]!;
   const years = crossYears(info);
+  if (info.pesquisa) {
+    const nul = new Array(muns.length).fill(null);
+    const uf: Record<string, number | null> = {};
+    for (const s of UF_SIGLAS) uf[s] = ctxValue(info.id, years[0], "uf", s)?.p ?? null;
+    return { years, count: new Array(muns.length).fill(0), popv: popFor(years), mun: nul, raw: nul, uf, ufCount: {} };
+  }
   const groups = info.grupos ?? d.groups.map((g) => g.id);
   const c = new Array(muns.length).fill(0);
   for (const g of groups) for (const y of years) {
@@ -592,6 +668,7 @@ const biColor = (a: number, b: number) => cssVar(`--bi-${a}${b}`);
 function periodText(years: number[], info: Indicator): string {
   if (!years.length) return "sem dados no período";
   const comp = data[info.ds]!.competencia?.[String(years[0])];
+  if (info.pesquisa) return `PNS ${years[0]}`;
   if (info.estoque) return comp ? `retrato de ${comp}` : `retrato de ${years[0]}`;
   return years.length > 1 ? `${years[0]}–${years[years.length - 1]}` : `${years[0]}`;
 }
@@ -689,6 +766,10 @@ function areaRate(key: string, info: Indicator, groups: string[], years: number[
       }
     }
   }
+  if (info.pesquisa) {
+    const v = years.length ? ctxValue(info.id, years[years.length - 1], kind as Level, id, false) : null;
+    return { n: 0, p, r: v?.p ?? null };
+  }
   return { n, p, r: years.length ? rate(n, p) : null };
 }
 
@@ -712,7 +793,7 @@ function renderCompare() {
       partial: (d.cobertura?.[String(y)] ?? 1) < 0.99 || !!d.preliminar?.includes(y),
     })),
   })));
-  const unit = A.estoque ? "por 100 mil" : A.media ? "por 100 mil (média mensal)" : "por 100 mil/ano";
+  const unit = A.pesquisa ? `% ${CTX.get(A.id)?.denominador ?? ""}` : A.estoque ? "por 100 mil" : A.media ? "por 100 mil (média mensal)" : "por 100 mil/ano";
   let html = `<tr><th>Área</th><th>${shortTitle(A)}<br><span class="muted xsmall">${periodText(years, A)} · ${unit}</span></th>`
     + (B ? `<th>${shortTitle(B)}<br><span class="muted xsmall">${periodText(crossVec?.years ?? [], B)}</span></th>` : "")
     + `<th>População</th><th></th></tr>`;
@@ -729,9 +810,67 @@ function renderCompare() {
   });
 }
 
+// ------------------------------------------------------------------ contexto do estado (painel)
+const CTX_ORDEM = ["pns_dep", "pns_dep_assist", "pns_dep_psico", "pns_dep_med", "pns_dep_limit"];
+async function renderContexto() {
+  const wrap = $("#ctx-wrap");
+  if (!available.has("contexto")) { wrap.hidden = true; return; }
+  if (!CTX.size && !(await ensureData("contexto"))) { wrap.hidden = true; return; }
+  const sel = state.sel;
+  const ano = Math.max(...CTX.get("pns_dep")!.anos);
+  const vals = CTX_ORDEM.filter((k) => CTX.has(k)).map((k) => ({ ci: CTX.get(k)!, v: ctxValue(k, ano, sel.kind, sel.id), br: ctxValue(k, ano, "br", "BR") }));
+  const first = vals.find((x) => x.v)?.v;
+  let head = "Brasil";
+  if (sel.kind === "uf") head = `Estado: ${UF_NAME[sel.id]}`;
+  if (sel.kind === "mun") {
+    const m = muns[munIdx.get(sel.id)!];
+    head = first?.capital ? `Capital: ${m.nome}` : `Dado do estado (${UF_NAME[m.uf]}): a pesquisa não tem resultado por município`;
+  }
+  $("#ctx-head").textContent = `Pesquisa Nacional de Saúde ${ano} (IBGE), amostral. ${head}.`;
+  $("#ctx").innerHTML = vals.map(({ ci, v, br }) => {
+    if (!v) return `<div class="ctx-row"><div class="ctx-lab">${ci.titulo}</div><div class="muted xsmall">sem estimativa</div></div>`;
+    const max = Math.max(v.ls ?? v.p, br?.ls ?? 0) * 1.15 || 1;
+    const pos = (x: number | null) => `${(Math.min(x ?? 0, max) / max) * 100}%`;
+    let cmp = "";
+    if (sel.kind !== "br" && br && v.li != null && v.ls != null && br.li != null && br.ls != null) {
+      cmp = v.li > br.ls ? "acima do Brasil" : v.ls < br.li ? "abaixo do Brasil" : "semelhante ao Brasil";
+    }
+    const instavel = v.cv != null && v.cv > 30 ? " · pouco preciso" : "";
+    return `<div class="ctx-row" title="${ci.descricao}. IC 95%: ${fmtRate(v.li)}% a ${fmtRate(v.ls)}%${br ? ` · Brasil: ${fmtRate(br.p)}%` : ""}">
+      <div class="ctx-lab">${ci.titulo} <span class="muted xsmall">% ${ci.denominador}</span></div>
+      <div class="ctx-val"><b>${fmtRate(v.p)}%</b></div>
+      <div class="ctx-bar"><span class="ctx-ic" style="left:${pos(v.li)};width:calc(${pos(v.ls)} - ${pos(v.li)})"></span><span class="ctx-pt" style="left:${pos(v.p)}"></span>${br && sel.kind !== "br" ? `<span class="ctx-br" style="left:${pos(br.p)}" title="Brasil"></span>` : ""}</div>
+      ${cmp || instavel ? `<div class="ctx-cmp muted xsmall">${cmp}${instavel}</div>` : ""}
+    </div>`;
+  }).join("");
+  wrap.hidden = false;
+}
+
+function exportCsvPesquisa(A: Indicator, B: Indicator | null) {
+  const y = state.y1;
+  const num = (v: number | null | undefined, dec = 2) => (v == null ? "" : v.toFixed(dec).replace(".", ","));
+  const head = ["codigo", "nome", "uf", `${A.id}_percentual`, `${A.id}_ic95_inf`, `${A.id}_ic95_sup`, `${A.id}_cv`];
+  if (B) head.push(`${B.id}_${B.pesquisa ? "percentual" : "taxa"}`);
+  const rows = [["0", '"Brasil"', "BR"], ...UF_SIGLAS.map((uf) => [UF_CODE_OF[uf], `"${UF_NAME[uf]}"`, uf])].map(([cod, nome, uf]) => {
+    const v = ctxValue(A.id, y, uf === "BR" ? "br" : "uf", uf);
+    const r = [cod, nome, uf, num(v?.p, 1), num(v?.li, 1), num(v?.ls, 1), num(v?.cv, 1)];
+    if (B && crossVec) r.push(uf === "BR" ? "" : num(crossVec.uf[uf]));
+    return r;
+  });
+  const meta = `# Mapa da Saúde Mental no Brasil — ${A.titulo}, PNS ${y} (IBGE): percentual ${CTX.get(A.id)?.denominador ?? ""}, estimativa amostral`
+    + (B && crossVec ? ` × ${B.titulo} (${periodText(crossVec.years, B)})` : "") + ".";
+  const csv = "\ufeff" + [meta, head.join(";"), ...rows.map((r) => r.join(";"))].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = `mapa-saude-mental_${A.id}${B ? `_x_${B.id}` : ""}_estados_${y}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 // ------------------------------------------------------------------ exportar CSV
 function exportCsv() {
   const A = ind(), B = crossOn() ? crossInd()! : null;
+  if (A.pesquisa) return exportCsvPesquisa(A, B);
   const years = yearsInRange();
   const ny = Math.max(years.length, 1);
   const num = (v: number | null, dec = 2) => (v == null ? "" : v.toFixed(dec).replace(".", ","));
@@ -744,7 +883,7 @@ function exportCsv() {
   if (state.level === "uf") {
     for (const uf of UF_SIGLAS) {
       const r = [UF_CODE_OF[uf], q(UF_NAME[uf]), uf, String(Math.round((cur.ufPop[uf] ?? 0) / ny)), num(cur.ufCount[uf] ?? 0, 0), num(cur.ufRate[uf])];
-      if (B && crossVec) r.push(num(crossVec.ufCount[uf] ?? 0, 0), num(crossVec.uf[uf]));
+      if (B && crossVec) r.push(B.pesquisa ? "" : num(crossVec.ufCount[uf] ?? 0, 0), num(crossVec.uf[uf]));
       rows.push(r);
     }
   } else {
@@ -884,6 +1023,13 @@ function buildMap(munTopo: Topology, ufTopo: Topology) {
 function tooltipHtml(level: Level, id: string): string {
   const ev = ind().evento;
   const B = crossOn() && crossVec ? crossInd()! : null;
+  if (ind().pesquisa && level === "uf") {
+    const v = ctxValue(state.ind, state.y1, "uf", id);
+    return `<strong>${UF_NAME[id]}</strong>
+      <div class="tt-row"><span>${B ? shortTitle(ind()) : "Percentual"}</span><b>${v ? `${fmtRate(v.p)}%` : "—"}</b></div>
+      ${v ? `<div class="tt-row"><span>IC 95%</span><b>${fmtRate(v.li)} a ${fmtRate(v.ls)}</b></div>` : ""}
+      ${B ? `<div class="tt-row"><span>${shortTitle(B)}</span><b>${fmtRate(crossVec!.uf[id])}</b></div>` : ""}`;
+  }
   if (level === "uf") {
     return `<strong>${UF_NAME[id]}</strong>
       <div class="tt-row"><span>${B ? shortTitle(ind()) : "Taxa"}</span><b>${fmtRate(cur.ufRate[id])}</b></div>
@@ -934,7 +1080,7 @@ function paintMap() {
     return hi == null ? `${fmtRate(lo)} ou mais` : `${fmtRate(lo)} a ${fmtRate(hi)}`;
   };
   $("#legend").innerHTML =
-    `<div class="legend-title">${est ? "Por 100 mil habitantes" : ind().media ? "Por 100 mil hab. (média mensal)" : "Taxa por 100 mil hab./ano"}${showMun && smoothOn() ? " (suavizada)" : ""}</div>` +
+    `<div class="legend-title">${ind().pesquisa ? `% ${CTX.get(state.ind)?.denominador ?? ""}` : est ? "Por 100 mil habitantes" : ind().media ? "Por 100 mil hab. (média mensal)" : "Taxa por 100 mil hab./ano"}${showMun && smoothOn() ? " (suavizada)" : ""}</div>` +
     (est ? `<div class="legend-row"><span class="sw sw-zero"></span>Nenhum</div>` : "") +
     (cur.breaks.length || positives().length
       ? colors.map((c, i) => `<div class="legend-row"><span class="sw" style="background:${c}"></span>${lab(i)}</div>`).join("") : "") +
@@ -974,7 +1120,48 @@ function sumSel(arr: number[]): number {
   return s;
 }
 
+function renderPanelPesquisa() {
+  const info = ind(), sel = state.sel, y = state.y1;
+  const ci = CTX.get(info.id)!;
+  let name = "Brasil", sub = "Todos os estados";
+  if (sel.kind === "uf") { name = UF_NAME[sel.id]; sub = "Estado"; }
+  if (sel.kind === "mun") { const m = muns[munIdx.get(sel.id)!]; name = m.nome; sub = `Município · ${UF_NAME[m.uf]}`; }
+  const v = ctxValue(info.id, y, sel.kind, sel.id);
+  const br = ctxValue(info.id, y, "br", "BR");
+  $("#p-sub").textContent = sub;
+  $("#p-name").textContent = name;
+  $("#btn-br").hidden = sel.kind === "br";
+  $("#p-what").textContent = `${ci.titulo} · PNS ${y}`;
+  $("#p-rate").textContent = v ? `${fmtRate(v.p)}%` : "—";
+  $("#p-unit").textContent = ci.denominador;
+  const onde = !v ? "" : v.capital ? "Estimativa da capital. " : v.doEstado ? `Dado do estado (${UF_NAME[muns[munIdx.get(sel.id)!].uf]}): a pesquisa não tem resultado por município. ` : "";
+  $("#p-count").textContent = v ? `${onde}Intervalo de confiança de 95%: ${fmtRate(v.li)}% a ${fmtRate(v.ls)}%.` : "Sem estimativa para esta área.";
+  const notes: string[] = [ci.descricao + "."];
+  if (v && br && sel.kind !== "br" && v.li != null && v.ls != null && br.li != null && br.ls != null) {
+    notes.push(v.li > br.ls ? `Acima da média nacional (${fmtRate(br.p)}%).` : v.ls < br.li ? `Abaixo da média nacional (${fmtRate(br.p)}%).` : `Semelhante à média nacional (${fmtRate(br.p)}%), considerando a margem de erro.`);
+  }
+  if (v?.cv != null && v.cv > 30) notes.push("Estimativa pouco precisa (coeficiente de variação acima de 30%): use com cautela.");
+  if (ci.nota) notes.push(ci.nota);
+  $("#p-note").textContent = notes.join(" ");
+  $("#p-note").hidden = false;
+  lineChart($("#c-series"), ci.anos.map((a) => ({ x: a, y: ctxValue(info.id, a, sel.kind, sel.id)?.p ?? null, partial: false, inRange: a === y, n: -1 })), "");
+  $("#t-comp").textContent = "Por sexo";
+  const sx = ci.sexo[String(y)]?.[sel.kind === "br" ? "BR" : sel.kind === "uf" ? sel.id : muns[munIdx.get(sel.id)!].uf];
+  if (sx) barList($("#c-comp"), [{ label: "Mulheres", value: sx.F ?? 0, n: -1, active: true }, { label: "Homens", value: sx.M ?? 0, n: -1, active: true }], "", "%");
+  else $("#c-comp").innerHTML = `<p class="muted">Sem recorte por sexo para esta área.</p>`;
+  $("#demo-wrap").hidden = true;
+  renderRede();
+  renderFunil();
+  renderCuidado();
+  renderRaps();
+  renderRanking();
+  renderCross();
+  renderCompare();
+}
+
 function renderPanel() {
+  renderContexto();
+  if (ind().pesquisa) { renderPanelPesquisa(); return; }
   const d = ds();
   const info = ind();
   const sel = state.sel;
@@ -1289,7 +1476,7 @@ function renderRanking() {
   const rows: { id: string; label: string; v: number | null; n: number }[] = [];
   let title: string;
   if (state.level === "uf") {
-    title = "Estados com as maiores taxas";
+    title = ind().pesquisa ? "Estados com os maiores percentuais" : "Estados com as maiores taxas";
     for (const uf of UF_SIGLAS) rows.push({ id: uf, label: UF_NAME[uf], v: cur.ufRate[uf], n: cur.ufCount[uf] ?? 0 });
   } else {
     const years = yearsInRange().length || 1;
@@ -1318,9 +1505,18 @@ function refresh() {
   if (!map || !map.isStyleLoaded()) return;
   document.querySelectorAll<HTMLButtonElement>("[data-level]").forEach((b) =>
     b.setAttribute("aria-pressed", String(b.dataset.level === state.level)));
-  $<HTMLLabelElement>("#smooth-wrap").hidden = state.level !== "mun" || !!ind().estoque;
-  $("#y0-wrap").hidden = !!ind().estoque;
-  $("#l-y1").textContent = ind().estoque ? "Ano" : "Até";
+  // pesquisas amostrais só existem por estado: o nível "Municípios" fica indisponível
+  const soEstado = !!ind().pesquisa || (crossOn() && !!crossInd()!.pesquisa);
+  if (soEstado && state.level === "mun") state.level = "uf";
+  const bMun = document.querySelector<HTMLButtonElement>("[data-level=mun]")!;
+  bMun.disabled = soEstado;
+  bMun.title = soEstado ? "A Pesquisa Nacional de Saúde só tem resultados por estado e capital" : "";
+  document.querySelectorAll<HTMLButtonElement>("[data-level]").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.level === state.level)));
+  $<HTMLLabelElement>("#smooth-wrap").hidden = state.level !== "mun" || umAno();
+  $("#y0-wrap").hidden = umAno();
+  $("#f-group").closest("label")!.hidden = !!ind().pesquisa;
+  $("#l-y1").textContent = umAno() ? "Ano" : "Até";
   $("#map-title").textContent = ind().titulo;
   $("#source-note").textContent = `Fonte: ${ind().fonte}. População: IBGE.`;
   compute();

@@ -83,7 +83,8 @@ export function lineChart(el: HTMLElement, pts: Pt[], evento: string) {
     dot.setAttribute("cx", String(cx)); dot.setAttribute("cy", String(cy));
     dot.setAttribute("visibility", "visible");
     tip.innerHTML = `<strong>${best.x}${best.partial ? " (parcial/preliminar)" : ""}</strong>` +
-      `<div>Taxa: <b>${fmtRate(best.y)}</b></div><div>${cap(evento)}: <b>${fmt.format(best.n)}</b></div>`;
+      (best.n < 0 ? `<div>Percentual: <b>${fmtRate(best.y)}%</b></div>`
+        : `<div>Taxa: <b>${fmtRate(best.y)}</b></div><div>${cap(evento)}: <b>${fmt.format(best.n)}</b></div>`);
     tip.hidden = false;
     const left = (cx / W) * r.width;
     tip.style.left = `${Math.min(Math.max(left - 70, 0), r.width - 150)}px`;
@@ -99,7 +100,7 @@ export function barList(el: HTMLElement, rows: { label: string; value: number; n
   unidade = "por 100 mil hab./ano") {
   const max = Math.max(...rows.map((r) => r.value), 1e-9);
   el.innerHTML = rows.map((r) => `
-    <div class="bar-row ${r.active ? "" : "dim"}" title="${r.label}: ${fmtRate(r.value)} ${unidade} · ${fmt.format(r.n)} ${evento}">
+    <div class="bar-row ${r.active ? "" : "dim"}" title="${r.label}: ${fmtRate(r.value)} ${unidade}${r.n >= 0 ? ` · ${fmt.format(r.n)} ${evento}` : ""}">
       <div class="bar-label">${r.label}</div>
       <div class="bar-track"><div class="bar" style="width:${(r.value / max) * 100}%"></div></div>
       <div class="bar-val">${fmtRate(r.value)}</div>

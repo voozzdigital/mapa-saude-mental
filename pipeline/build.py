@@ -342,6 +342,15 @@ def build() -> dict:
         col = pop[y] if y in pop.columns else pop[pop.columns.max()]
         pop_out[str(y)] = col.reindex(mun_index).fillna(0).astype(int).tolist()
     _dump("populacao.json", {"years": all_years, "pop": pop_out})
+    # ---------------- contexto por estado (PNS/IBGE): estimativas amostrais por UF e capital
+    ctx = C.DATA / "contexto.json"
+    if ctx.exists():
+        doc = json.loads(ctx.read_text())
+        _dump("contexto.json", doc)
+        meta["fontes"]["contexto"] = {"anos": sorted({y for i in doc["indicadores"] for y in i["anos"]}),
+                                      "indicadores": [i["id"] for i in doc["indicadores"]],
+                                      "baixado_em": doc["baixado_em"]}
+
     _dump("meta.json", meta)
     return meta
 

@@ -20,6 +20,7 @@ Mapa interativo com indicadores de saúde mental por **estado e município**, a 
 | Mortalidade por álcool e outras drogas | SIM | causa básica F10 e F11–F19 |
 | Pessoas acompanhadas nos CAPS | SIA/SUS (RAAS psicossocial, arquivos PS) | média mensal de pessoas distintas, por diagnóstico |
 | Atendimentos nos CAPS | SIA/SUS (RAAS psicossocial) | quantidade aprovada de procedimentos, por diagnóstico |
+| Depressão diagnosticada, assistência, psicoterapia, medicamento e limitação (só estados e capitais) | PNS 2013 e 2019 (IBGE, tabelas do SIDRA) | estimativa amostral com intervalo de confiança de 95%; quadro "Contexto do estado" |
 | Notificações de lesão autoprovocada | SINAN (arquivos VIOL) | violência autoprovocada, por meio utilizado |
 | Intoxicações com intenção suicida | SINAN (arquivos IEXO) | circunstância "tentativa de suicídio", por agente tóxico |
 | Cobertura de CAPS | CNES (ST e HB) | indicador CAPS/100 mil do Ministério da Saúde, ponderado por tipo |

@@ -21,7 +21,7 @@ Plano de implantação das próximas fontes de dados abertos do Mapa da Saúde M
 | 3 | dez/2026 ✔ | SINAN | Violência autoprovocada (tentativas) e intoxicação exógena com intenção suicida |
 | 4 | dez/2026 ✔ | SIA/SUS (RAAS-PSI) | Atendimentos nos CAPS |
 | 5 | dez/2026 ✔ | — | Ferramenta de cruzamento: mapa bivariado, dispersão, comparação de municípios |
-| 6 | abr/2027 em diante | PNS, PeNSE, INSS, SNGPC | Painéis de contexto por estado |
+| 6 | dez/2026 (6a ✔) em diante | PNS, PeNSE, INSS, SNGPC | Painéis de contexto por estado |
 
 ### Fase 1 — Extrair mais dos arquivos que já baixamos (concluída em dez/2026)
 
@@ -99,16 +99,20 @@ Com 10 ou mais indicadores no catálogo, o site passa a oferecer:
 
 Aviso permanente: *associação entre territórios não implica causa, nem vale para indivíduos (falácia ecológica)*.
 
-### Fase 6 — Contexto por estado (abr/2027 em diante)
+### Fase 6 — Contexto por estado (adiantada: iniciada em dez/2026)
 
-| Base | O que traz | Nível | Observação |
-|---|---|---|---|
-| PNS 2013 e 2019 (IBGE) | Depressão autorreferida, rastreio PHQ-9 (2019), tratamento | UF e capitais | A única estimativa de **prevalência** do conjunto |
-| PeNSE (IBGE) | Saúde mental de escolares | UF e capitais | Edições irregulares |
-| INSS | Benefícios por incapacidade por CID F | UF | Impacto no trabalho |
-| SNGPC (Anvisa) | Venda de psicotrópicos controlados | Município | **Verificar** se a publicação está regular antes de planejar |
+> **Situação:** etapa 6a no ar. Cinco indicadores da PNS 2013 e 2019 por estado e capital (depressão diagnosticada; entre quem tem depressão: assistência médica, psicoterapia, medicamento e limitação intensa), com intervalo de confiança, no quadro "Contexto do estado", no mapa por estado, no cruzamento e na exportação.
+
+| Etapa | Base | O que traz | Nível | Situação |
+|---|---|---|---|---|
+| 6a | PNS 2013 e 2019 (IBGE, tabelas do SIDRA) | Depressão diagnosticada e tratamento | UF e capitais | ✔ no ar |
+| 6b | PNS 2019 (microdados) | Rastreio de sintomas PHQ-9, calculado com os pesos da amostra | UF | Planejada |
+| 6b | PeNSE 2019 (microdados) | Saúde mental de escolares (as tabelas prontas só têm 2012 e capitais) | UF | Planejada |
+| 6c | INSS | Benefícios por incapacidade por CID F | UF | **Verificar** publicação regular |
+| 6c | SNGPC (Anvisa) | Venda de psicotrópicos controlados | Município | **Verificar** publicação regular |
 
 **Fora do escopo por enquanto:**
+- PNDS 2023 (IBGE): tem autoavaliação de saúde mental, mas só para Brasil e regiões.
 - SISAB/e-SUS APS: só há relatórios agregados, sem microdados estáveis.
 - Dados da saúde suplementar (ANS): o acesso é difícil e a cobertura é parcial.
 

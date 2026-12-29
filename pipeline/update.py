@@ -21,7 +21,7 @@ from datetime import date, datetime, timezone
 
 from . import config as C
 from . import datasus as D
-from . import ibge
+from . import contexto, ibge
 from .build import build
 
 
@@ -86,6 +86,9 @@ def main() -> None:
             if not ibge.POP_CSV.exists():
                 raise
             print(f"[aviso] população não atualizada, mantendo a anterior: {e}")
+
+    # contexto por estado (PNS/IBGE): no máximo uma vez por mês
+    contexto.update(force=args.refresh_ibge)
 
     manifest = load_manifest()
     if not args.only_build:
