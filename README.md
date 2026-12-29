@@ -30,6 +30,14 @@ Taxas por 100 mil habitantes por ano, por município de **residência**. No nív
 
 > Esses indicadores medem uso de serviços e desfechos graves. **Não** são incidência ou prevalência de transtornos mentais. Veja a seção "Como ler este mapa" no site.
 
+## Cruzar, comparar e exportar
+
+- **Cruzar com**: escolha um segundo indicador e o mapa vira **bivariado** (3 × 3 terços de cada taxa). Abaixo do mapa aparece o **gráfico de dispersão** de estados ou municípios, com a **correlação de Spearman** e filtros por estado (selecione-o no mapa) e por porte populacional.
+- **Comparar**: adicione até 4 municípios ou estados com "+ Comparar" no painel e veja as séries e taxas lado a lado.
+- **Baixar dados (CSV)**: exporta o recorte atual (estados, ou municípios do Brasil ou do estado selecionado), com casos e taxas dos indicadores escolhidos.
+
+> Cruzamentos são ecológicos: mostram associação entre territórios, não causa, nem valem para indivíduos.
+
 Próximas fontes e cruzamentos planejados: [ROADMAP.md](ROADMAP.md).
 
 ## Como funciona

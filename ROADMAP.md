@@ -2,7 +2,7 @@
 
 Plano de implantação das próximas fontes de dados abertos do Mapa da Saúde Mental no Brasil, em ordem de valor e de esforço. As datas são estimativas e podem mudar conforme a disponibilidade e a qualidade de cada base.
 
-**Já no ar (dez/2026):** internações e óbitos por transtornos mentais, álcool e outras drogas e lesão autoprovocada (SIH/SUS e SIM) os atendimentos nos CAPS (SIA/SUS RAAS), as notificações de lesão autoprovocada e de intoxicação com intenção suicida (SINAN) e a rede de atenção psicossocial (CNES: CAPS, leitos, residências terapêuticas, profissionais), por estado e município, de 2015 até hoje, com atualização diária e busca de municípios.
+**Já no ar (dez/2026):** internações e óbitos por transtornos mentais, álcool e outras drogas e lesão autoprovocada (SIH/SUS e SIM), os atendimentos nos CAPS (SIA/SUS RAAS), as notificações de lesão autoprovocada e de intoxicação com intenção suicida (SINAN) e a rede de atenção psicossocial (CNES: CAPS, leitos, residências terapêuticas, profissionais), por estado e município, de 2015 até hoje, com atualização diária, busca de municípios e ferramenta de cruzamento (mapa bivariado, dispersão, comparação e exportação em CSV).
 
 ## Princípios
 
@@ -20,7 +20,7 @@ Plano de implantação das próximas fontes de dados abertos do Mapa da Saúde M
 | 2 | dez/2026 ✔ | CNES | Rede de atenção psicossocial: CAPS, leitos, residências terapêuticas, profissionais |
 | 3 | dez/2026 ✔ | SINAN | Violência autoprovocada (tentativas) e intoxicação exógena com intenção suicida |
 | 4 | dez/2026 ✔ | SIA/SUS (RAAS-PSI) | Atendimentos nos CAPS |
-| 5 | mar/2027 | — | Ferramenta de cruzamento: mapa bivariado, dispersão, comparação de municípios |
+| 5 | dez/2026 ✔ | — | Ferramenta de cruzamento: mapa bivariado, dispersão, comparação de municípios |
 | 6 | abr/2027 em diante | PNS, PeNSE, INSS, SNGPC | Painéis de contexto por estado |
 
 ### Fase 1 — Extrair mais dos arquivos que já baixamos (concluída em dez/2026)
@@ -86,7 +86,9 @@ O SIH e o SIM já são baixados todos os dias, mas hoje só aproveitamos parte d
 
 **Cruzamentos:** cuidado comunitário × internação. Municípios que atendem muito nos CAPS internam menos?
 
-### Fase 5 — Ferramenta de cruzamento na interface (mar/2027, ~3 semanas)
+### Fase 5 — Ferramenta de cruzamento na interface (adiantada: concluída em dez/2026)
+
+> **Situação:** no ar. Mapa bivariado 3 × 3, dispersão com correlação de Spearman (filtros por estado e porte), comparação de até 4 áreas e exportação em CSV, com o aviso de falácia ecológica. O mapa de subnotificação (SINAN × SIM) como camada própria segue como ideia.
 
 Com 10 ou mais indicadores no catálogo, o site passa a oferecer:
 

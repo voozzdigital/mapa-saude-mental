@@ -3,7 +3,8 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { feature } from "topojson-client";
 import type { Topology } from "topojson-specification";
 import "./style.css";
-import { classOf, empiricalBayes, fmt, fmtRate, quantileBreaks, rate } from "./stats";
+import { classOf, empiricalBayes, fmt, fmtRate, quantileBreaks, rate, spearman, tercilOf, tercis } from "./stats";
+import { multiLine, scatter, type SPt } from "./scatter";
 import { barList, lineChart, shareBars } from "./charts";
 import { setupSearch, type SearchItem } from "./search";
 
@@ -47,6 +48,7 @@ const UF_BY_CODE: Record<string, [string, string]> = {
   "51": ["MT", "Mato Grosso"], "52": ["GO", "Goiás"], "53": ["DF", "Distrito Federal"],
 };
 const UF_NAME: Record<string, string> = Object.fromEntries(Object.values(UF_BY_CODE));
+const UF_CODE_OF: Record<string, string> = Object.fromEntries(Object.entries(UF_BY_CODE).map(([c, [s]]) => [s, c]));
 const UF_SIGLAS = Object.values(UF_BY_CODE).map((u) => u[0]);
 
 // Catálogo de indicadores: cada um é um recorte (grupos) de um conjunto de dados.
@@ -183,7 +185,12 @@ const state = {
   level: "uf" as Level,
   smooth: true,
   sel: { kind: "br" as "br" | Level, id: "BR" },
+  cross: "",                 // indicador cruzado (mapa bivariado e dispersão); "" = nenhum
+  porte: 0,                  // população mínima dos municípios na dispersão
+  compare: [] as string[],   // áreas comparadas: "mun:355030", "uf:SP" (até 4)
 };
+const MAX_COMPARE = 4;
+const CMP_COLORS = ["--series-1", "--series-2", "--series-3", "--series-4"];
 
 let muns: Mun[] = [];
 let munIdx = new Map<string, number>();
@@ -316,8 +323,33 @@ function setupControls() {
       && !next.estoque === !ind().estoque;
     state.ind = next.id;
     state.group = "all";
+    if (state.cross === next.id) state.cross = "";
+    fillCross();
     if (sameRange) fillGroups(); else resetPeriod();
     refresh();
+  };
+
+  fillCross();
+  const cr = $<HTMLSelectElement>("#f-cross");
+  cr.onchange = async () => {
+    const id = cr.value;
+    if (id) {
+      cr.disabled = true;
+      const ok = await ensureData(IND_BY_ID.get(id)!.ds);
+      cr.disabled = false;
+      if (!ok) { cr.value = state.cross; return; }
+    }
+    state.cross = id;
+    refresh();
+  };
+  $<HTMLSelectElement>("#f-porte").onchange = (e) => { state.porte = +(e.target as HTMLSelectElement).value; renderCross(); };
+  $<HTMLButtonElement>("#btn-csv").onclick = exportCsv;
+  $<HTMLButtonElement>("#btn-cmp").onclick = () => {
+    const key = `${state.sel.kind}:${state.sel.id}`;
+    if (state.sel.kind === "br" || state.compare.includes(key) || state.compare.length >= MAX_COMPARE) return;
+    state.compare.push(key);
+    renderPanel();
+    $("#compare-wrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
   };
 
   $<HTMLSelectElement>("#f-group").onchange = (e) => { state.group = (e.target as HTMLSelectElement).value; refresh(); };
@@ -495,6 +527,245 @@ function compute() {
     munCount: c, munPop: p, munRate, munRaw: raw, ufCount: ufC, ufPop: ufP, ufRate: ufR,
     brCount: Object.values(ufC).reduce((a, b) => a + b, 0), brPop: p.reduce((a, b) => a + b, 0), breaks,
   };
+  crossVec = crossOn() ? vectorsFor(crossInd()!) : null;
+}
+
+// ------------------------------------------------------------------ cruzamento de indicadores
+type Vec = {
+  years: number[]; count: number[]; popv: number[]; mun: (number | null)[]; raw: (number | null)[];
+  uf: Record<string, number | null>; ufCount: Record<string, number>;
+};
+let crossVec: Vec | null = null;
+const crossInd = (): Indicator | null => (state.cross ? IND_BY_ID.get(state.cross) ?? null : null);
+const crossOn = () => { const b = crossInd(); return !!b && !!data[b.ds] && b.id !== state.ind; };
+
+function fillCross() {
+  const usable = INDICATORS.filter((i) => available.has(i.ds) && i.id !== state.ind);
+  const el = $<HTMLSelectElement>("#f-cross");
+  el.innerHTML = `<option value="">Nenhum</option>` + TIPOS.map((t) => {
+    const opts = usable.filter((i) => i.tipo === t);
+    return opts.length ? `<optgroup label="${t}">${opts.map((i) => `<option value="${i.id}">${i.titulo}</option>`).join("")}</optgroup>` : "";
+  }).join("");
+  el.value = state.cross;
+}
+
+/** Anos usados para o indicador cruzado: os do período escolhido; estoque usa o retrato
+ * mais recente até o fim do período. */
+function crossYears(b: Indicator): number[] {
+  const d = data[b.ds]!;
+  if (b.estoque) { const ok = d.years.filter((y) => y <= state.y1); return [ok.length ? ok[ok.length - 1] : d.years[0]]; }
+  return d.years.filter((y) => y >= state.y0 && y <= state.y1);
+}
+
+/** Taxas de um indicador inteiro (todos os seus grupos), por município e UF. */
+function vectorsFor(info: Indicator): Vec {
+  const d = data[info.ds]!;
+  const years = crossYears(info);
+  const groups = info.grupos ?? d.groups.map((g) => g.id);
+  const c = new Array(muns.length).fill(0);
+  for (const g of groups) for (const y of years) {
+    const a = d.counts[g]?.[String(y)];
+    if (a) for (let i = 0; i < a.length; i++) c[i] += a[i];
+  }
+  const p = popFor(years);
+  const ufC: Record<string, number> = {}, ufP: Record<string, number> = {};
+  muns.forEach((m, i) => { ufC[m.uf] = (ufC[m.uf] ?? 0) + c[i]; ufP[m.uf] = (ufP[m.uf] ?? 0) + p[i]; });
+  if (d.ufCounts) {
+    for (const uf of UF_SIGLAS) ufC[uf] = 0;
+    for (const g of groups) for (const y of years) {
+      for (const [code, n] of Object.entries(d.ufCounts[g]?.[String(y)] ?? {})) {
+        const uf = UF_BY_CODE[code]?.[0];
+        if (uf) ufC[uf] += n;
+      }
+    }
+  }
+  const uf: Record<string, number | null> = {};
+  for (const s of UF_SIGLAS) uf[s] = years.length ? rate(ufC[s] ?? 0, ufP[s] ?? 0) : null;
+  const raw = c.map((x, i) => (years.length ? rate(x, p[i]) : null));
+  const mun = state.smooth && !info.estoque && years.length ? empiricalBayes(c, p, muns.map((m) => m.uf)) : raw;
+  return { years, count: c, popv: p, mun, raw, uf, ufCount: ufC };
+}
+
+const aVals = () => (state.level === "uf" ? UF_SIGLAS.map((u) => cur.ufRate[u]) : cur.munRate);
+const bVals = () => (state.level === "uf" ? UF_SIGLAS.map((u) => crossVec!.uf[u]) : crossVec!.mun);
+const biColor = (a: number, b: number) => cssVar(`--bi-${a}${b}`);
+function periodText(years: number[], info: Indicator): string {
+  if (!years.length) return "sem dados no período";
+  const comp = data[info.ds]!.competencia?.[String(years[0])];
+  if (info.estoque) return comp ? `retrato de ${comp}` : `retrato de ${years[0]}`;
+  return years.length > 1 ? `${years[0]}–${years[years.length - 1]}` : `${years[0]}`;
+}
+const shortTitle = (i: Indicator) => i.titulo.replace(/ que atendem pelo SUS$/, "");
+
+function paintBivariate() {
+  const B = crossInd()!;
+  const ta = tercis(aVals()), tb = tercis(bVals());
+  const colorOf = (a: number | null, b: number | null) => {
+    const ca = tercilOf(a, ta), cb = tercilOf(b, tb);
+    return ca < 0 || cb < 0 ? null : biColor(ca, cb);
+  };
+  if (state.level === "mun") {
+    muns.forEach((m, i) => map.setFeatureState({ source: "mun", id: m.id }, { cor: colorOf(cur.munRate[i], crossVec!.mun[i]) }));
+  } else {
+    for (const uf of UF_SIGLAS) map.setFeatureState({ source: "uf", id: uf }, { cor: colorOf(cur.ufRate[uf], crossVec!.uf[uf]) });
+  }
+  let cells = "";
+  for (let b = 2; b >= 0; b--) for (let a = 0; a <= 2; a++) cells += `<span style="background:${biColor(a, b)}"></span>`;
+  $("#legend").innerHTML = `<div class="legend-title">Cruzamento (terços de cada taxa)</div>
+    <div class="bi-leg"><div class="bi-ylab">${shortTitle(B)} →</div><div class="bi-grid">${cells}</div></div>
+    <div class="bi-xlab">${shortTitle(ind())} →</div>
+    <div class="legend-row"><span class="sw sw-nd"></span>Sem dados</div>`;
+  return { ta, tb };
+}
+
+function strength(r: number): string {
+  const a = Math.abs(r);
+  const s = a < 0.1 ? "praticamente nenhuma associação" : `associação ${r > 0 ? "positiva" : "negativa"} ${a < 0.3 ? "fraca" : a < 0.5 ? "moderada" : "forte"}`;
+  return s;
+}
+
+function renderCross() {
+  const wrap = $("#cross-wrap");
+  if (!crossOn() || !crossVec) { wrap.hidden = true; return; }
+  wrap.hidden = false;
+  const A = ind(), B = crossInd()!;
+  const yA = yearsInRange();
+  $("#cross-title").textContent = `${shortTitle(A)} × ${shortTitle(B)}`;
+  $("#cross-period").textContent = `${shortTitle(A)}: ${periodText(yA, A)}${state.group !== "all" ? ` (${$<HTMLSelectElement>("#f-group").selectedOptions[0]?.text ?? ""})` : ""} · ${shortTitle(B)}: ${periodText(crossVec.years, B)}. Taxas por 100 mil habitantes${smoothOn() && state.level === "mun" ? ", suavizadas" : ""}.`;
+  const porteWrap = $("#porte-wrap");
+  porteWrap.hidden = state.level === "uf";
+  const ta = tercis(aVals()), tb = tercis(bVals());
+  const pts: SPt[] = [];
+  let scope = "estados";
+  if (state.level === "uf") {
+    for (const uf of UF_SIGLAS) {
+      const x = cur.ufRate[uf], y = crossVec.uf[uf];
+      if (x == null || y == null) continue;
+      pts.push({ id: uf, label: UF_NAME[uf], x, y, color: biColor(tercilOf(x, ta), tercilOf(y, tb)), sel: state.sel.kind === "uf" && state.sel.id === uf });
+    }
+  } else {
+    const ufScope = state.sel.kind === "uf" ? state.sel.id : null;
+    const ny = Math.max(yA.length, 1);
+    scope = `municípios${ufScope ? ` de ${UF_NAME[ufScope]}` : ""}${state.porte ? ` com ${fmt.format(state.porte)} habitantes ou mais` : ""}`;
+    muns.forEach((m, i) => {
+      if (ufScope && m.uf !== ufScope) return;
+      if (state.porte && cur.munPop[i] / ny < state.porte) return;
+      const x = cur.munRate[i], y = crossVec!.mun[i];
+      if (x == null || y == null) return;
+      pts.push({ id: m.id, label: `${m.nome} (${m.uf})`, x, y, color: biColor(tercilOf(x, ta), tercilOf(y, tb)), sel: state.sel.kind === "mun" && state.sel.id === m.id });
+    });
+  }
+  scatter($("#c-scatter"), pts, shortTitle(A), shortTitle(B), (id) => selectArea(state.level, id));
+  const r = spearman(pts.map((p) => p.x), pts.map((p) => p.y));
+  $("#cross-stat").innerHTML = r == null
+    ? "Poucos pontos para calcular a correlação."
+    : `Correlação de Spearman: <strong>ρ = ${r.toLocaleString("pt-BR", { maximumFractionDigits: 2, minimumFractionDigits: 2 })}</strong>, entre ${fmt.format(pts.length)} ${scope}: ${strength(r)}.`;
+}
+
+// ------------------------------------------------------------------ comparar áreas
+function areaName(key: string): string {
+  const [kind, id] = key.split(":");
+  if (kind === "uf") return UF_NAME[id];
+  const m = muns[munIdx.get(id)!];
+  return `${m.nome} (${m.uf})`;
+}
+/** Contagem e população de uma área para um indicador, grupos e anos. */
+function areaRate(key: string, info: Indicator, groups: string[], years: number[]): { n: number; p: number; r: number | null } {
+  const [kind, id] = key.split(":");
+  const d = data[info.ds]!;
+  let n = 0, p = 0;
+  const inArea = (m: Mun) => (kind === "uf" ? m.uf === id : m.id === id);
+  const idxs: number[] = [];
+  muns.forEach((m, i) => { if (inArea(m)) idxs.push(i); });
+  for (const y of years) {
+    const pa = pop.pop[String(y)] ?? pop.pop[String(pop.years[pop.years.length - 1])];
+    for (const i of idxs) p += pa[i];
+    for (const g of groups) {
+      if (kind === "uf" && d.ufCounts) {
+        for (const [code, v] of Object.entries(d.ufCounts[g]?.[String(y)] ?? {})) if (UF_BY_CODE[code]?.[0] === id) n += v;
+      } else {
+        const a = d.counts[g]?.[String(y)];
+        if (a) for (const i of idxs) n += a[i];
+      }
+    }
+  }
+  return { n, p, r: years.length ? rate(n, p) : null };
+}
+
+function renderCompare() {
+  const wrap = $("#compare-wrap");
+  const btn = $<HTMLButtonElement>("#btn-cmp");
+  const key = `${state.sel.kind}:${state.sel.id}`;
+  btn.hidden = state.sel.kind === "br";
+  btn.disabled = state.compare.includes(key) || state.compare.length >= MAX_COMPARE;
+  btn.textContent = state.compare.includes(key) ? "Na comparação" : state.compare.length >= MAX_COMPARE ? `Comparação cheia (${MAX_COMPARE})` : "+ Comparar";
+  if (!state.compare.length) { wrap.hidden = true; return; }
+  wrap.hidden = false;
+  const A = ind(), d = ds();
+  const groups = activeGroups(), years = yearsInRange();
+  const B = crossOn() ? crossInd()! : null;
+  const colors = CMP_COLORS.map(cssVar);
+  multiLine($("#c-compare"), state.compare.map((k, j) => ({
+    label: areaName(k), color: colors[j],
+    pts: d.years.map((y) => ({
+      x: y, y: areaRate(k, A, groups, [y]).r,
+      partial: (d.cobertura?.[String(y)] ?? 1) < 0.99 || !!d.preliminar?.includes(y),
+    })),
+  })));
+  const unit = A.estoque ? "por 100 mil" : A.media ? "por 100 mil (média mensal)" : "por 100 mil/ano";
+  let html = `<tr><th>Área</th><th>${shortTitle(A)}<br><span class="muted xsmall">${periodText(years, A)} · ${unit}</span></th>`
+    + (B ? `<th>${shortTitle(B)}<br><span class="muted xsmall">${periodText(crossVec?.years ?? [], B)}</span></th>` : "")
+    + `<th>População</th><th></th></tr>`;
+  state.compare.forEach((k, j) => {
+    const a = areaRate(k, A, groups, years);
+    const b = B && crossVec ? areaRate(k, B, B.grupos ?? data[B.ds]!.groups.map((g) => g.id), crossVec.years) : null;
+    html += `<tr><td><i class="sw-dot" style="background:${colors[j]}"></i>${areaName(k)}</td><td>${fmtRate(a.r)}</td>`
+      + (B ? `<td>${fmtRate(b?.r ?? null)}</td>` : "")
+      + `<td>${fmt.format(Math.round(a.p / Math.max(years.length, 1)))}</td><td><button type="button" class="link" data-rm="${k}" aria-label="Remover ${areaName(k)}">remover</button></td></tr>`;
+  });
+  $("#compare").innerHTML = html;
+  $("#compare").querySelectorAll<HTMLButtonElement>("[data-rm]").forEach((b) => {
+    b.onclick = () => { state.compare = state.compare.filter((x) => x !== b.dataset.rm); renderPanel(); };
+  });
+}
+
+// ------------------------------------------------------------------ exportar CSV
+function exportCsv() {
+  const A = ind(), B = crossOn() ? crossInd()! : null;
+  const years = yearsInRange();
+  const ny = Math.max(years.length, 1);
+  const num = (v: number | null, dec = 2) => (v == null ? "" : v.toFixed(dec).replace(".", ","));
+  const head = ["codigo", "nome", "uf", "populacao_media", `${A.id}_casos`, `${A.id}_taxa`];
+  const smooth = state.level === "mun" && smoothOn();
+  if (smooth) head.push(`${A.id}_taxa_suavizada`);
+  if (B) head.push(`${B.id}_casos`, `${B.id}_taxa`);
+  const rows: string[][] = [];
+  const q = (s: string) => `"${s.replace(/"/g, '""')}"`;
+  if (state.level === "uf") {
+    for (const uf of UF_SIGLAS) {
+      const r = [UF_CODE_OF[uf], q(UF_NAME[uf]), uf, String(Math.round((cur.ufPop[uf] ?? 0) / ny)), num(cur.ufCount[uf] ?? 0, 0), num(cur.ufRate[uf])];
+      if (B && crossVec) r.push(num(crossVec.ufCount[uf] ?? 0, 0), num(crossVec.uf[uf]));
+      rows.push(r);
+    }
+  } else {
+    const ufScope = state.sel.kind === "uf" ? state.sel.id : null;
+    muns.forEach((m, i) => {
+      if (ufScope && m.uf !== ufScope) return;
+      const r = [m.id, q(m.nome), m.uf, String(Math.round(cur.munPop[i] / ny)), num(cur.munCount[i], A.media ? 1 : 0), num(cur.munRaw[i])];
+      if (smooth) r.push(num(cur.munRate[i]));
+      if (B && crossVec) r.push(num(crossVec.count[i], B.media ? 1 : 0), num(crossVec.raw[i]));
+      rows.push(r);
+    });
+  }
+  const meta = `# Mapa da Saúde Mental no Brasil — ${A.titulo} (${periodText(years, A)})`
+    + (B && crossVec ? ` × ${B.titulo} (${periodText(crossVec.years, B)})` : "")
+    + `. Taxas por 100 mil habitantes. Fonte: DATASUS/MS e IBGE. Licença do código: MIT.`;
+  const csv = "\ufeff" + [meta, head.join(";"), ...rows.map((r) => r.join(";"))].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = `mapa-saude-mental_${A.id}${B ? `_x_${B.id}` : ""}_${state.level === "uf" ? "estados" : "municipios"}_${years[0] ?? ""}-${years[years.length - 1] ?? ""}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 // ------------------------------------------------------------------ mapa
@@ -612,9 +883,11 @@ function buildMap(munTopo: Topology, ufTopo: Topology) {
 
 function tooltipHtml(level: Level, id: string): string {
   const ev = ind().evento;
+  const B = crossOn() && crossVec ? crossInd()! : null;
   if (level === "uf") {
     return `<strong>${UF_NAME[id]}</strong>
-      <div class="tt-row"><span>Taxa</span><b>${fmtRate(cur.ufRate[id])}</b></div>
+      <div class="tt-row"><span>${B ? shortTitle(ind()) : "Taxa"}</span><b>${fmtRate(cur.ufRate[id])}</b></div>
+      ${B ? `<div class="tt-row"><span>${shortTitle(B)}</span><b>${fmtRate(crossVec!.uf[id])}</b></div>` : ""}
       <div class="tt-row"><span>${cap(ev)}</span><b>${fmt.format(cur.ufCount[id] ?? 0)}</b></div>`;
   }
   const i = munIdx.get(id);
@@ -623,10 +896,19 @@ function tooltipHtml(level: Level, id: string): string {
   return `<strong>${m.nome} — ${m.uf}</strong>
     <div class="tt-row"><span>Taxa${smoothOn() ? " suavizada" : ""}</span><b>${fmtRate(cur.munRate[i])}</b></div>
     ${smoothOn() ? `<div class="tt-row"><span>Taxa bruta</span><b>${fmtRate(cur.munRaw[i])}</b></div>` : ""}
-    <div class="tt-row"><span>${cap(ev)}</span><b>${fmt.format(cur.munCount[i])}</b></div>`;
+    ${B ? `<div class="tt-row"><span>${shortTitle(B)}${smoothOn() && !B.estoque ? " (suav.)" : ""}</span><b>${fmtRate(crossVec!.mun[i])}</b></div>` : ""}
+    <div class="tt-row"><span>${cap(ev)}</span><b>${fmt.format(Math.round(cur.munCount[i] * 10) / 10)}</b></div>`;
 }
 
 function paintMap() {
+  const showMun0 = state.level === "mun";
+  if (crossOn() && crossVec) {
+    map.setLayoutProperty("mun-fill", "visibility", showMun0 ? "visible" : "none");
+    map.setLayoutProperty("mun-line", "visibility", showMun0 ? "visible" : "none");
+    map.setLayoutProperty("uf-fill", "visibility", showMun0 ? "none" : "visible");
+    paintBivariate();
+    return;
+  }
   const n = cur.breaks.length + 1;
   const colors = rampFor(n);
   const showMun = state.level === "mun";
@@ -774,6 +1056,8 @@ function renderPanel() {
   renderCuidado();
   renderRaps();
   renderRanking();
+  renderCross();
+  renderCompare();
 }
 
 // ------------------------------------------------------------------ funil: notificação → internação → óbito

@@ -71,3 +71,42 @@ export function fmtRate(v: number | null): string {
   const d = v >= 100 ? 0 : v > 0 && v < 1 ? 2 : 1; // taxas pequenas (ex.: CAPS/100 mil) pedem 2 casas
   return v.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
 }
+
+/** Postos com empates pela média (1..n). */
+function ranks(v: number[]): number[] {
+  const idx = v.map((x, i) => [x, i] as const).sort((a, b) => a[0] - b[0]);
+  const r = new Array(v.length);
+  for (let i = 0; i < idx.length;) {
+    let j = i;
+    while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++;
+    const avg = (i + j) / 2 + 1;
+    for (let k = i; k <= j; k++) r[idx[k][1]] = avg;
+    i = j + 1;
+  }
+  return r;
+}
+
+/** Correlação de Spearman (Pearson dos postos). null com menos de 5 pares ou sem variação. */
+export function spearman(x: number[], y: number[]): number | null {
+  const n = x.length;
+  if (n < 5) return null;
+  const rx = ranks(x), ry = ranks(y);
+  const mx = rx.reduce((a, b) => a + b, 0) / n, my = ry.reduce((a, b) => a + b, 0) / n;
+  let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < n; i++) {
+    const a = rx[i] - mx, b = ry[i] - my;
+    sxy += a * b; sxx += a * a; syy += b * b;
+  }
+  return sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : null;
+}
+
+/** Limites de tercis (valores não nulos): classe 0 se v <= t1, 1 se v <= t2, senão 2. */
+export function tercis(values: (number | null)[]): [number, number] | null {
+  const v = values.filter((x): x is number => x != null).sort((a, b) => a - b);
+  if (v.length < 3) return null;
+  return [v[Math.floor(v.length / 3) - (v.length % 3 === 0 ? 1 : 0)], v[Math.floor((2 * v.length) / 3) - (v.length % 3 === 0 ? 1 : 0)]];
+}
+export function tercilOf(v: number | null, t: [number, number] | null): number {
+  if (v == null || !t) return -1;
+  return v <= t[0] ? 0 : v <= t[1] ? 1 : 2;
+}

@@ -38,6 +38,7 @@
       </div>
       <label>Indicador<select id="f-source"></select></label>
       <label><span id="l-group">Diagnóstico</span><select id="f-group"></select></label>
+      <label>Cruzar com<select id="f-cross"></select></label>
       <label id="y0-wrap">De<select id="f-y0"></select></label>
       <label><span id="l-y1">Até</span><select id="f-y1"></select></label>
       <div class="seg" role="group" aria-label="Nível geográfico">
@@ -51,8 +52,12 @@
     </form>
 
     <div class="grid">
+      <div class="main-col">
       <section class="map-card" aria-labelledby="map-title">
-        <h2 id="map-title" class="card-title"></h2>
+        <div class="card-head">
+          <h2 id="map-title" class="card-title"></h2>
+          <button id="btn-csv" type="button" class="btn-sm" title="Baixar em CSV os dados do recorte atual (estados, ou municípios do estado selecionado ou do Brasil)">Baixar dados (CSV)</button>
+        </div>
         <div class="map-wrap">
           <div id="map" role="application" aria-label="Mapa do Brasil. Clique em uma área para ver detalhes."></div>
           <div id="legend" class="legend"></div>
@@ -61,13 +66,41 @@
         <p id="source-note" class="muted small"></p>
       </section>
 
+      <section id="cross-wrap" class="map-card" aria-labelledby="cross-title" hidden>
+        <div class="card-head">
+          <h2 id="cross-title" class="card-title"></h2>
+          <label id="porte-wrap" class="inline">Porte
+            <select id="f-porte">
+              <option value="0">Todos os municípios</option>
+              <option value="20000">20 mil habitantes ou mais</option>
+              <option value="100000">100 mil habitantes ou mais</option>
+            </select>
+          </label>
+        </div>
+        <p id="cross-period" class="muted small"></p>
+        <div id="c-scatter" class="chart scatter"></div>
+        <p id="cross-stat" class="small"></p>
+        <p class="note small"><strong>Associação entre territórios não implica causa, nem vale para indivíduos</strong> (falácia ecológica). Cada ponto é um território inteiro; diferenças de registro, de oferta de serviços e de tamanho da população também pesam. Para escolher outro recorte, selecione um estado no mapa ou mude o porte. Pontos vazados na borda estão fora da escala (acima do percentil 99).</p>
+      </section>
+
+      <section id="compare-wrap" class="map-card" aria-labelledby="compare-title" hidden>
+        <h2 id="compare-title" class="card-title">Comparação</h2>
+        <p class="muted small">Taxa anual do indicador escolhido em cada área (até 4). Use "+ Comparar" no painel para adicionar a área selecionada.</p>
+        <div id="c-compare" class="chart"></div>
+        <table id="compare" class="raps cmp"></table>
+      </section>
+      </div>
+
       <aside class="panel" aria-live="polite">
         <div class="panel-head">
           <div>
             <p id="p-sub" class="muted small"></p>
             <h2 id="p-name"></h2>
           </div>
-          <button id="btn-br" type="button" class="link" hidden>← Brasil</button>
+          <div class="head-btns">
+            <button id="btn-cmp" type="button" class="btn-sm" hidden>+ Comparar</button>
+            <button id="btn-br" type="button" class="link" hidden>← Brasil</button>
+          </div>
         </div>
         <p id="p-what" class="muted small"></p>
         <div class="hero">
@@ -144,6 +177,7 @@
             <li><strong>Pessoas acompanhadas</strong>: pessoas distintas com algum registro no mês nos CAPS e unidades de acolhimento, em média por mês no ano. A pessoa é contada pelo Cartão SUS codificado, que nunca é guardado.</li>
             <li><strong>Atendimentos</strong>: quantidade aprovada de procedimentos registrados, por diagnóstico principal.</li>
           </ul>
+          <p><strong>Cruzar indicadores</strong>: com "Cruzar com", o mapa mostra em que terço de cada taxa está cada área (mapa bivariado) e o gráfico de dispersão traz a correlação de Spearman, que mede se as duas taxas sobem juntas (de −1 a 1), sem supor relação linear. Os dados do recorte podem ser baixados em CSV.</p>
           <p><strong>Notificações</strong> (SINAN), pelo município de residência e pelo ano da notificação:</p>
           <ul>
             <li><strong>Lesão autoprovocada</strong>: fichas de violência interpessoal/autoprovocada marcadas como autoprovocadas (tentativas de suicídio e autolesão), por meio utilizado.</li>
@@ -169,6 +203,7 @@
             <li>Em óbitos por demência (F00–F09), a causa básica depende muito de como o atestado é preenchido. Compare lugares com cautela.</li>
             <li>Os atendimentos nos CAPS refletem também <strong>como cada serviço registra</strong> a produção: CAPS que deixam de enviar a RAAS aparecem com poucos ou nenhum atendimento.</li>
             <li>Notificações dependem de o serviço de saúde <strong>notificar</strong>. Taxas baixas podem indicar <strong>subnotificação</strong>, e não menos casos; taxas altas podem refletir uma vigilância mais ativa. Os anos mais recentes do SINAN são preliminares.</li>
+            <li>Nos cruzamentos, <strong>associação entre territórios não implica causa</strong> e não vale para indivíduos (falácia ecológica). Muitas correlações refletem diferenças de registro e de oferta de serviços, não de adoecimento.</li>
             <li>Na rede de atenção, <strong>nenhum serviço no município</strong> não significa desassistência: municípios pequenos costumam ser atendidos por serviços de referência da região. O CNES depende da atualização feita por cada estabelecimento.</li>
           </ul>
         </div>
